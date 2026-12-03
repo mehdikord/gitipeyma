@@ -3,17 +3,32 @@
 import { db } from '../../lib/db';
 import { adminAction, FormError, idSchema } from '../../lib/actions';
 import { ServiceInput, serviceSchema } from './schema';
+import { isBlankHtml, sanitizeArticleHtml } from '../articles/html';
+import type { Translated } from '../../i18n/translated';
 import { z } from 'zod';
 
 const withSortOrder = <T>(items: T[]) => items.map((item, index) => ({ ...item, sortOrder: index + 1 }));
 
-/** Creates (id null) or updates a service; its features, steps and FAQs are replaced as given. */
+/**
+ * Creates (id null) or updates a service; its features, steps and FAQs are replaced as given.
+ * Returns the service's id, so a new one can open for editing.
+ */
 export async function saveService(id: number | null, input: ServiceInput) {
-  return adminAction(serviceSchema, input, async ({ features, steps, faqs, ...data }) => {
-    const taken = await db.service.findFirst({ where: { slug: data.slug, NOT: id ? { id } : undefined }, select: { id: true } });
+  return adminAction(serviceSchema, input, async ({ features, steps, faqs, content, ...fields }) => {
+    const taken = await db.service.findFirst({ where: { slug: fields.slug, NOT: id ? { id } : undefined }, select: { id: true } });
     if (taken) throw new FormError('این نامک برای خدمت دیگری استفاده شده است.', { slug: 'این نامک تکراری است.' });
+    if (id && !(await db.service.findUnique({ where: { id }, select: { id: true } }))) throw new FormError('این خدمت پیدا نشد؛ شاید قبلاً حذف شده باشد.');
 
-    await db.$transaction(async (tx) => {
+    // Only what the editor can make is kept; a language whose body is empty is dropped
+    const body: Translated = {};
+    for (const [locale, html] of Object.entries(content) as [keyof Translated, string][]) {
+      const clean = sanitizeArticleHtml(html);
+      if (!isBlankHtml(clean)) body[locale] = clean;
+    }
+    // The old introduction field is part of the body now (see content.ts), so it is cleared
+    const data = { ...fields, content: body, description: {} };
+
+    const saved = await db.$transaction(async (tx) => {
       const service = id ? await tx.service.update({ where: { id }, data }) : await tx.service.create({ data });
       if (id) {
         await Promise.all([
@@ -26,7 +41,9 @@ export async function saveService(id: number | null, input: ServiceInput) {
       await tx.serviceFeature.createMany({ data: withSortOrder(features).map((row) => ({ ...row, serviceId })) });
       await tx.serviceStep.createMany({ data: withSortOrder(steps).map((row) => ({ ...row, serviceId })) });
       await tx.serviceFaq.createMany({ data: withSortOrder(faqs).map((row) => ({ ...row, serviceId })) });
+      return service;
     });
+    return { ok: true, message: id ? 'تغییرات خدمت ذخیره شد.' : 'خدمت اضافه شد.', data: { id: Number(saved.id), slug: saved.slug } };
   });
 }
 

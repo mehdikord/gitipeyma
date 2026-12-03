@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, Calculator, PackageCheck, ShieldCheck } from 'lucide-react';
 import { useRevealOnce } from '../../hooks/useRevealOnce';
 import { useI18n } from '../../i18n/I18nProvider';
+import { useSite } from '../site/SiteProvider';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-line';
 // Where "get a cargo quote" leads: the request form of the cargo service
@@ -44,32 +45,35 @@ const OneThirdBar: React.FC = () => {
   );
 };
 
-const CostLine: React.FC<{ label: string; value: string; tone: 'onBrand' | 'surface' }> = ({ label, value, tone }) => (
-  <div
-    className={`mt-auto rounded-xl p-4 ${
-      tone === 'onBrand' ? 'bg-on-accent/25 border border-on-brand/15' : 'bg-surface-2 border border-ink/10'
-    }`}
-  >
-    <p className={`flex items-center gap-2 text-xs font-bold ${tone === 'onBrand' ? 'text-on-brand/75' : 'text-ink-muted'}`}>
+/** The cost of shipping with insurance, as written in the admin panel's site settings. */
+const CostLine: React.FC<{ label: string; value: string }> = ({ label, value }) => (
+  <div className="rounded-xl border border-on-brand/15 bg-on-accent/25 p-4 sm:p-5">
+    <p className="flex items-center gap-2 text-xs font-bold text-on-brand/75">
       {label}
-      <span aria-hidden="true" className={`text-lg leading-none font-black ${tone === 'onBrand' ? 'text-gold-fill' : 'text-brand'}`}>=</span>
-      <span className="sr-only">=</span>
+      <span aria-hidden="true" className="text-lg leading-none font-black text-gold-fill">=</span>
+      <span className="sr-only">:</span>
     </p>
-    <p className={`mt-1.5 text-[15px] sm:text-base font-extrabold leading-relaxed ${tone === 'onBrand' ? 'text-on-brand' : 'text-ink-strong'}`}>{value}</p>
+    <p className="mt-1.5 whitespace-pre-line text-[15px] sm:text-lg font-extrabold leading-relaxed text-on-brand">{value}</p>
   </div>
 );
 
-export const CargoInsuranceSection: React.FC = () => {
+/**
+ * Shipping to Iran with unconditional insurance: on the home page, and on a service page whose
+ * "show insurance" box is ticked in the admin panel. There the quote button goes to that service's
+ * own request form (requestHref) instead of the cargo service's.
+ */
+export const CargoInsuranceSection: React.FC<{ requestHref?: string; className?: string }> = ({ requestHref, className = '' }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const reveal = useRevealOnce(sectionRef);
-  const { t: { home: { cargoInsurance: t } }, num, path } = useI18n();
+  const { t: { home: { cargoInsurance: t } }, path } = useI18n();
+  const { settings } = useSite();
 
   return (
     <section
       ref={sectionRef}
       data-reveal={reveal}
       aria-labelledby="cargo-insurance-title"
-      className="ins-section relative overflow-hidden bg-canvas-deep border-b border-brand/20 py-20 sm:py-24 lg:py-28"
+      className={`ins-section relative overflow-hidden bg-canvas-deep border-b border-brand/20 py-20 sm:py-24 lg:py-28 ${className}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* The pitch, and the one-third rule drawn */}
@@ -92,10 +96,10 @@ export const CargoInsuranceSection: React.FC = () => {
           </div>
         </div>
 
-        {/* The two ways to ship */}
+        {/* The quote, and how insured shipping is priced */}
         <div className="mt-12 lg:mt-16">
           <Link
-            href={path(CARGO_REQUEST)}
+            href={requestHref ?? path(CARGO_REQUEST)}
             className={`ins-in group flex items-center justify-between gap-4 rounded-2xl border border-gold-line/30 bg-surface/60 px-5 sm:px-6 py-4 transition-colors hover:border-gold-line/70 hover:bg-surface ${FOCUS}`}
             style={stagger(3)}
           >
@@ -110,35 +114,27 @@ export const CargoInsuranceSection: React.FC = () => {
             </span>
           </Link>
 
-          <ol className="mt-5 grid gap-5 md:grid-cols-2">
-            {/* With insurance: the featured option */}
-            <li className="ins-in relative flex flex-col overflow-hidden rounded-2xl bg-brand-fill p-6 sm:p-8 text-on-brand shadow-2xl shadow-brand-fill/30" style={stagger(4)}>
-              <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_100%_0%,color-mix(in_srgb,var(--on-brand)_16%,transparent),transparent_55%)]" />
-              <ShieldCheck aria-hidden="true" strokeWidth={1.2} className="pointer-events-none absolute -end-6 -top-6 h-40 w-40 text-on-brand/10" />
-              <span className="relative grid h-11 w-11 place-items-center rounded-full bg-gold-fill text-on-accent text-lg font-black shadow-lg shadow-black/25">
-                {num(1)}
-              </span>
-              <h4 className="relative mt-5 text-xl sm:text-[1.4rem] font-black leading-snug">{t.insured.title}</h4>
-              <p className="relative mt-3 mb-6 max-w-xl text-sm sm:text-[15px] leading-[1.95] text-on-brand/85">{t.insured.text}</p>
-              <div className="relative mt-auto">
-                <CostLine label={t.costLabel} value={t.insured.cost} tone="onBrand" />
+          {/* Shipping is always insured: the one way to ship, and what it costs */}
+          <div className="ins-in relative mt-5 overflow-hidden rounded-2xl bg-brand-fill p-6 sm:p-8 text-on-brand shadow-2xl shadow-brand-fill/30" style={stagger(4)}>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_100%_0%,color-mix(in_srgb,var(--on-brand)_16%,transparent),transparent_55%)]" />
+            <ShieldCheck aria-hidden="true" strokeWidth={1.2} className="pointer-events-none absolute -end-6 -top-6 h-40 w-40 text-on-brand/10" />
+            <div className="relative grid gap-6 md:grid-cols-12 md:items-center md:gap-10">
+              <div className="md:col-span-7">
+                <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full bg-gold-fill text-on-accent shadow-lg shadow-black/25">
+                  <ShieldCheck className="h-5 w-5" />
+                </span>
+                <h3 className="mt-5 text-xl sm:text-[1.4rem] font-black leading-snug">{t.insured.title}</h3>
+                <p className="mt-3 max-w-xl text-sm sm:text-[15px] leading-[1.95] text-on-brand/85">{t.insured.text}</p>
               </div>
-            </li>
-
-            {/* Without insurance */}
-            <li className="ins-in relative flex flex-col rounded-2xl border border-ink/10 bg-surface p-6 sm:p-8" style={stagger(5)}>
-              <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-brand text-brand text-lg font-black">
-                {num(2)}
-              </span>
-              <h4 className="mt-5 text-xl sm:text-[1.4rem] font-black leading-snug text-ink-strong">{t.uninsured.title}</h4>
-              <p className="mt-3 mb-6 max-w-xl text-sm sm:text-[15px] leading-[1.95] text-ink-muted">{t.uninsured.text}</p>
-              <CostLine label={t.costLabel} value={t.uninsured.cost} tone="surface" />
-            </li>
-          </ol>
+              <div className="md:col-span-5">
+                <CostLine label={t.costLabel} value={settings.cargo_insurance_cost} />
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* The worked example */}
-        <div className="ins-in mt-5 flex items-start gap-4 rounded-2xl border border-dashed border-gold-line/45 bg-gold-fill/[0.06] p-5 sm:p-6" style={stagger(6)}>
+        <div className="ins-in mt-5 flex items-start gap-4 rounded-2xl border border-dashed border-gold-line/45 bg-gold-fill/[0.06] p-5 sm:p-6" style={stagger(5)}>
           <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-fill text-on-accent">
             <Calculator className="h-5 w-5" />
           </span>

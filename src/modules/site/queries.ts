@@ -16,11 +16,14 @@ import { pick, pickOrNull } from '../../i18n/translated';
 import type { Prisma } from '../../generated/prisma/client';
 import type { Locale } from '../../i18n/config';
 import { publicFormField } from '../serviceForms/public';
+import { excerptOf, serviceBodyHtml } from '../services/content';
+import { htmlToText, prepareArticleHtml } from '../articles/html';
 import type { PublicFormField } from '../serviceForms/fields';
 import type {
   CurrencyRate,
   MetricItem,
   Office,
+  ServiceDetail,
   ServiceGroupItem,
   ServiceItem,
   ServiceMenuItem,
@@ -68,8 +71,14 @@ export const getSiteData = cache(async (): Promise<SiteData> => {
     getSettings(),
     db.office.findMany({ where: { isActive: true }, orderBy: ordered }),
     db.socialLink.findMany({ where: { isActive: true }, orderBy: ordered }),
-    db.service.findMany({ where: { isActive: true }, orderBy: ordered, select: { slug: true, shortTitle: true, summary: true, icon: true } }),
+    db.service.findMany({ where: { isActive: true }, orderBy: ordered, select: { id: true, slug: true, shortTitle: true, summary: true, icon: true } }),
   ]);
+
+  // A menu service without a short text written shows the start of its page instead; only those bodies are read
+  const menu = services.slice(0, SERVICE_MENU_SIZE);
+  const untold = menu.filter((service) => !pick(service.summary, locale)).map((service) => service.id);
+  const bodies = untold.length ? await db.service.findMany({ where: { id: { in: untold } }, select: { id: true, description: true, content: true } }) : [];
+  const excerptFor = new Map(bodies.map((body) => [String(body.id), excerptOf(htmlToText(pick(serviceBodyHtml(body.description, body.content), locale)), 140)]));
 
   return {
     settings,
@@ -89,8 +98,13 @@ export const getSiteData = cache(async (): Promise<SiteData> => {
     ),
     socials: socials.map((social): SocialLink => ({ id: Number(social.id), platform: social.platform, label: pick(social.label, locale), url: social.url, iconName: social.icon })),
     serviceLinks: services.map((service) => ({ slug: service.slug, shortTitle: pick(service.shortTitle, locale) })),
-    serviceMenu: services.slice(0, SERVICE_MENU_SIZE).map(
-      (service): ServiceMenuItem => ({ slug: service.slug, title: pick(service.shortTitle, locale), summary: pick(service.summary, locale), icon: service.icon }),
+    serviceMenu: menu.map(
+      (service): ServiceMenuItem => ({
+        slug: service.slug,
+        title: pick(service.shortTitle, locale),
+        summary: pick(service.summary, locale) || (excerptFor.get(String(service.id)) ?? ''),
+        icon: service.icon,
+      }),
     ),
     serviceCount: services.length,
   };
@@ -115,12 +129,8 @@ const toService = (service: ServiceRow, locale: Locale): ServiceItem => ({
   category: service.category.slug,
   categoryLabel: pick(service.categoryLabel, locale) || pick(service.category.title, locale),
   eyebrow: pickOrNull(service.eyebrow, locale),
-  summary: pick(service.summary, locale),
-  description: pick(service.description, locale),
-  detailedContent: pick(service.content, locale)
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean),
+  summary: pick(service.summary, locale) || excerptOf(htmlToText(pick(serviceBodyHtml(service.description, service.content), locale))),
+  lead: pickOrNull(service.summary, locale),
   features: service.features.map((feature) => pick(feature.title, locale)),
   steps: service.steps.map((step) => ({ title: pick(step.title, locale), description: pick(step.description, locale) })),
   faqs: service.faqs.map((faq) => ({ question: pick(faq.question, locale), answer: pick(faq.answer, locale) })),
@@ -128,6 +138,7 @@ const toService = (service: ServiceRow, locale: Locale): ServiceItem => ({
   icon: service.icon,
   badge: pickOrNull(service.badge, locale),
   highlight: service.isHighlighted,
+  showInsurance: service.showInsurance,
 });
 
 export const getServices = cache(async (): Promise<ServiceItem[]> => {
@@ -137,11 +148,14 @@ export const getServices = cache(async (): Promise<ServiceItem[]> => {
   return services.map((service) => toService(service, locale));
 });
 
-export const getServiceBySlug = cache(async (slug: string): Promise<ServiceItem | null> => {
+export const getServiceBySlug = cache(async (slug: string): Promise<ServiceDetail | null> => {
   await connection();
   const locale = await currentLocale();
   const service = await db.service.findFirst({ where: { slug, isActive: true }, include: serviceInclude });
-  return service ? toService(service, locale) : null;
+  if (!service) return null;
+  // Cleaned again on the way out, like an article body
+  const { html } = prepareArticleHtml(pick(serviceBodyHtml(service.description, service.content), locale));
+  return { ...toService(service, locale), html };
 });
 
 /** The questions of a service's request form, in the visitor's language. */

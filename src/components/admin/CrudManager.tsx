@@ -122,7 +122,7 @@ export function CrudManager<R extends Row, V extends Record<string, unknown>>(pr
       <TranslationProvider key={open ? 'open' : 'closed'}>
         <Modal
           open={open !== null}
-          toolbar={translatable ? <LanguageTabs values={form.values} errors={form.errors} /> : undefined}
+          toolbar={translatable ? <LanguageTabs values={form.values} errors={form.errors} setValues={form.setValues} /> : undefined}
           onClose={() => !form.pending && setOpen(null)}
           title={open?.row ? `ویرایش ${noun}` : `افزودن ${noun}`}
           size={modalSize}

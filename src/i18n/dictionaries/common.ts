@@ -17,6 +17,9 @@ export const common = defineMessages({
       button: 'لوکیشن',
       buttonAria: 'لوکیشن دفتر رویال تراول در گوگل مپ (زبانه جدید)',
       menuTitle: 'لوکیشن دفتر استانبول',
+      officeTitle: 'دفتر {name} روی نقشه',
+      officeLead: 'موقعیت دقیق دفتر {name} را روی نقشه ببینید و برای مراجعه حضوری، مسیر را مستقیم از گوگل مپ بگیرید.',
+      officeMapTitle: 'نقشه موقعیت دفتر {name} رویال تراول',
     },
     meta: {
       title: 'رویال تراول | Royal Travel',
@@ -47,6 +50,9 @@ export const common = defineMessages({
       button: 'Location',
       buttonAria: 'Royal Travel office on Google Maps (opens in a new tab)',
       menuTitle: 'Istanbul office location',
+      officeTitle: 'Our {name} office on the map',
+      officeLead: 'See exactly where our {name} office is, and get directions straight from Google Maps for your visit.',
+      officeMapTitle: 'Map of the Royal Travel {name} office',
     },
     meta: {
       title: 'Royal Travel',
@@ -77,6 +83,9 @@ export const common = defineMessages({
       button: 'Konum',
       buttonAria: 'Royal Travel ofisi Google Haritalar’da (yeni sekmede açılır)',
       menuTitle: 'İstanbul ofisi konumu',
+      officeTitle: '{name} ofisimiz haritada',
+      officeLead: '{name} ofisimizin tam konumunu haritada görün ve ziyaretiniz için yol tarifini doğrudan Google Haritalar’dan alın.',
+      officeMapTitle: 'Royal Travel {name} ofisinin haritası',
     },
     meta: {
       title: 'Royal Travel',

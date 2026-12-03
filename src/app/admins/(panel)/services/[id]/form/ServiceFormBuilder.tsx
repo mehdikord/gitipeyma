@@ -222,7 +222,7 @@ export const ServiceFormBuilder: React.FC<{ form: ServiceFormAdmin }> = ({ form:
         </div>
 
         <div className={`${CARD} overflow-hidden`}>
-          <LanguageTabs values={form.values} errors={form.errors} />
+          <LanguageTabs values={form.values} errors={form.errors} setValues={form.setValues} />
           <div className="space-y-4 p-5">
             <div>
               <p className="mb-2 text-[13px] font-bold text-[#0E1B30]">فیلدهای ثابت</p>

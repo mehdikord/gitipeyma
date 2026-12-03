@@ -121,6 +121,8 @@ model Service {
   icon                 String?               @db.VarChar(50)
   badge                Json
   isHighlighted        Boolean               @default(false) @map("is_highlighted")
+  // Shows the home page's cargo insurance section under the service page's text.
+  showInsurance        Boolean               @default(false) @map("show_insurance")
   isActive             Boolean               @default(true) @map("is_active")
   sortOrder            Int                   @default(0) @map("sort_order") @db.UnsignedInt
   createdAt            DateTime              @default(now()) @map("created_at") @db.Timestamp(0)

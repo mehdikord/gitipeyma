@@ -4,24 +4,34 @@ import React, { useState } from 'react';
 import { Clock, ExternalLink, MapPin, Navigation, PhoneCall } from 'lucide-react';
 import { useSite } from './SiteProvider';
 import { useI18n } from '../../i18n/I18nProvider';
-import { officeMap } from '../../lib/maps';
+import { officeMap, officePointMap } from '../../lib/maps';
+import type { Office } from '../../types';
 import { BrandEmblem } from '../layout/BrandEmblem';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-line';
 const telHref = (phone: string) => `tel:${phone.replace(/[\s()-]/g, '')}`;
 
 /**
- * The head office on a live Google map, with directions. Used on the about and contact pages, inside
- * their own page container. The details come from the first office in the admin panel; the
+ * An office on a live Google map, with directions. Used on the about and contact pages, inside their
+ * own page container.
+ * Without `office`: the head office, its details from the first office in the admin panel and its
  * position and links from the "map" settings.
+ * With `office` (the contact page, following the office chosen there): that office at the exact pin
+ * picked for it on the map in the admin panel.
  */
-export const LocationSection: React.FC<{ className?: string }> = ({ className = '' }) => {
+export const LocationSection: React.FC<{ className?: string; office?: Office }> = ({ className = '', office: chosen }) => {
   const { settings, offices } = useSite();
-  const { t: { common: { location: t } }, locale } = useI18n();
-  const [loaded, setLoaded] = useState(false);
-  const map = officeMap(settings, locale);
-  const office = offices[0];
+  const { t: { common: { location: t } }, locale, fill } = useI18n();
+  const map = (chosen && officePointMap(chosen, locale)) || officeMap(settings, locale);
+  const office = chosen ?? offices[0];
+  // Which map has finished loading, so a new office's map fades in again
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+  const loaded = loadedUrl === map.embedUrl;
   if (!map.placeUrl) return null;
+
+  const title = chosen ? fill(t.officeTitle, { name: chosen.name }) : t.title;
+  const lead = chosen ? fill(t.officeLead, { name: chosen.name }) : t.lead;
+  const mapTitle = chosen ? fill(t.officeMapTitle, { name: chosen.name }) : t.mapTitle;
 
   const details = [
     office?.address && { icon: MapPin, label: t.address, value: <span>{office.address}</span> },
@@ -50,9 +60,9 @@ export const LocationSection: React.FC<{ className?: string }> = ({ className = 
             {t.eyebrow}
           </p>
           <h2 id="office-location-title" className="mt-3 text-2xl sm:text-3xl xl:text-[2.1rem] font-black leading-[1.4] text-ink-strong [text-wrap:balance]">
-            {t.title}
+            {title}
           </h2>
-          <p className="mt-3 text-[15px] leading-[1.95] text-ink-muted">{t.lead}</p>
+          <p className="mt-3 text-[15px] leading-[1.95] text-ink-muted">{lead}</p>
 
           {details.length > 0 && (
             <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
@@ -101,12 +111,13 @@ export const LocationSection: React.FC<{ className?: string }> = ({ className = 
               <img src="/hero/map.svg" alt="" aria-hidden="true" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-0' : 'opacity-60'}`} />
               {map.embedUrl && (
                 <iframe
+                  key={map.embedUrl}
                   src={map.embedUrl}
-                  title={t.mapTitle}
+                  title={mapTitle}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
-                  onLoad={() => setLoaded(true)}
+                  onLoad={() => setLoadedUrl(map.embedUrl)}
                   className={`loc-map absolute inset-0 h-full w-full border-0 transition-opacity duration-700 ${loaded ? 'opacity-100' : 'opacity-0'}`}
                 />
               )}

@@ -16,7 +16,7 @@ type Props = { params: Promise<{ lang: string; slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await getServiceBySlug(decodeURIComponent((await params).slug));
-  return service ? pageMetadata(`/services/${service.slug}`, service.title, service.summary || service.description, { image: service.image }) : {};
+  return service ? pageMetadata(`/services/${service.slug}`, service.title, service.summary, { image: service.image }) : {};
 }
 
 export default async function Page({ params }: Props) {
@@ -45,7 +45,7 @@ export default async function Page({ params }: Props) {
       '@id': `${url}#service`,
       name: service.title,
       alternateName: service.shortTitle || undefined,
-      description: service.summary || service.description,
+      description: service.summary,
       serviceType: service.categoryLabel,
       url,
       image: service.image ? absoluteUrl(base, service.image) : undefined,

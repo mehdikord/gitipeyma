@@ -3,6 +3,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { LocationSection } from '../site/LocationSection';
+import { officePointMap } from '../../lib/maps';
 import { AlertCircle, Clock, Mail, MapPin, MessageCircle, Navigation, PhoneCall, Send, ShieldCheck } from 'lucide-react';
 import { CITIES, LonLat, STAGE, project, roadPathTo } from '../home/hero/geo';
 import { Office, hourText, officeStatus, telHref } from '../../utils/contact';
@@ -380,7 +381,7 @@ export const ContactPage: React.FC = () => {
               </h2>
               <p className="mt-2.5 text-[15px] leading-[1.95] text-ink-soft">{current.office.address}</p>
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(current.office.address)}`}
+                href={officePointMap(current.office, locale)?.directionsUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(current.office.address)}`}
                 target="_blank"
                 rel="noreferrer"
                 className={`mt-1 inline-flex items-center gap-2 py-3 text-sm font-bold text-brand-bright hover:text-ink-strong transition-colors rounded ${FOCUS}`}
@@ -424,7 +425,8 @@ export const ContactPage: React.FC = () => {
         </section>
         )}
 
-        <LocationSection className="pt-14 sm:pt-20" />
+        {/* Follows the office chosen above, at the pin set for it in the admin panel */}
+        <LocationSection className="pt-14 sm:pt-20" office={current?.office} />
 
         <section className="py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
           <div className="lg:col-span-4 text-start">

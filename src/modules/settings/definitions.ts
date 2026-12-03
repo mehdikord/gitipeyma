@@ -65,12 +65,30 @@ export const SETTING_GROUPS = [
     ],
   },
   {
+    title: 'صفحه اصلی: ارسال بار به ایران با بیمه',
+    fields: [
+      {
+        key: 'cargo_insurance_cost',
+        label: 'متن هزینه ارسال با بیمه',
+        hint: 'هر متنی که اینجا بنویسید، در کادر «هزینه ارسال» بخش ارسال بار صفحه اصلی نمایش داده می‌شود؛ مثل «یک‌سوم مبلغ پوشش درخواستی» یا «از ۱۵۰ لیر برای هر کیلو».',
+        type: 'text',
+        multiline: true,
+        translatable: true,
+        default: {
+          fa: 'یک‌سوم مبلغ پوشش درخواستی',
+          en: 'One third of the coverage you ask for',
+          tr: 'Talep edilen teminat tutarının üçte biri',
+        },
+      },
+    ],
+  },
+  {
     title: 'محاسبه‌گر ارز',
     fields: [{ key: 'currency_fee_percent', label: 'کارمزد حواله (درصد)', type: 'number', ltr: true, default: '1' }],
   },
 ] as const satisfies readonly {
   title: string;
-  fields: readonly { key: string; label: string; hint?: string; type: 'text' | 'number'; ltr?: boolean; translatable?: boolean; default: string | Required<Translated> }[];
+  fields: readonly { key: string; label: string; hint?: string; type: 'text' | 'number'; ltr?: boolean; multiline?: boolean; translatable?: boolean; default: string | Required<Translated> }[];
 }[];
 
 export type SettingKey = (typeof SETTING_GROUPS)[number]['fields'][number]['key'];
@@ -78,7 +96,8 @@ export type SettingKey = (typeof SETTING_GROUPS)[number]['fields'][number]['key'
 // What the site reads: every setting as text, translatable ones already in the page's language.
 export type Settings = Record<SettingKey, string>;
 
-export type SettingField = { key: SettingKey; label: string; hint?: string; type: 'text' | 'number'; ltr?: boolean; translatable?: boolean; default: string | Required<Translated> };
+// multiline: written in a few lines (a text area) rather than one.
+export type SettingField = { key: SettingKey; label: string; hint?: string; type: 'text' | 'number'; ltr?: boolean; multiline?: boolean; translatable?: boolean; default: string | Required<Translated> };
 
 export const SETTING_FIELDS: SettingField[] = SETTING_GROUPS.flatMap((group): readonly SettingField[] => group.fields);
 export const SETTING_KEYS = SETTING_FIELDS.map((field) => field.key) as SettingKey[];

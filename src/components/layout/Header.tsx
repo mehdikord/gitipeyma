@@ -89,10 +89,11 @@ export const Header: React.FC = () => {
       {/* Top emergency bar */}
       <div className="bg-canvas-deep border-b border-brand/15 py-1.5 px-4 text-xs text-ink-muted">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          {/* The route line is long: below xl it drops under the agency line instead of pushing the phone away */}
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5">
             <span className="inline-block w-2 h-2 rounded-full bg-brand-fill animate-pulse"></span>
             <span className="text-gold font-medium">{t.officialAgent}</span>
-            <span className="hidden sm:inline text-ink-dim">|</span>
+            <span className="hidden xl:inline text-ink-dim">|</span>
             <span className="hidden md:inline text-ink/80">{t.dailyVip}</span>
           </div>
 

@@ -8,6 +8,7 @@ import { CrudManager } from '../../../../components/admin/CrudManager';
 import { ActiveBadge } from '../../../../components/admin/ui/Badge';
 import { CheckboxGroup, FormGrid, NumberInput, SectionTitle, Select, Switch, TextArea, TextInput } from '../../../../components/admin/ui/fields';
 import { ListField } from '../../../../components/admin/ui/ListField';
+import { LocationPicker } from '../../../../components/admin/ui/LocationPicker';
 import { str } from '../../../../components/admin/ui/useForm';
 import { TranslatedInput, TransTextArea, TransTextInput } from '../../../../components/admin/ui/translations';
 import { emptyTranslated, fa, toInputs } from '../../../../i18n/translated';
@@ -130,11 +131,25 @@ export const OfficesManager: React.FC<{ rows: OfficeRow[] }> = ({ rows }) => (
 
         <div>
           <SectionTitle>موقعیت روی نقشه</SectionTitle>
-          <FormGrid cols={3}>
-            <NumberInput label="عرض جغرافیایی (Latitude)" step="any" value={values.latitude} onChange={(v) => set('latitude', v)} error={errors.latitude} />
-            <NumberInput label="طول جغرافیایی (Longitude)" step="any" value={values.longitude} onChange={(v) => set('longitude', v)} error={errors.longitude} />
-            <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} />
-          </FormGrid>
+          <div className="space-y-4">
+            <LocationPicker
+              label="موقعیت دفتر"
+              required
+              latitude={values.latitude}
+              longitude={values.longitude}
+              onChange={(latitude, longitude) => {
+                set('latitude', latitude);
+                set('longitude', longitude);
+              }}
+              error={errors.latitude ?? errors.longitude}
+              hint="روی نقشه کلیک کنید یا پین را بکشید. نقشه و دکمه مسیریابی همین دفتر در صفحه «ارتباط با ما» دقیقاً همین نقطه را نشان می‌دهند."
+            />
+            <FormGrid cols={3}>
+              <NumberInput label="عرض جغرافیایی (Latitude)" step="any" value={values.latitude} onChange={(v) => set('latitude', v)} error={errors.latitude} />
+              <NumberInput label="طول جغرافیایی (Longitude)" step="any" value={values.longitude} onChange={(v) => set('longitude', v)} error={errors.longitude} />
+              <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} />
+            </FormGrid>
+          </div>
         </div>
 
         <Switch label="نمایش در سایت" checked={values.isActive} onChange={(v) => set('isActive', v)} />

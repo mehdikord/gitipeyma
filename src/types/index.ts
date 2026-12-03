@@ -13,9 +13,10 @@ export interface ServiceItem {
   category: string;
   categoryLabel: string;
   eyebrow: string | null;
+  // Short text for cards, menus and search results: the one written in the panel, or the start of the page's text.
   summary: string;
-  description: string;
-  detailedContent: string[];
+  // The short text only when it was written in the panel, for under the page title.
+  lead: string | null;
   features: string[];
   steps: { title: string; description: string }[];
   faqs: { question: string; answer: string }[];
@@ -23,6 +24,13 @@ export interface ServiceItem {
   icon: string | null;
   badge: string | null;
   highlight: boolean;
+  // The cargo insurance section (as on the home page) shows under the service page's text.
+  showInsurance: boolean;
+}
+
+/** A service with its page's body: HTML from the panel's editor, cleaned and ready to show. */
+export interface ServiceDetail extends ServiceItem {
+  html: string;
 }
 
 export interface ServiceCategoryItem {

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, CalendarClock, Copy, Eye, FileText, FolderOpen, Globe, ImageIcon, Save, Search, Send, Star, Tags, Undo2 } from 'lucide-react';
+import { ArrowRight, CalendarClock, Eye, FileText, FolderOpen, Globe, ImageIcon, Save, Search, Send, Star, Tags, Undo2 } from 'lucide-react';
 import type { ArticleForEdit } from '../../../../modules/articles/queries';
 import { saveArticle } from '../../../../modules/articles/actions';
 import { createQuickTag } from '../../../../modules/tags/actions';
@@ -11,7 +11,7 @@ import { Badge } from '../../../../components/admin/ui/Badge';
 import { Button, ButtonLink } from '../../../../components/admin/ui/Button';
 import { FormAlert, Option, Select, Switch, TextInput } from '../../../../components/admin/ui/fields';
 import { ImageField } from '../../../../components/admin/ui/ImageField';
-import { RichTextEditor } from '../../../../components/admin/ui/RichTextEditor';
+import { TransRichText } from '../../../../components/admin/ui/TransRichText';
 import { TagPicker } from '../../../../components/admin/ui/TagPicker';
 import { useForm } from '../../../../components/admin/ui/useForm';
 import { LanguageTabs, TranslatedInput, TranslationProvider, TransTextArea, TransTextInput, useEditingLocale } from '../../../../components/admin/ui/translations';
@@ -78,41 +78,6 @@ const Card: React.FC<{ title: string; icon: React.ElementType; children: React.R
     {children}
   </section>
 );
-
-/** The body in the language picked at the top; a translation can start from a copy of the Persian body. */
-const TransRichText: React.FC<{ value: TranslatedInput; onChange: (value: TranslatedInput) => void; error?: string }> = ({ value, onChange, error }) => {
-  const { locale } = useEditingLocale();
-  const source = value[SOURCE_LOCALE];
-  const canCopy = locale !== SOURCE_LOCALE && !value[locale].trim() && source.trim();
-  return (
-    <div>
-      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-[13px] font-bold text-[#0E1B30]">
-          متن مقاله
-          <span dir="ltr" className="rounded bg-[#E7EEFA] px-1.5 py-px text-[10px] font-black text-[#073C8C]">
-            {LOCALE_INFO[locale].short}
-          </span>
-        </span>
-        {canCopy && (
-          <Button variant="secondary" size="sm" icon={Copy} onClick={() => onChange({ ...value, [locale]: source })}>
-            شروع ترجمه از روی متن فارسی
-          </Button>
-        )}
-      </div>
-      {/* A fresh editor per language, so undo history and direction belong to that language */}
-      <RichTextEditor
-        key={locale}
-        value={value[locale]}
-        onChange={(html) => onChange({ ...value, [locale]: html })}
-        dir={LOCALE_INFO[locale].dir}
-        lang={locale}
-        invalid={Boolean(error)}
-        placeholder={locale === SOURCE_LOCALE ? 'متن مقاله را اینجا بنویسید...' : `ترجمه ${LOCALE_INFO[locale].adminName} متن مقاله...`}
-      />
-      {error && <p className="mt-1.5 text-xs text-[#DC2626]">{error}</p>}
-    </div>
-  );
-};
 
 const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -248,7 +213,7 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
         <FormAlert message={form.formError} />
 
         <div className={`${CARD} mb-5 overflow-hidden`}>
-          <LanguageTabs values={values} errors={errors} />
+          <LanguageTabs values={values} errors={errors} setValues={form.setValues} />
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -282,7 +247,15 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
                   onChange={(v) => set('excerpt', v)}
                   errors={errors}
                 />
-                <TransRichText value={values.content} onChange={(v) => set('content', v)} error={errors.content} />
+                <TransRichText
+                  label="متن مقاله"
+                  subject="متن مقاله"
+                  folder="articles"
+                  placeholder="متن مقاله را اینجا بنویسید..."
+                  value={values.content}
+                  onChange={(v) => set('content', v)}
+                  error={errors.content}
+                />
               </div>
             </Card>
 

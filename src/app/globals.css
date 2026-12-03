@@ -1423,3 +1423,10 @@ html.theme-switching *:not(.theme-toggle, .theme-toggle *) {
     font-size: 1.15rem;
   }
 }
+
+/* A service page's body: the same prose as an article, its opening paragraph read as the introduction */
+.service-prose > p:first-child {
+  color: var(--ink-soft);
+  font-size: 1.12em;
+  line-height: 2;
+}

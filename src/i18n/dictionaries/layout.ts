@@ -20,7 +20,7 @@ export const layout = defineMessages({
     },
     header: {
       officialAgent: 'تنها نمایندگی رسمی شرکت بین‌المللی رویال تراول در ترکیه',
-      dailyVip: 'سرویس‌های VIP روزانه تهران ⇄ استانبول',
+      dailyVip: 'اتوبوس VIP ترکیه به ایران استانبول - تبریز - تهران / آنکارا - تبریز - تهران',
       support247: '24/7 SUPPORT',
       homeAria: 'صفحه اصلی رویال تراول',
       brandLatin: 'ROYAL TRAVEL',
@@ -53,7 +53,7 @@ export const layout = defineMessages({
     },
     header: {
       officialAgent: 'The only official agency of Royal Travel in Turkey',
-      dailyVip: 'Daily VIP coaches Tehran ⇄ Istanbul',
+      dailyVip: 'VIP coaches from Turkey to Iran: Istanbul - Tabriz - Tehran / Ankara - Tabriz - Tehran',
       support247: '24/7 SUPPORT',
       homeAria: 'Royal Travel home page',
       brandLatin: 'ROYAL TRAVEL',
@@ -86,7 +86,7 @@ export const layout = defineMessages({
     },
     header: {
       officialAgent: "Royal Travel'ın Türkiye'deki tek resmi acentesi",
-      dailyVip: 'Her gün VIP otobüs Tahran ⇄ İstanbul',
+      dailyVip: 'Türkiye’den İran’a VIP otobüs: İstanbul - Tebriz - Tahran / Ankara - Tebriz - Tahran',
       support247: '7/24 DESTEK',
       homeAria: 'Royal Travel ana sayfa',
       brandLatin: 'ROYAL TRAVEL',

@@ -5,35 +5,26 @@ import { param } from '../../lib/pagination';
 import type { Prisma } from '../../generated/prisma/client';
 import { asTranslated, fa, Translated } from '../../i18n/translated';
 import { textSearch } from '../../lib/search';
+import { serviceBodyHtml } from './content';
 
 const ordered = [{ sortOrder: 'asc' as const }, { id: 'asc' as const }];
 
+// A row of the services list
 export type ServiceAdminRow = {
   id: number;
-  title: Translated;
   shortTitle: Translated;
   slug: string;
-  serviceCategoryId: number;
-  serviceGroupId: number | null;
+  icon: string | null;
   categoryTitle: string;
   groupTitle: string | null;
-  categoryLabel: Translated;
-  eyebrow: Translated;
-  badge: Translated;
-  icon: string | null;
-  image: string | null;
-  summary: Translated;
-  description: Translated;
-  content: Translated;
   isActive: boolean;
-  isHighlighted: boolean;
+  showInsurance: boolean;
   sortOrder: number;
-  features: { title: Translated }[];
-  steps: { title: Translated; description: Translated }[];
-  faqs: { question: Translated; answer: Translated }[];
   requestCount: number;
   pendingCount: number;
   formFieldCount: number;
+  // What the translations column checks
+  translations: { title: Translated; shortTitle: Translated; content: Translated };
 };
 
 export async function listServicesForAdmin(params: Record<string, string | string[] | undefined>): Promise<ServiceAdminRow[]> {
@@ -51,12 +42,19 @@ export async function listServicesForAdmin(params: Record<string, string | strin
     db.service.findMany({
       where,
       orderBy: ordered,
-      include: {
+      select: {
+        id: true,
+        title: true,
+        shortTitle: true,
+        slug: true,
+        icon: true,
+        description: true,
+        content: true,
+        isActive: true,
+        showInsurance: true,
+        sortOrder: true,
         category: { select: { title: true } },
         group: { select: { title: true } },
-        features: { orderBy: ordered },
-        steps: { orderBy: ordered },
-        faqs: { orderBy: ordered },
         _count: { select: { requests: true, formFields: true } },
       },
     }),
@@ -66,31 +64,96 @@ export async function listServicesForAdmin(params: Record<string, string | strin
 
   return services.map((service) => ({
     id: Number(service.id),
+    shortTitle: asTranslated(service.shortTitle),
+    slug: service.slug,
+    icon: service.icon,
+    categoryTitle: fa(service.category.title),
+    groupTitle: service.group ? fa(service.group.title) : null,
+    isActive: service.isActive,
+    showInsurance: service.showInsurance,
+    sortOrder: service.sortOrder,
+    requestCount: service._count.requests,
+    pendingCount: pendingBy.get(Number(service.id)) ?? 0,
+    formFieldCount: service._count.formFields,
+    translations: { title: asTranslated(service.title), shortTitle: asTranslated(service.shortTitle), content: serviceBodyHtml(service.description, service.content) },
+  }));
+}
+
+// Everything the edit page shows of one service
+export type ServiceForEdit = {
+  id: number;
+  title: Translated;
+  shortTitle: Translated;
+  slug: string;
+  serviceCategoryId: number;
+  serviceGroupId: number | null;
+  categoryLabel: Translated;
+  eyebrow: Translated;
+  badge: Translated;
+  icon: string | null;
+  image: string | null;
+  summary: Translated;
+  // HTML per language; a service from before the editor gets its old text converted (see content.ts)
+  content: Translated;
+  isActive: boolean;
+  isHighlighted: boolean;
+  showInsurance: boolean;
+  sortOrder: number;
+  features: { title: Translated }[];
+  steps: { title: Translated; description: Translated }[];
+  faqs: { question: Translated; answer: Translated }[];
+  requestCount: number;
+  formFieldCount: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export async function getServiceForAdmin(id: number): Promise<ServiceForEdit | null> {
+  await requireRoot();
+  if (!Number.isInteger(id) || id <= 0) return null;
+  const service = await db.service.findUnique({
+    where: { id },
+    include: {
+      features: { orderBy: ordered },
+      steps: { orderBy: ordered },
+      faqs: { orderBy: ordered },
+      _count: { select: { requests: true, formFields: true } },
+    },
+  });
+  if (!service) return null;
+  return {
+    id: Number(service.id),
     title: asTranslated(service.title),
     shortTitle: asTranslated(service.shortTitle),
     slug: service.slug,
     serviceCategoryId: Number(service.serviceCategoryId),
     serviceGroupId: service.serviceGroupId === null ? null : Number(service.serviceGroupId),
-    categoryTitle: fa(service.category.title),
-    groupTitle: service.group ? fa(service.group.title) : null,
     categoryLabel: asTranslated(service.categoryLabel),
     eyebrow: asTranslated(service.eyebrow),
     badge: asTranslated(service.badge),
     icon: service.icon,
     image: service.image,
     summary: asTranslated(service.summary),
-    description: asTranslated(service.description),
-    content: asTranslated(service.content),
+    content: serviceBodyHtml(service.description, service.content),
     isActive: service.isActive,
     isHighlighted: service.isHighlighted,
+    showInsurance: service.showInsurance,
     sortOrder: service.sortOrder,
     features: service.features.map((feature) => ({ title: asTranslated(feature.title) })),
     steps: service.steps.map((step) => ({ title: asTranslated(step.title), description: asTranslated(step.description) })),
     faqs: service.faqs.map((faq) => ({ question: asTranslated(faq.question), answer: asTranslated(faq.answer) })),
     requestCount: service._count.requests,
-    pendingCount: pendingBy.get(Number(service.id)) ?? 0,
     formFieldCount: service._count.formFields,
-  }));
+    createdAt: service.createdAt.toISOString(),
+    updatedAt: service.updatedAt.toISOString(),
+  };
+}
+
+/** Where a new service goes in the display order: after the last one. */
+export async function nextServiceSortOrder() {
+  await requireRoot();
+  const last = await db.service.aggregate({ _max: { sortOrder: true } });
+  return (last._max.sortOrder ?? 0) + 1;
 }
 
 export async function categoryOptions() {

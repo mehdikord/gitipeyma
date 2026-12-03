@@ -144,3 +144,24 @@ html:has(dialog[open]) {
 .rich-editor .ProseMirror.resize-cursor {
   cursor: col-resize;
 }
+
+/* The auto translate progress bar: a light sweep shows it is working while a slice is being translated */
+.auto-translate-bar {
+  background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.35) 50%, transparent 100%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: auto-translate-sweep 1.4s linear infinite;
+}
+@keyframes auto-translate-sweep {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auto-translate-bar {
+    animation: none;
+  }
+}

@@ -3,18 +3,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, CheckCircle2, ChevronDown, ChevronLeft, Coffee, PhoneCall, Tv, Wifi } from 'lucide-react';
-import type { CurrencyRate, ServiceItem } from '../../types';
+import type { CurrencyRate, ServiceDetail, ServiceItem } from '../../types';
 import { useRevealOnce } from '../../hooks/useRevealOnce';
 import { telHref } from '../../utils/contact';
 import { useSite } from '../site/SiteProvider';
 import { ServiceImage } from '../ui/ServiceImage';
 import { ServiceRequestForm } from './ServiceRequestForm';
 import { CurrencyCalculator } from './CurrencyCalculator';
+import { CargoInsuranceSection } from '../home/CargoInsuranceSection';
 import { useI18n } from '../../i18n/I18nProvider';
 import type { PublicFormField } from '../../modules/serviceForms/fields';
 
 interface ServiceDetailViewProps {
-  service: ServiceItem;
+  service: ServiceDetail;
   relatedServices: ServiceItem[];
   // The questions of this service's request form, after the name and phone number.
   formFields: PublicFormField[];
@@ -38,7 +39,17 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({ service, r
   const stepsRef = useRef<HTMLElement>(null);
   const stepsReveal = useRevealOnce(stepsRef);
 
-  const sections = SECTIONS.filter((id) => id !== 'faq' || service.faqs.length > 0).map((id) => ({ id, label: t.sections[id] }));
+  const isBus = service.slug === 'bus-vip-tehran-istanbul';
+  const hasCalculator = Boolean(currencies && currencies.rates.length > 0);
+  // A part of the page with nothing written in it is left out, along with its link in the bar
+  const shown: Record<(typeof SECTIONS)[number], boolean> = {
+    about: Boolean(service.html) || hasCalculator || isBus,
+    benefits: service.features.length > 0,
+    steps: service.steps.length > 0,
+    faq: service.faqs.length > 0,
+    request: true,
+  };
+  const sections = SECTIONS.filter((id) => shown[id]).map((id) => ({ id, label: t.sections[id] }));
 
   useEffect(() => {
     const spy = new IntersectionObserver(
@@ -88,7 +99,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({ service, r
           <div className="max-w-[40rem]">
             {service.badge && <p className="mt-5 text-sm font-bold text-gold">{service.badge}</p>}
             <h1 className="mt-2 text-[2rem] sm:text-[2.6rem] xl:text-5xl font-black leading-[1.3] text-ink [text-wrap:balance]">{service.title}</h1>
-            <p className="mt-4 text-[15px] sm:text-lg leading-[1.95] text-ink-soft">{service.summary}</p>
+            {service.lead && <p className="mt-4 text-[15px] sm:text-lg leading-[1.95] text-ink-soft">{service.lead}</p>}
 
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
               <a
@@ -133,25 +144,20 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({ service, r
       </nav>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {shown.about && (
         <section id="about" className="service-anchor pt-12 sm:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14">
           <h2 className={`${SECTION_TITLE} lg:col-span-3`}>{t.aboutTitle}</h2>
-          <div className="lg:col-span-9">
-            <p className="max-w-3xl text-lg sm:text-xl leading-[2] text-ink-soft">{service.description}</p>
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 max-w-4xl">
-              {service.detailedContent.map((paragraph) => (
-                <p key={paragraph} className="text-[15px] leading-[2] text-ink-muted">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+          <div className="lg:col-span-9 min-w-0">
+            {/* The page's text as written in the panel's editor, cleaned on the server */}
+            {service.html && <div className="article-prose service-prose max-w-4xl" dangerouslySetInnerHTML={{ __html: service.html }} />}
 
-            {currencies && currencies.rates.length > 0 && (
+            {hasCalculator && currencies && (
               <div className="mt-10">
                 <CurrencyCalculator rates={currencies.rates} feePercent={currencies.feePercent} />
               </div>
             )}
 
-            {service.slug === 'bus-vip-tehran-istanbul' && (
+            {isBus && (
               <div className="mt-10 rounded-2xl bg-surface p-5 sm:p-7">
                 <h3 className="flex items-center gap-2.5 text-lg font-extrabold text-ink-strong">
                   <Calendar aria-hidden="true" className="w-5 h-5 text-gold" />
@@ -183,7 +189,15 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({ service, r
             )}
           </div>
         </section>
+        )}
+      </div>
 
+      {/* Ticked "show insurance" in the panel: the home page's insurance section, full width under the text,
+          its quote button leading to this service's own request form */}
+      {service.showInsurance && <CargoInsuranceSection requestHref="#request" className="mt-14 sm:mt-20 border-t" />}
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {shown.benefits && (
         <section id="benefits" className="service-anchor pt-14 sm:pt-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14">
           <h2 className={`${SECTION_TITLE} lg:col-span-3`}>{t.benefitsTitle}</h2>
           <ul className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-ink/10">
@@ -195,7 +209,9 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({ service, r
             ))}
           </ul>
         </section>
+        )}
 
+        {shown.steps && (
         <section ref={stepsRef} id="steps" data-reveal={stepsReveal} className="service-anchor pt-14 sm:pt-20">
           <h2 className={SECTION_TITLE}>{t.stepsTitle}</h2>
           <ol className="mt-8 grid grid-cols-1 lg:grid-cols-4 gap-x-8">
@@ -217,6 +233,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({ service, r
             ))}
           </ol>
         </section>
+        )}
 
         {service.faqs.length > 0 && (
           <section id="faq" className="service-anchor pt-14 sm:pt-20 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14">

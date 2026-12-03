@@ -4,8 +4,15 @@ import { flag, optionalText, requiredText, sortOrder, translatedText } from '../
 const hour = (label: string) =>
   z.coerce.number({ error: `${label} را وارد کنید.` }).int({ error: `${label} عدد صحیح است.` }).min(0, { error: `${label} بین ۰ تا ۲۴ است.` }).max(24, { error: `${label} بین ۰ تا ۲۴ است.` });
 
+// Empty is not 0: an office with no pin chosen must not land in the ocean off Africa
 const coordinate = (label: string, limit: number) =>
-  z.coerce.number({ error: `${label} را وارد کنید.` }).min(-limit, { error: `${label} معتبر نیست.` }).max(limit, { error: `${label} معتبر نیست.` });
+  z.preprocess(
+    (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+    z.coerce
+      .number({ error: `موقعیت دفتر را روی نقشه انتخاب کنید (${label}).` })
+      .min(-limit, { error: `${label} معتبر نیست.` })
+      .max(limit, { error: `${label} معتبر نیست.` }),
+  );
 
 export const officeSchema = z
   .object({

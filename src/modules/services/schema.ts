@@ -12,11 +12,14 @@ export const serviceSchema = z.object({
   badge: translatedText('نشان'),
   icon: optionalText('آیکن', 50),
   image: imagePath(),
-  summary: translatedText('خلاصه', 2000, { required: true }),
-  description: translatedText('معرفی', 5000, { required: true }),
-  content: translatedText('متن تکمیلی', 20000),
+  // For cards, menus and search results; empty: made from the start of the page's text
+  summary: translatedText('توضیح کوتاه', 500),
+  // The page's body: HTML from the rich text editor, cleaned in the action
+  content: translatedText('محتوای صفحه', 400_000),
   isActive: flag,
   isHighlighted: flag,
+  // The home page's cargo insurance section, under the service page's text
+  showInsurance: flag,
   sortOrder,
   features: z.array(z.object({ title: translatedText('متن ویژگی', 500, { required: true }) })).max(30, { error: 'حداکثر ۳۰ ویژگی.' }).default([]),
   steps: z

@@ -44,9 +44,9 @@ import { IMAGE_ACCEPT, uploadImage } from './upload';
 import { FOCUS } from './styles';
 
 /**
- * The editor for an article's body: headings, formatting, colors, lists, quotes, code, links,
- * pictures (uploaded, pasted or dropped in) and tables. It reads and writes HTML; the server cleans
- * that HTML again when it is saved (src/modules/articles/html.ts).
+ * The editor for an article's or a service page's body: headings, formatting, colors, lists, quotes,
+ * code, links, pictures (uploaded, pasted or dropped in) and tables. It reads and writes HTML; the
+ * server cleans that HTML again when it is saved (src/modules/articles/html.ts).
  */
 
 type Props = {
@@ -59,6 +59,8 @@ type Props = {
   folder?: string;
   invalid?: boolean;
   id?: string;
+  // What the text is, for screen readers: "متن مقاله"
+  label?: string;
 };
 
 const TEXT_COLORS = ['#094BAF', '#C6A15B', '#1D4ED8', '#B91C1C', '#15803D', '#7C3AED', '#0E1B30', '#64748B'];
@@ -349,12 +351,14 @@ const ContextBar: React.FC<{ editor: Editor }> = ({ editor }) => {
 
 // ---- The editor --------------------------------------------------------------------------
 
-export const RichTextEditor: React.FC<Props> = ({ value, onChange, dir, lang, placeholder = 'متن مقاله را اینجا بنویسید...', folder = 'articles', invalid, id }) => {
+export const RichTextEditor: React.FC<Props> = ({ value, onChange, dir, lang, placeholder = 'متن مقاله را اینجا بنویسید...', folder = 'articles', invalid, id, label = 'متن مقاله' }) => {
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
   const editorRef = useRef<Editor | null>(null);
+  // The HTML the editor last reported, to tell its own changes from a value set from outside
+  const emitted = useRef(value);
 
   const insertImages = async (files: File[], at?: number) => {
     const editor = editorRef.current;
@@ -396,7 +400,7 @@ export const RichTextEditor: React.FC<Props> = ({ value, onChange, dir, lang, pl
     ],
     content: value,
     editorProps: {
-      attributes: { class: 'article-prose rich-editor-content', dir, lang, ...(id ? { id } : {}), 'aria-label': 'متن مقاله', 'aria-multiline': 'true' },
+      attributes: { class: 'article-prose rich-editor-content', dir, lang, ...(id ? { id } : {}), 'aria-label': label, 'aria-multiline': 'true' },
       // Pictures pasted or dropped into the text are uploaded rather than kept inline
       handlePaste: (_view, event) => {
         const files = imageFiles(event.clipboardData?.files);
@@ -414,9 +418,21 @@ export const RichTextEditor: React.FC<Props> = ({ value, onChange, dir, lang, pl
         return true;
       },
     },
-    onUpdate: ({ editor }) => onChange(editor.isEmpty ? '' : editor.getHTML()),
+    onUpdate: ({ editor }) => {
+      const html = editor.isEmpty ? '' : editor.getHTML();
+      emitted.current = html;
+      onChange(html);
+    },
   });
   editorRef.current = editor;
+
+  // A value set from outside (the auto translate button) replaces the text; the editor's own edits,
+  // which come back through onChange, are left alone
+  useEffect(() => {
+    if (!editor || value === emitted.current) return;
+    emitted.current = value;
+    editor.commands.setContent(value || '', { emitUpdate: false });
+  }, [editor, value]);
 
   // Esc leaves full screen; the page behind does not scroll meanwhile
   useEffect(() => {

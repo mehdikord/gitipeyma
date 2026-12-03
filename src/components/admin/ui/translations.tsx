@@ -4,6 +4,7 @@ import React, { createContext, useContext, useId, useState } from 'react';
 import { Check, Languages } from 'lucide-react';
 import { LOCALES, LOCALE_INFO, Locale, SOURCE_LOCALE } from '../../../i18n/config';
 import { FOCUS, INPUT, inputBorder } from './styles';
+import { AutoTranslate, type SetValues } from './AutoTranslate';
 
 /**
  * Editing content in several languages. A form holds every translatable field as { fa, en, tr };
@@ -49,8 +50,11 @@ export function translationProgress(values: unknown): Record<Locale, { done: num
 
 const faNum = (value: number) => value.toLocaleString('fa-IR');
 
-/** The language switcher of a form, with how far each language is and whether it has errors. */
-export const LanguageTabs: React.FC<{ values: unknown; errors?: Record<string, string> }> = ({ values, errors = {} }) => {
+/**
+ * The language switcher of a form, with how far each language is and whether it has errors.
+ * Given the form's setValues, it also offers the auto translate button for the empty languages.
+ */
+export const LanguageTabs: React.FC<{ values: unknown; errors?: Record<string, string>; setValues?: SetValues }> = ({ values, errors = {}, setValues }) => {
   const { locale: current, setLocale } = useEditingLocale();
   const progress = translationProgress(values);
   const errorKeys = Object.keys(errors);
@@ -100,6 +104,7 @@ export const LanguageTabs: React.FC<{ values: unknown; errors?: Record<string, s
       {current !== SOURCE_LOCALE && (
         <span className="text-xs text-[#5D6B82]">متن فارسی هر فیلد زیر آن نمایش داده می‌شود. فیلد خالی در سایت با متن زبان دیگر پر می‌شود.</span>
       )}
+      {setValues && <AutoTranslate values={values} setValues={setValues} />}
     </div>
   );
 };
