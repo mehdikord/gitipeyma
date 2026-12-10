@@ -20,6 +20,8 @@ export const common = defineMessages({
       officeTitle: 'دفتر {name} روی نقشه',
       officeLead: 'موقعیت دقیق دفتر {name} را روی نقشه ببینید و برای مراجعه حضوری، مسیر را مستقیم از گوگل مپ بگیرید.',
       officeMapTitle: 'نقشه موقعیت دفتر {name} رویال تراول',
+      addressEyebrow: 'آدرس',
+      addressLead: 'در قلب منطقه فاتیح استانبول، در آکسارای.',
     },
     meta: {
       title: 'رویال تراول | Royal Travel',
@@ -53,6 +55,8 @@ export const common = defineMessages({
       officeTitle: 'Our {name} office on the map',
       officeLead: 'See exactly where our {name} office is, and get directions straight from Google Maps for your visit.',
       officeMapTitle: 'Map of the Royal Travel {name} office',
+      addressEyebrow: 'Address',
+      addressLead: 'In the heart of Fatih, Istanbul, in Aksaray.',
     },
     meta: {
       title: 'Royal Travel',
@@ -86,6 +90,8 @@ export const common = defineMessages({
       officeTitle: '{name} ofisimiz haritada',
       officeLead: '{name} ofisimizin tam konumunu haritada görün ve ziyaretiniz için yol tarifini doğrudan Google Haritalar’dan alın.',
       officeMapTitle: 'Royal Travel {name} ofisinin haritası',
+      addressEyebrow: 'Adres',
+      addressLead: 'İstanbul Fatih’in kalbinde, Aksaray’da.',
     },
     meta: {
       title: 'Royal Travel',

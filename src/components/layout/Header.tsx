@@ -140,21 +140,16 @@ export const Header: React.FC = () => {
               }`}
             />
 
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="whitespace-nowrap text-xl sm:text-2xl font-black text-ink tracking-tight">
-                  {brand}
+            <div className="flex items-center gap-2">
+              <span className="whitespace-nowrap text-xl sm:text-2xl font-black text-ink tracking-tight">
+                {brand}
+              </span>
+              {/* The Latin name only adds anything next to the Persian one */}
+              {locale === 'fa' && (
+                <span className="hidden xl:inline whitespace-nowrap font-['Plus_Jakarta_Sans',sans-serif] text-xs font-extrabold tracking-widest text-brand bg-brand/10 px-1.5 py-0.5 rounded border border-brand/30">
+                  ROYAL TRAVEL
                 </span>
-                {/* The Latin name only adds anything next to the Persian one */}
-                {locale === 'fa' && (
-                  <span className="hidden xl:inline whitespace-nowrap font-['Plus_Jakarta_Sans',sans-serif] text-xs font-extrabold tracking-widest text-brand bg-brand/10 px-1.5 py-0.5 rounded border border-brand/30">
-                    ROYAL TRAVEL
-                  </span>
-                )}
-              </div>
-              <p className="text-[10px] text-ink-muted font-medium tracking-wide">
-                {t.tagline}
-              </p>
+              )}
             </div>
           </Link>
 

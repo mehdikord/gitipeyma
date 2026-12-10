@@ -6,6 +6,8 @@ import type { Prisma } from '../../generated/prisma/client';
 import { asTranslated, fa, Translated } from '../../i18n/translated';
 import { textSearch } from '../../lib/search';
 import { serviceBodyHtml } from './content';
+import { serviceLanguages } from './languages';
+import type { Locale } from '../../i18n/config';
 
 const ordered = [{ sortOrder: 'asc' as const }, { id: 'asc' as const }];
 
@@ -18,6 +20,7 @@ export type ServiceAdminRow = {
   categoryTitle: string;
   groupTitle: string | null;
   isActive: boolean;
+  activeLanguages: Locale[];
   showInsurance: boolean;
   sortOrder: number;
   requestCount: number;
@@ -51,6 +54,7 @@ export async function listServicesForAdmin(params: Record<string, string | strin
         description: true,
         content: true,
         isActive: true,
+        activeLanguages: true,
         showInsurance: true,
         sortOrder: true,
         category: { select: { title: true } },
@@ -70,6 +74,7 @@ export async function listServicesForAdmin(params: Record<string, string | strin
     categoryTitle: fa(service.category.title),
     groupTitle: service.group ? fa(service.group.title) : null,
     isActive: service.isActive,
+    activeLanguages: serviceLanguages(service.activeLanguages),
     showInsurance: service.showInsurance,
     sortOrder: service.sortOrder,
     requestCount: service._count.requests,
@@ -96,6 +101,7 @@ export type ServiceForEdit = {
   // HTML per language; a service from before the editor gets its old text converted (see content.ts)
   content: Translated;
   isActive: boolean;
+  activeLanguages: Locale[];
   isHighlighted: boolean;
   showInsurance: boolean;
   sortOrder: number;
@@ -136,6 +142,7 @@ export async function getServiceForAdmin(id: number): Promise<ServiceForEdit | n
     summary: asTranslated(service.summary),
     content: serviceBodyHtml(service.description, service.content),
     isActive: service.isActive,
+    activeLanguages: serviceLanguages(service.activeLanguages),
     isHighlighted: service.isHighlighted,
     showInsurance: service.showInsurance,
     sortOrder: service.sortOrder,

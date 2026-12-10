@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useTransition } from 'react';
-import { AlertCircle, PhoneCall, Plane, Send, ShieldCheck, X } from 'lucide-react';
+import { AlertCircle, MessageCircle, PhoneCall, Plane, Send, ShieldCheck, X } from 'lucide-react';
 import { CITIES, LonLat, ROAD_PATH, STAGE, project, roadFraction } from '../home/hero/geo';
 import { telHref } from '../../utils/contact';
 import { validateFullName, validateMessage, validatePhoneNumber } from '../../utils/validation';
@@ -91,8 +91,8 @@ const TicketRoute: React.FC<{ done: number }> = ({ done }) => {
 // ---- Page ----------------------------------------------------------------------
 
 export const ConsultationPage: React.FC<{ services: TopicService[] }> = ({ services }) => {
-  const SUPPORT_PHONE = useSite().settings.support_phone;
-  const { t: { consultation: t }, locale, num } = useI18n();
+  const { support_phone: SUPPORT_PHONE, whatsapp_number: WHATSAPP_NUMBER } = useSite().settings;
+  const { t: { consultation: t }, locale, num, fill } = useI18n();
   // Set only when the visitor came from a service's "consult about this" link
   const [service, setService] = useState<TopicService | null>(null);
   const [fullName, setFullName] = useState('');
@@ -132,6 +132,8 @@ export const ConsultationPage: React.FC<{ services: TopicService[] }> = ({ servi
         setReference(result.data!.reference);
         setServerErrors({});
         setFormError(null);
+        const whatsappText = fill(t.whatsappText, { name: fullName.trim(), phone: phone.trim(), message: message.trim() });
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappText)}`, '_blank', 'noopener,noreferrer');
       } else {
         setServerErrors(result.errors ?? {});
         setFormError(result.message ?? null);
@@ -178,7 +180,21 @@ export const ConsultationPage: React.FC<{ services: TopicService[] }> = ({ servi
 
               <div className="px-5 sm:px-8 pt-7 pb-7 sm:pb-8 text-start">
                 {reference ? (
-                  <RequestReceived reference={reference} title={t.receivedTitle} text={t.receivedText} onReset={startOver} resetLabel={t.another} />
+                  <>
+                    <RequestReceived reference={reference} title={t.receivedTitle} text={t.receivedText} onReset={startOver} resetLabel={t.another} />
+                    <div className="mt-7 rounded-xl border border-ink/10 bg-surface p-4 sm:p-5">
+                      <a
+                        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fill(t.whatsappText, { name: fullName.trim(), phone: phone.trim(), message: message.trim() }))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex w-full sm:w-auto items-center justify-center gap-2.5 min-h-12 px-6 rounded-lg bg-[#128C4B] text-white font-black text-[15px] hover:bg-[#0E7440] transition-colors ${FOCUS}`}
+                      >
+                        <MessageCircle aria-hidden="true" className="w-5 h-5" />
+                        <span>{t.whatsappSend}</span>
+                      </a>
+                      <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">{t.whatsappNote}</p>
+                    </div>
+                  </>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate>
                     <div className="flex flex-wrap items-center justify-between gap-3">

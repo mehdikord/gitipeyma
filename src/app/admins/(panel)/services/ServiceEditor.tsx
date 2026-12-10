@@ -9,14 +9,14 @@ import { saveService } from '../../../../modules/services/actions';
 import { SERVICE_ICONS, serviceIcon } from '../../../../modules/services/icons';
 import { Badge } from '../../../../components/admin/ui/Badge';
 import { Button, ButtonLink } from '../../../../components/admin/ui/Button';
-import { FormAlert, FormGrid, NumberInput, Option, Select, Switch, TextInput } from '../../../../components/admin/ui/fields';
+import { CheckboxGroup, FormAlert, FormGrid, NumberInput, Option, Select, Switch, TextInput } from '../../../../components/admin/ui/fields';
 import { ImageField } from '../../../../components/admin/ui/ImageField';
 import { ListField } from '../../../../components/admin/ui/ListField';
 import { TransRichText } from '../../../../components/admin/ui/TransRichText';
 import { useForm } from '../../../../components/admin/ui/useForm';
 import { LanguageTabs, TranslatedInput, TranslationProvider, TransTextArea, TransTextInput, useEditingLocale } from '../../../../components/admin/ui/translations';
 import { CARD } from '../../../../components/admin/ui/styles';
-import { LOCALE_INFO, SOURCE_LOCALE } from '../../../../i18n/config';
+import { LOCALES, LOCALE_INFO, SOURCE_LOCALE, type Locale } from '../../../../i18n/config';
 import { emptyTranslated, toInputs } from '../../../../i18n/translated';
 
 type Values = {
@@ -33,6 +33,7 @@ type Values = {
   summary: TranslatedInput;
   content: TranslatedInput;
   isActive: boolean;
+  activeLanguages: Locale[];
   isHighlighted: boolean;
   showInsurance: boolean;
   sortOrder: string;
@@ -42,6 +43,8 @@ type Values = {
 };
 
 const ICON_OPTIONS: Option[] = Object.entries(SERVICE_ICONS).map(([value, { label }]) => ({ value, label }));
+
+const LANGUAGE_OPTIONS: Option[] = LOCALES.map((locale) => ({ value: locale, label: LOCALE_INFO[locale].adminName }));
 
 const fa = (n: number) => n.toLocaleString('fa-IR');
 const persianDate = (value: string) => new Date(value).toLocaleString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -61,6 +64,7 @@ const valuesOf = (service: ServiceForEdit | null, defaults: { categoryId: string
   summary: service ? toInputs(service.summary) : emptyTranslated(),
   content: service ? toInputs(service.content) : emptyTranslated(),
   isActive: service?.isActive ?? true,
+  activeLanguages: service?.activeLanguages ?? [...LOCALES],
   isHighlighted: service?.isHighlighted ?? false,
   showInsurance: service?.showInsurance ?? false,
   sortOrder: String(service?.sortOrder ?? defaults.sortOrder),
@@ -352,6 +356,15 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
             <Card title="نمایش" icon={Settings2}>
               <div className="space-y-4">
                 <Switch label="فعال" hint="غیرفعال‌ها در سایت دیده نمی‌شوند." checked={values.isActive} onChange={(v) => set('isActive', v)} />
+                <CheckboxGroup
+                  label="زبان‌های فعال"
+                  hint="خدمت فقط در نسخه‌های زبانی انتخاب‌شده سایت نمایش داده می‌شود و فرم آن فعال است؛ در زبان‌های دیگر دیده نمی‌شود."
+                  required
+                  values={values.activeLanguages}
+                  options={LANGUAGE_OPTIONS}
+                  onChange={(v) => set('activeLanguages', v as Locale[])}
+                  error={errors.activeLanguages}
+                />
                 <Switch label="خدمت ویژه" checked={values.isHighlighted} onChange={(v) => set('isHighlighted', v)} />
                 <Switch
                   label="نمایش اطلاعات بیمه"

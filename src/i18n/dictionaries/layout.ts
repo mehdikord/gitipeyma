@@ -3,6 +3,7 @@ import { defineMessages } from './define';
 // The header and footer around every page.
 export const layout = defineMessages({
   fa: {
+    quickConsultation: 'مشاوره سریع',
     footer: {
       homeAria: 'صفحه اصلی رویال تراول',
       tagline: 'نمایندگی رسمی و خدمات فرامرزی',
@@ -24,7 +25,6 @@ export const layout = defineMessages({
       support247: '24/7 SUPPORT',
       homeAria: 'صفحه اصلی رویال تراول',
       brandLatin: 'ROYAL TRAVEL',
-      tagline: 'نمایندگی رسمی گیتی پیما',
       nav: { home: 'صفحه اصلی', services: 'فهرست خدمات', blog: 'مقالات', about: 'درباره رویال تراول', contact: 'ارتباط با ما' },
       consultation: 'درخواست مشاوره',
       consultationShort: 'مشاوره',
@@ -36,6 +36,7 @@ export const layout = defineMessages({
     },
   },
   en: {
+    quickConsultation: 'Quick consultation',
     footer: {
       homeAria: 'Royal Travel home page',
       tagline: 'Official agency for cross-border services',
@@ -57,7 +58,6 @@ export const layout = defineMessages({
       support247: '24/7 SUPPORT',
       homeAria: 'Royal Travel home page',
       brandLatin: 'ROYAL TRAVEL',
-      tagline: 'Official agency of Giti Peyma',
       nav: { home: 'Home', services: 'Services', blog: 'Articles', about: 'About Royal Travel', contact: 'Contact' },
       consultation: 'Book a consultation',
       consultationShort: 'Consult',
@@ -69,6 +69,7 @@ export const layout = defineMessages({
     },
   },
   tr: {
+    quickConsultation: 'Hızlı danışmanlık',
     footer: {
       homeAria: 'Royal Travel ana sayfa',
       tagline: 'Sınır ötesi hizmetlerde resmi acente',
@@ -90,7 +91,6 @@ export const layout = defineMessages({
       support247: '7/24 DESTEK',
       homeAria: 'Royal Travel ana sayfa',
       brandLatin: 'ROYAL TRAVEL',
-      tagline: 'Giti Peyma resmi acentesi',
       nav: { home: 'Ana sayfa', services: 'Hizmetler', blog: 'Makaleler', about: 'Royal Travel Hakkında', contact: 'İletişim' },
       consultation: 'Danışmanlık alın',
       consultationShort: 'Danışmanlık',

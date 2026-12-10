@@ -17,6 +17,7 @@ import { PageHeader } from '../../../../components/admin/ui/PageHeader';
 import { useToast } from '../../../../components/admin/ui/Toast';
 import { TranslationStatus } from '../../../../components/admin/ui/translations';
 import { fa, toInputs } from '../../../../i18n/translated';
+import { LOCALE_INFO } from '../../../../i18n/config';
 
 const num = (n: number) => n.toLocaleString('fa-IR');
 const ACTION_LINK = 'inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#3E4C63] hover:bg-[#EEF2F8]';
@@ -139,7 +140,16 @@ export const ServicesManager: React.FC<{ services: ServiceAdminRow[]; categories
               </Link>
             ),
           },
-          { key: 'state', header: 'وضعیت', cell: (row) => <ActiveBadge active={row.isActive} /> },
+          {
+            key: 'state',
+            header: 'وضعیت',
+            cell: (row) => (
+              <span className="flex flex-col items-start gap-1">
+                <ActiveBadge active={row.isActive} />
+                <span className="text-[11px] text-[#5D6B82]">{row.activeLanguages.map((locale) => LOCALE_INFO[locale].adminName).join('، ')}</span>
+              </span>
+            ),
+          },
           {
             key: 'translations',
             header: 'ترجمه',

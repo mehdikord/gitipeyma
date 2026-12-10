@@ -3,6 +3,7 @@ import { connection } from 'next/server';
 import { db } from '../lib/db';
 import { LOCALES, Locale, localePath } from '../i18n/config';
 import { asTranslated } from '../i18n/translated';
+import { serviceLanguages } from '../modules/services/languages';
 import { absoluteUrl, siteUrl } from '../lib/seo';
 
 /**
@@ -20,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     db.service.findMany({
       where: { isActive: true },
       orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
-      select: { slug: true, image: true, updatedAt: true },
+      select: { slug: true, image: true, updatedAt: true, activeLanguages: true },
     }),
     db.service.aggregate({ where: { isActive: true }, _max: { updatedAt: true } }),
     db.setting.aggregate({ _max: { updatedAt: true } }),
@@ -74,6 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: 'weekly',
         priority: 0.8,
         images: service.image ? [absoluteUrl(base, service.image)] : undefined,
+        locales: serviceLanguages(service.activeLanguages),
       }),
     ),
     ...entries('/blog', {

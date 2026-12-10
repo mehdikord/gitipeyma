@@ -80,6 +80,8 @@ export const serviceSeeder: Seeder = async (db) => {
         image: service.image,
         icon: ICONS[service.slug] ?? null,
         badge: service.badge ?? {},
+        // Seeded services are published in every language; the panel can narrow this later
+        activeLanguages: [...LOCALES],
         isHighlighted: Boolean('highlight' in service && service.highlight),
         sortOrder: index + 1,
         features: { create: service.features.map((title, order) => ({ title, sortOrder: order + 1 })) },

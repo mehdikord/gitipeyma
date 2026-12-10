@@ -116,7 +116,7 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
-        <LocationSection />
+        <LocationSection addressOnly />
 
         {/* Call to action */}
         <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-surface via-canvas to-surface border border-brand/30 text-center space-y-5">

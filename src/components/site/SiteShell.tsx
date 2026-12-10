@@ -1,6 +1,7 @@
 import React from 'react';
 import { Header } from '../layout/Header';
 import { Footer } from '../layout/Footer';
+import { QuickConsultationButton } from '../layout/QuickConsultationButton';
 import { getSiteData } from '../../modules/site/queries';
 import { SiteProvider } from './SiteProvider';
 
@@ -13,6 +14,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
+        <QuickConsultationButton />
       </div>
     </SiteProvider>
   );

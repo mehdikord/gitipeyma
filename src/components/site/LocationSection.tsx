@@ -18,8 +18,9 @@ const telHref = (phone: string) => `tel:${phone.replace(/[\s()-]/g, '')}`;
  * position and links from the "map" settings.
  * With `office` (the contact page, following the office chosen there): that office at the exact pin
  * picked for it on the map in the admin panel.
+ * With `addressOnly` (the about page): the same office details, without the map or its buttons.
  */
-export const LocationSection: React.FC<{ className?: string; office?: Office }> = ({ className = '', office: chosen }) => {
+export const LocationSection: React.FC<{ className?: string; office?: Office; addressOnly?: boolean }> = ({ className = '', office: chosen, addressOnly = false }) => {
   const { settings, offices } = useSite();
   const { t: { common: { location: t } }, locale, fill } = useI18n();
   const map = (chosen && officePointMap(chosen, locale)) || officeMap(settings, locale);
@@ -27,10 +28,10 @@ export const LocationSection: React.FC<{ className?: string; office?: Office }> 
   // Which map has finished loading, so a new office's map fades in again
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const loaded = loadedUrl === map.embedUrl;
-  if (!map.placeUrl) return null;
+  if (!addressOnly && !map.placeUrl) return null;
 
   const title = chosen ? fill(t.officeTitle, { name: chosen.name }) : t.title;
-  const lead = chosen ? fill(t.officeLead, { name: chosen.name }) : t.lead;
+  const lead = addressOnly ? t.addressLead : chosen ? fill(t.officeLead, { name: chosen.name }) : t.lead;
   const mapTitle = chosen ? fill(t.officeMapTitle, { name: chosen.name }) : t.mapTitle;
 
   const details = [
@@ -51,13 +52,13 @@ export const LocationSection: React.FC<{ className?: string; office?: Office }> 
     <section aria-labelledby="office-location-title" className={`loc-section relative ${className}`}>
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10 items-stretch">
         {/* The office, and the ways to get there */}
-        <div className="lg:col-span-5 xl:col-span-4 flex flex-col text-start">
+        <div className={`${addressOnly ? 'lg:col-span-12' : 'lg:col-span-5 xl:col-span-4'} flex flex-col text-start`}>
           <p className="flex items-center gap-2 text-xs font-extrabold text-gold">
             <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
               <span className="absolute inset-0 rounded-full bg-gold-fill/70 animate-ping motion-reduce:animate-none" />
               <span className="relative h-2.5 w-2.5 rounded-full bg-gold-fill" />
             </span>
-            {t.eyebrow}
+            {addressOnly ? t.addressEyebrow : t.eyebrow}
           </p>
           <h2 id="office-location-title" className="mt-3 text-2xl sm:text-3xl xl:text-[2.1rem] font-black leading-[1.4] text-ink-strong [text-wrap:balance]">
             {title}
@@ -80,7 +81,7 @@ export const LocationSection: React.FC<{ className?: string; office?: Office }> 
             </dl>
           )}
 
-          <div className="mt-6 lg:mt-auto lg:pt-6 flex flex-wrap gap-3">
+          {!addressOnly && <div className="mt-6 lg:mt-auto lg:pt-6 flex flex-wrap gap-3">
             <a
               href={map.directionsUrl}
               target="_blank"
@@ -99,11 +100,11 @@ export const LocationSection: React.FC<{ className?: string; office?: Office }> 
               <ExternalLink aria-hidden="true" className="h-4 w-4" />
               {t.openMap}
             </a>
-          </div>
+          </div>}
         </div>
 
         {/* The live map, in a gold-to-blue frame */}
-        <div className="lg:col-span-7 xl:col-span-8">
+        {!addressOnly && <div className="lg:col-span-7 xl:col-span-8">
           <div className="relative h-full rounded-3xl bg-gradient-to-br from-gold-line/70 via-ink/10 to-brand-fill p-[1.5px] shadow-2xl shadow-black/25">
             <div className="relative h-[360px] sm:h-[440px] lg:h-full lg:min-h-[480px] overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-surface-2">
               {/* While the map loads */}
@@ -145,7 +146,7 @@ export const LocationSection: React.FC<{ className?: string; office?: Office }> 
               </a>
             </div>
           </div>
-        </div>
+        </div>}
       </div>
     </section>
   );

@@ -124,6 +124,9 @@ model Service {
   // Shows the home page's cargo insurance section under the service page's text.
   showInsurance        Boolean               @default(false) @map("show_insurance")
   isActive             Boolean               @default(true) @map("is_active")
+  // Languages this service is published in, e.g. ["fa", "en"]; a service only shows on those
+  // language versions of the site. Every existing service starts with all three.
+  activeLanguages      Json                  @default("[\"fa\", \"en\", \"tr\"]") @map("active_languages")
   sortOrder            Int                   @default(0) @map("sort_order") @db.UnsignedInt
   createdAt            DateTime              @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt            DateTime              @updatedAt @map("updated_at") @db.Timestamp(0)

@@ -17,6 +17,7 @@ import type { Prisma } from '../../generated/prisma/client';
 import type { Locale } from '../../i18n/config';
 import { publicFormField } from '../serviceForms/public';
 import { excerptOf, serviceBodyHtml } from '../services/content';
+import { serviceLocaleFilter } from '../services/languages';
 import { htmlToText, prepareArticleHtml } from '../articles/html';
 import type { PublicFormField } from '../serviceForms/fields';
 import type {
@@ -71,7 +72,7 @@ export const getSiteData = cache(async (): Promise<SiteData> => {
     getSettings(),
     db.office.findMany({ where: { isActive: true }, orderBy: ordered }),
     db.socialLink.findMany({ where: { isActive: true }, orderBy: ordered }),
-    db.service.findMany({ where: { isActive: true }, orderBy: ordered, select: { id: true, slug: true, shortTitle: true, summary: true, icon: true } }),
+    db.service.findMany({ where: { isActive: true, ...serviceLocaleFilter(locale) }, orderBy: ordered, select: { id: true, slug: true, shortTitle: true, summary: true, icon: true } }),
   ]);
 
   // A menu service without a short text written shows the start of its page instead; only those bodies are read
@@ -144,14 +145,14 @@ const toService = (service: ServiceRow, locale: Locale): ServiceItem => ({
 export const getServices = cache(async (): Promise<ServiceItem[]> => {
   await connection();
   const locale = await currentLocale();
-  const services = await db.service.findMany({ where: { isActive: true }, include: serviceInclude, orderBy: ordered });
+  const services = await db.service.findMany({ where: { isActive: true, ...serviceLocaleFilter(locale) }, include: serviceInclude, orderBy: ordered });
   return services.map((service) => toService(service, locale));
 });
 
 export const getServiceBySlug = cache(async (slug: string): Promise<ServiceDetail | null> => {
   await connection();
   const locale = await currentLocale();
-  const service = await db.service.findFirst({ where: { slug, isActive: true }, include: serviceInclude });
+  const service = await db.service.findFirst({ where: { slug, isActive: true, ...serviceLocaleFilter(locale) }, include: serviceInclude });
   if (!service) return null;
   // Cleaned again on the way out, like an article body
   const { html } = prepareArticleHtml(pick(serviceBodyHtml(service.description, service.content), locale));
@@ -172,7 +173,7 @@ export const getServiceGroups = cache(async (): Promise<ServiceGroupItem[]> => {
   const locale = await currentLocale();
   const groups = await db.serviceGroup.findMany({
     orderBy: ordered,
-    include: { services: { where: { isActive: true }, orderBy: ordered, select: { slug: true } } },
+    include: { services: { where: { isActive: true, ...serviceLocaleFilter(locale) }, orderBy: ordered, select: { slug: true } } },
   });
   return groups
     .filter((group) => group.services.length > 0)

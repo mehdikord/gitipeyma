@@ -18,6 +18,7 @@ import { testimonialSubmitSchema, TestimonialSubmitInput } from '../testimonials
 import { SITE_MESSAGES } from './messages';
 import { asOptions, checkAnswer, RequestAnswer } from '../serviceForms/fields';
 import { publicFormField } from '../serviceForms/public';
+import { serviceInLocale } from '../services/languages';
 
 const LIMIT = 5;
 const WINDOW = 10 * 60 * 1000;
@@ -31,8 +32,8 @@ async function throttle(form: string, locale: Locale) {
 }
 
 async function activeService(serviceId: number, locale: Locale) {
-  const service = await db.service.findFirst({ where: { id: serviceId, isActive: true }, select: { id: true, shortTitle: true, serviceCategoryId: true } });
-  if (!service) throw new FormError(SITE_MESSAGES[locale].inactiveService);
+  const service = await db.service.findFirst({ where: { id: serviceId, isActive: true }, select: { id: true, shortTitle: true, serviceCategoryId: true, activeLanguages: true } });
+  if (!service || !serviceInLocale(service.activeLanguages, locale)) throw new FormError(SITE_MESSAGES[locale].inactiveService);
   return service;
 }
 

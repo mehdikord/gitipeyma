@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { flag, id, imagePath, optionalId, optionalText, slug, sortOrder, translatedText } from '../../lib/validation';
+import { LOCALES } from '../../i18n/config';
 
 export const serviceSchema = z.object({
   title: translatedText('عنوان کامل', 255, { required: true }),
@@ -17,6 +18,8 @@ export const serviceSchema = z.object({
   // The page's body: HTML from the rich text editor, cleaned in the action
   content: translatedText('محتوای صفحه', 400_000),
   isActive: flag,
+  // At least one language must stay picked, or the service would exist nowhere on the site
+  activeLanguages: z.array(z.enum(LOCALES)).min(1, { error: 'حداقل یک زبان فعال انتخاب کنید.' }),
   isHighlighted: flag,
   // The home page's cargo insurance section, under the service page's text
   showInsurance: flag,
