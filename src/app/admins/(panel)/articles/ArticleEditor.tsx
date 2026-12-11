@@ -16,6 +16,7 @@ import { TagPicker } from '../../../../components/admin/ui/TagPicker';
 import { useForm } from '../../../../components/admin/ui/useForm';
 import { LanguageTabs, TranslatedInput, TranslationProvider, TransTextArea, TransTextInput, useEditingLocale } from '../../../../components/admin/ui/translations';
 import { CARD } from '../../../../components/admin/ui/styles';
+import { TourButton } from '../../../../components/admin/tour/tour-button';
 import { LOCALE_INFO, SOURCE_LOCALE } from '../../../../i18n/config';
 import { emptyTranslated, toInputs } from '../../../../i18n/translated';
 
@@ -176,12 +177,13 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
                 همه مقالات
               </Link>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate text-xl font-black text-[#0E1B30]">{article ? 'ویرایش مقاله' : 'افزودن مقاله'}</h1>
+                <h1 data-tour="page-title" className="truncate text-xl font-black text-[#0E1B30]">{article ? 'ویرایش مقاله' : 'افزودن مقاله'}</h1>
                 {state && <Badge tone={state.tone}>{state.label}</Badge>}
                 {dirty && <Badge tone="amber">تغییرات ذخیره‌نشده</Badge>}
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2" data-tour="editor-header">
+              {!article && <TourButton tour="articlesNew" />}
               {article?.state === 'published' && (
                 <ButtonLink href={`/fa/blog/${article.slug}`} icon={Eye} className="!h-10">
                   <span className="sr-only sm:not-sr-only">مشاهده در سایت</span>
@@ -213,7 +215,7 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
         <FormAlert message={form.formError} />
 
         <div className={`${CARD} mb-5 overflow-hidden`}>
-          <LanguageTabs values={values} errors={errors} setValues={form.setValues} />
+          <LanguageTabs values={values} errors={errors} setValues={form.setValues} tour="language-tabs" />
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -221,7 +223,7 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
           <div className="space-y-5 lg:col-span-8">
             <Card title="محتوای مقاله" icon={FileText}>
               <div className="space-y-4">
-                <TransTextInput label="عنوان مقاله" required name="title" value={values.title} onChange={(v) => set('title', v)} errors={errors} />
+                <TransTextInput label="عنوان مقاله" required name="title" value={values.title} onChange={(v) => set('title', v)} errors={errors} tour="field-title" />
                 <TextInput
                   label="نامک (آدرس صفحه)"
                   ltr
@@ -229,6 +231,7 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
                   onChange={(v) => set('slug', v)}
                   error={errors.slug}
                   placeholder="istanbul-residency-guide"
+                  tour="field-slug"
                   hint={
                     <span dir="ltr" className="inline-block">
                       /fa/blog/{values.slug || <span className="text-[#94A1B5]">auto</span>}
@@ -246,6 +249,7 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
                   value={values.excerpt}
                   onChange={(v) => set('excerpt', v)}
                   errors={errors}
+                  tour="field-excerpt"
                 />
                 <TransRichText
                   label="متن مقاله"
@@ -255,13 +259,14 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
                   value={values.content}
                   onChange={(v) => set('content', v)}
                   error={errors.content}
+                  tour="field-content"
                 />
               </div>
             </Card>
 
             <Card title="سئو و اشتراک‌گذاری" icon={Search}>
               <div className="space-y-4">
-                <TransTextInput label="عنوان سئو (اختیاری)" name="metaTitle" hint="خالی بماند، عنوان مقاله استفاده می‌شود." value={values.metaTitle} onChange={(v) => set('metaTitle', v)} errors={errors} />
+                <TransTextInput label="عنوان سئو (اختیاری)" name="metaTitle" hint="خالی بماند، عنوان مقاله استفاده می‌شود." value={values.metaTitle} onChange={(v) => set('metaTitle', v)} errors={errors} tour="field-metaTitle" />
                 <TransTextArea
                   label="توضیح سئو (اختیاری)"
                   name="metaDescription"
@@ -270,6 +275,7 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
                   value={values.metaDescription}
                   onChange={(v) => set('metaDescription', v)}
                   errors={errors}
+                  tour="field-metaDescription"
                 />
                 <SnippetPreview values={values} siteName="رویال تراول" />
               </div>
@@ -287,13 +293,14 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
                   value={values.publishedAt}
                   onChange={(v) => set('publishedAt', v)}
                   error={errors.publishedAt}
+                  tour="field-publishedAt"
                   hint={
                     values.publishedAt
                       ? `${persianDate(values.publishedAt)}${future ? ' — تا آن زمان در سایت دیده نمی‌شود.' : ''}`
                       : 'خالی بماند، هنگام انتشار زمان همان لحظه ثبت می‌شود. زمانی در آینده، مقاله را خودکار در همان زمان منتشر می‌کند.'
                   }
                 />
-                <Switch label="مقاله ویژه" hint="در بالای صفحه مقالات، بزرگ‌تر نمایش داده می‌شود." checked={values.isFeatured} onChange={(v) => set('isFeatured', v)} />
+                <Switch label="مقاله ویژه" hint="در بالای صفحه مقالات، بزرگ‌تر نمایش داده می‌شود." checked={values.isFeatured} onChange={(v) => set('isFeatured', v)} tour="field-isFeatured" />
                 {article && (
                   <dl className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-lg bg-[#F4F6FA] p-3 text-xs">
                     <dt className="text-[#5D6B82]">بازدید</dt>
@@ -324,16 +331,16 @@ export const ArticleEditor: React.FC<{ article: ArticleForEdit | null; categorie
                   هنوز دسته‌ای ساخته نشده است. ابتدا از «دسته‌بندی مقالات» یک دسته بسازید.
                 </p>
               ) : (
-                <Select label="دسته مقاله" required placeholder="انتخاب کنید" value={values.articleCategoryId} onChange={(v) => set('articleCategoryId', v)} options={categories} error={errors.articleCategoryId} />
+                <Select label="دسته مقاله" required placeholder="انتخاب کنید" value={values.articleCategoryId} onChange={(v) => set('articleCategoryId', v)} options={categories} error={errors.articleCategoryId} tour="field-articleCategoryId" />
               )}
             </Card>
 
             <Card title="برچسب‌ها" icon={Tags}>
-              <TagPicker label="برچسب‌های مقاله" options={tags} values={values.tagIds} onChange={(v) => set('tagIds', v)} onCreate={createQuickTag} error={errors.tagIds} />
+              <TagPicker label="برچسب‌های مقاله" options={tags} values={values.tagIds} onChange={(v) => set('tagIds', v)} onCreate={createQuickTag} error={errors.tagIds} tour="field-tagIds" />
             </Card>
 
             <Card title="تصویر شاخص" icon={ImageIcon}>
-              <ImageField label="تصویر اصلی مقاله" folder="articles" value={values.image} onChange={(v) => set('image', v)} error={errors.image} hint="بالای مقاله، روی کارت‌ها و هنگام اشتراک‌گذاری. ابعاد پیشنهادی ۱۶۰۰×۹۰۰." />
+              <ImageField label="تصویر اصلی مقاله" folder="articles" value={values.image} onChange={(v) => set('image', v)} error={errors.image} hint="بالای مقاله، روی کارت‌ها و هنگام اشتراک‌گذاری. ابعاد پیشنهادی ۱۶۰۰×۹۰۰." tour="field-image" />
               {values.isFeatured && !values.image && (
                 <p className="mt-3 flex items-center gap-1.5 text-xs text-[#92400E]">
                   <Star className="h-3.5 w-3.5" />

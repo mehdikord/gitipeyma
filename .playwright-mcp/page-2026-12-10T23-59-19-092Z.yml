@@ -1,0 +1,66 @@
+- generic [active] [ref=f22e1]:
+  - generic [ref=f22e3]:
+    - banner [ref=f22e4]:
+      - button "باز کردن منو" [ref=f22e5]
+      - link "مشاهده سایت" [ref=f22e7] [cursor=pointer]:
+        - /url: /fa
+      - generic [ref=f22e13]:
+        - link "A" [ref=f22e14] [cursor=pointer]:
+          - /url: /admins/profile
+        - button "خروج از پنل" [ref=f22e29]
+    - main [ref=f22e33]:
+      - generic [ref=f22e34]:
+        - generic [ref=f22e35]:
+          - heading "اعضای تیم" [level=1] [ref=f22e36]
+          - paragraph [ref=f22e37]: کادر اجرایی و مشاورانی که در صفحه اصلی معرفی می‌شوند.
+        - generic [ref=f22e38]:
+          - button "مشاهده راهنمای این صفحه" [ref=f22e39]: مشاهده راهنما
+          - button "عضو تیم جدید" [ref=f22e43]
+      - table [ref=f22e47]:
+        - rowgroup [ref=f22e48]:
+          - row [ref=f22e49]:
+            - columnheader "نام" [ref=f22e50]
+            - columnheader "وضعیت" [ref=f22e51]
+            - columnheader "عملیات" [ref=f22e52]
+        - rowgroup [ref=f22e54]:
+          - row [ref=f22e55] [cursor=pointer]:
+            - cell "مهندس آرش جهانبخش مدیر ارشد عملیات و ناوگان بین‌المللی" [ref=f22e56]:
+              - generic [ref=f22e58]:
+                - generic [ref=f22e59]: مهندس آرش جهانبخش
+                - generic [ref=f22e60]: مدیر ارشد عملیات و ناوگان بین‌المللی
+            - cell "غیرفعال" [ref=f22e61]
+            - cell [ref=f22e63]:
+              - generic [ref=f22e64]:
+                - button "ویرایش" [ref=f22e65]
+                - button "حذف" [ref=f22e69]
+          - row [ref=f22e73] [cursor=pointer]:
+            - cell "سحر اردلان سرپرست دپارتمان امور کنسولی و ثبت شرکت" [ref=f22e74]:
+              - generic [ref=f22e76]:
+                - generic [ref=f22e77]: سحر اردلان
+                - generic [ref=f22e78]: سرپرست دپارتمان امور کنسولی و ثبت شرکت
+            - cell "غیرفعال" [ref=f22e79]
+            - cell [ref=f22e81]:
+              - generic [ref=f22e82]:
+                - button "ویرایش" [ref=f22e83]
+                - button "حذف" [ref=f22e87]
+          - row [ref=f22e91] [cursor=pointer]:
+            - cell "کامران داوودی کارشناس ارشد ترخیص کالا و کارگو" [ref=f22e92]:
+              - generic [ref=f22e94]:
+                - generic [ref=f22e95]: کامران داوودی
+                - generic [ref=f22e96]: کارشناس ارشد ترخیص کالا و کارگو
+            - cell "غیرفعال" [ref=f22e97]
+            - cell [ref=f22e99]:
+              - generic [ref=f22e100]:
+                - button "ویرایش" [ref=f22e101]
+                - button "حذف" [ref=f22e105]
+          - row [ref=f22e109] [cursor=pointer]:
+            - cell "مریم نیک‌بین مدیر ارتباطات مشتریان و پذیرش اقامتی" [ref=f22e110]:
+              - generic [ref=f22e112]:
+                - generic [ref=f22e113]: مریم نیک‌بین
+                - generic [ref=f22e114]: مدیر ارتباطات مشتریان و پذیرش اقامتی
+            - cell "غیرفعال" [ref=f22e115]
+            - cell [ref=f22e117]:
+              - generic [ref=f22e118]:
+                - button "ویرایش" [ref=f22e119]
+                - button "حذف" [ref=f22e123]
+  - button "Open Next.js Dev Tools" [ref=f22e132] [cursor=pointer]

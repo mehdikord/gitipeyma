@@ -17,8 +17,13 @@ const callTime = (row: ConsultationRow) => (row.callTime ? callTimeText(row.call
 
 export const ConsultationsView: React.FC<{ list: Paginated<ConsultationRow> & { opened: ConsultationRow | null }; services: Option[] }> = ({ list, services }) => (
   <>
-    <PageHeader title="درخواست مشاوره" description="درخواست‌های صفحه مشاوره: نام، شماره تماس و پیام متقاضی." />
+    <PageHeader
+      tour="requestsConsultation"
+      title="درخواست مشاوره"
+      description="درخواست‌های صفحه مشاوره: نام، شماره تماس و پیام متقاضی."
+    />
     <FilterBar
+      searchTour="search"
       searchPlaceholder="جستجوی نام یا شماره تماس"
       filters={[
         { name: 'status', label: 'وضعیت', options: REQUEST_STATUSES.map((status) => ({ value: status.key, label: status.label })) },
@@ -32,6 +37,10 @@ export const ConsultationsView: React.FC<{ list: Paginated<ConsultationRow> & { 
       emptyText="درخواست مشاوره‌ای با این مشخصات پیدا نشد."
       update={updateConsultation}
       remove={deleteConsultation}
+      rowTour="table-row"
+      cellTour={(_row, columnKey) => (columnKey === 'callTime' ? 'cell-calltime' : columnKey === 'status' ? 'cell-status' : undefined)}
+      actionsTour="row-actions"
+      paginationTour="pagination"
       columns={[
         { key: 'topic', header: 'موضوع', cell: (row) => <span className="font-normal">{topic(row)}</span> },
         { key: 'callTime', header: 'زمان تماس', hideOnMobile: true, cell: (row) => <span className="font-normal">{callTime(row)}</span> },

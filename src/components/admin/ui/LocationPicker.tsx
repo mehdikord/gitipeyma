@@ -20,6 +20,7 @@ type Props = {
   error?: string;
   hint?: React.ReactNode;
   required?: boolean;
+  tour?: string;
 };
 
 type Place = { name: string; lat: number; lng: number };
@@ -63,7 +64,7 @@ const PIN_HTML = `
   <circle cx="18" cy="17.5" r="6.5" fill="#C6A15B" stroke="#fff" stroke-width="2"/>
 </svg>`;
 
-export const LocationPicker: React.FC<Props> = ({ label, latitude, longitude, onChange, error, hint, required }) => {
+export const LocationPicker: React.FC<Props> = ({ label, latitude, longitude, onChange, error, hint, required, tour }) => {
   const boxRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
@@ -193,7 +194,7 @@ export const LocationPicker: React.FC<Props> = ({ label, latitude, longitude, on
   };
 
   return (
-    <div>
+    <div data-tour={tour}>
       <p className="mb-1.5 block text-[13px] font-bold text-[#0E1B30]">
         {label}
         {required && <span className="mr-0.5 text-[#DC2626]">*</span>}

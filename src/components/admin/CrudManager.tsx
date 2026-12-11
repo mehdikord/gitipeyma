@@ -13,6 +13,7 @@ import { Pagination } from './ui/Pagination';
 import { useToast } from './ui/Toast';
 import { FormApi, useForm } from './ui/useForm';
 import { hasTranslations, LanguageTabs, TranslationProvider, TranslationStatus } from './ui/translations';
+import type { TourId } from './tour/tours';
 
 type Row = { id: number };
 
@@ -38,6 +39,11 @@ export type CrudManagerProps<R extends Row, V extends Record<string, unknown>> =
   pagination?: { page: number; pages: number; total: number; perPage: number };
   modalSize?: 'sm' | 'md' | 'lg' | 'xl';
   emptyText?: string;
+  tour?: TourId;
+  createTour?: string;
+  rowTour?: string;
+  cellTour?: (row: R, columnKey: string) => string | undefined;
+  actionsTour?: string;
 };
 
 /**
@@ -47,7 +53,7 @@ export type CrudManagerProps<R extends Row, V extends Record<string, unknown>> =
  * the list a column showing which languages each item is written in.
  */
 export function CrudManager<R extends Row, V extends Record<string, unknown>>(props: CrudManagerProps<R, V>) {
-  const { title, description, noun, rows, columns, emptyValues, toValues, save, remove, renderForm, deleteMessage, canDelete, canEdit, rowActions, highlight, toolbar, pagination, modalSize = 'md', emptyText } = props;
+  const { title, description, noun, rows, columns, emptyValues, toValues, save, remove, renderForm, deleteMessage, canDelete, canEdit, rowActions, highlight, toolbar, pagination, modalSize = 'md', emptyText, tour, createTour, rowTour, cellTour, actionsTour } = props;
   const form = useForm<V>(emptyValues());
   const confirm = useConfirm();
   const toast = useToast();
@@ -91,8 +97,9 @@ export function CrudManager<R extends Row, V extends Record<string, unknown>>(pr
       <PageHeader
         title={title}
         description={description}
+        tour={tour}
         actions={
-          <Button icon={Plus} onClick={openCreate}>
+          <Button icon={Plus} onClick={openCreate} data-tour={createTour}>
             {noun} جدید
           </Button>
         }
@@ -102,6 +109,10 @@ export function CrudManager<R extends Row, V extends Record<string, unknown>>(pr
 
       <DataTable
         rows={rows}
+        tour="table"
+        rowTour={rowTour}
+        cellTour={cellTour}
+        actionsTour={actionsTour}
         columns={allColumns}
         rowKey={(row) => row.id}
         onRowClick={(row) => (canEdit?.(row) ?? true) && openEdit(row)}
@@ -116,13 +127,14 @@ export function CrudManager<R extends Row, V extends Record<string, unknown>>(pr
         )}
       />
 
-      {pagination && <Pagination {...pagination} />}
+      {pagination && <Pagination {...pagination} tour="pagination" />}
 
       {/* Remounted on every open, so each form starts in Persian */}
       <TranslationProvider key={open ? 'open' : 'closed'}>
         <Modal
           open={open !== null}
-          toolbar={translatable ? <LanguageTabs values={form.values} errors={form.errors} setValues={form.setValues} /> : undefined}
+          tour="create-modal"
+          toolbar={translatable ? <LanguageTabs values={form.values} errors={form.errors} setValues={form.setValues} tour="language-tabs" /> : undefined}
           onClose={() => !form.pending && setOpen(null)}
           title={open?.row ? `ویرایش ${noun}` : `افزودن ${noun}`}
           size={modalSize}

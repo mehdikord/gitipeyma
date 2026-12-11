@@ -165,3 +165,170 @@ html:has(dialog[open]) {
     animation: none;
   }
 }
+
+.driver-popover.admin-tour {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  direction: rtl;
+  color: #0E1B30;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F1;
+  border-radius: 18px;
+  box-shadow: 0 20px 45px -18px rgb(14 27 48 / 0.35), 0 4px 14px rgb(14 27 48 / 0.08);
+  min-width: 250px;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 0;
+}
+.driver-popover.admin-tour .driver-popover-title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.6;
+  padding: 16px 20px 0 44px;
+  color: #0E1B30;
+}
+.driver-popover.admin-tour .driver-popover-close-btn {
+  top: 8px;
+  right: auto;
+  left: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #5D6B82;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.driver-popover.admin-tour .driver-popover-close-btn:hover,
+.driver-popover.admin-tour .driver-popover-close-btn:focus-visible {
+  color: #0E1B30;
+  background: #F4F6FA;
+}
+.driver-popover.admin-tour .driver-popover-description {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #3E4C63;
+  padding: 6px 20px 0;
+}
+.driver-popover.admin-tour .driver-popover-description p {
+  margin: 0 0 8px;
+}
+.driver-popover.admin-tour .driver-popover-description p:last-child {
+  margin-bottom: 0;
+}
+.driver-popover.admin-tour .driver-popover-description ul {
+  margin: 4px 0 8px;
+  padding: 0 18px 0 0;
+}
+.driver-popover.admin-tour .driver-popover-description li {
+  margin: 2px 0;
+}
+.driver-popover.admin-tour .driver-popover-description b {
+  color: #073C8C;
+  font-weight: 800;
+}
+.driver-popover.admin-tour .driver-popover-description kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: inherit;
+  font-size: 12px;
+  background: #F4F6FA;
+  border: 1px solid #D4DCE8;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 0 6px;
+}
+.driver-popover.admin-tour .driver-popover-description .tour-note {
+  background: #E7EEFA;
+  border: 1px solid #C9DBF7;
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: #073C8C;
+}
+.driver-popover.admin-tour .driver-popover-footer {
+  margin-top: 12px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid #EEF2F8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.driver-popover.admin-tour .driver-popover-progress-text {
+  font-size: 12px;
+  color: #94A1B5;
+  white-space: nowrap;
+}
+.driver-popover.admin-tour .driver-popover-navigation-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-grow: 1;
+  justify-content: flex-end;
+}
+.driver-popover.admin-tour .driver-popover-footer-btn {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  border-radius: 9px;
+  padding: 7px 16px;
+  border: 1px solid #D4DCE8;
+  background: #FFFFFF;
+  color: #0E1B30;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.driver-popover.admin-tour .driver-popover-footer-btn:hover,
+.driver-popover.admin-tour .driver-popover-footer-btn:focus-visible {
+  background: #F4F6FA;
+}
+.driver-popover.admin-tour .driver-popover-footer-btn:focus-visible {
+  outline: 2px solid #094BAF;
+  outline-offset: 2px;
+}
+.driver-popover.admin-tour .driver-popover-next-btn {
+  background: #0E1B30;
+  border-color: #0E1B30;
+  color: #FFFFFF;
+}
+.driver-popover.admin-tour .driver-popover-next-btn:hover,
+.driver-popover.admin-tour .driver-popover-next-btn:focus-visible {
+  background: #1E3350;
+}
+.driver-popover.admin-tour .driver-popover-btn-disabled {
+  display: none !important;
+}
+.driver-popover.admin-tour .driver-popover-arrow {
+  border-width: 6px;
+}
+.driver-popover.admin-tour .driver-popover-arrow-side-left {
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  border-right-color: transparent;
+  border-left-color: #FFFFFF;
+}
+.driver-popover.admin-tour .driver-popover-arrow-side-right {
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  border-right-color: #FFFFFF;
+}
+.driver-popover.admin-tour .driver-popover-arrow-side-top {
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-top-color: #FFFFFF;
+}
+.driver-popover.admin-tour .driver-popover-arrow-side-bottom {
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: #FFFFFF;
+}
+@media (prefers-reduced-motion: reduce) {
+  .driver-popover.admin-tour,
+  .driver-overlay {
+    animation: none !important;
+    transition: none !important;
+  }
+}

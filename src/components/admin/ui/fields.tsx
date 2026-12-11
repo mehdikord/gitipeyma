@@ -11,14 +11,15 @@ type FieldProps = {
   hint?: React.ReactNode;
   required?: boolean;
   className?: string;
+  tour?: string;
   children: (id: string, describedBy?: string) => React.ReactNode;
 };
 
-export const Field: React.FC<FieldProps> = ({ label, error, hint, required, className = '', children }) => {
+export const Field: React.FC<FieldProps> = ({ label, error, hint, required, className = '', tour, children }) => {
   const id = useId();
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   return (
-    <div className={className}>
+    <div className={className} data-tour={tour}>
       <label htmlFor={id} className="mb-1.5 block text-[13px] font-bold text-[#0E1B30]">
         {label}
         {required && <span className="mr-0.5 text-[#DC2626]">*</span>}
@@ -39,12 +40,12 @@ export const Field: React.FC<FieldProps> = ({ label, error, hint, required, clas
   );
 };
 
-type Common = { label: string; error?: string; hint?: React.ReactNode; required?: boolean; className?: string; disabled?: boolean };
+type Common = { label: string; error?: string; hint?: React.ReactNode; required?: boolean; className?: string; disabled?: boolean; tour?: string };
 
 export const TextInput: React.FC<
   Common & { value: string; onChange: (value: string) => void; type?: string; placeholder?: string; ltr?: boolean; autoComplete?: string; inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode'] }
-> = ({ label, error, hint, required, className, disabled, value, onChange, type = 'text', placeholder, ltr, autoComplete, inputMode }) => (
-  <Field label={label} error={error} hint={hint} required={required} className={className}>
+> = ({ label, error, hint, required, className, disabled, tour, value, onChange, type = 'text', placeholder, ltr, autoComplete, inputMode }) => (
+  <Field label={label} error={error} hint={hint} required={required} className={className} tour={tour}>
     {(id, describedBy) => (
       <input
         id={id}
@@ -71,13 +72,14 @@ export const NumberInput: React.FC<Common & { value: number | string; onChange: 
   required,
   className,
   disabled,
+  tour,
   value,
   onChange,
   min,
   max,
   step,
 }) => (
-  <Field label={label} error={error} hint={hint} required={required} className={className}>
+  <Field label={label} error={error} hint={hint} required={required} className={className} tour={tour}>
     {(id, describedBy) => (
       <input
         id={id}
@@ -104,13 +106,14 @@ export const TextArea: React.FC<Common & { value: string; onChange: (value: stri
   required,
   className,
   disabled,
+  tour,
   value,
   onChange,
   rows = 4,
   placeholder,
   maxLength,
 }) => (
-  <Field label={label} error={error} hint={hint} required={required} className={className}>
+  <Field label={label} error={error} hint={hint} required={required} className={className} tour={tour}>
     {(id, describedBy) => (
       <textarea
         id={id}
@@ -137,12 +140,13 @@ export const Select: React.FC<Common & { value: string; onChange: (value: string
   required,
   className,
   disabled,
+  tour,
   value,
   onChange,
   options,
   placeholder,
 }) => (
-  <Field label={label} error={error} hint={hint} required={required} className={className}>
+  <Field label={label} error={error} hint={hint} required={required} className={className} tour={tour}>
     {(id, describedBy) => (
       <select
         id={id}
@@ -165,8 +169,8 @@ export const Select: React.FC<Common & { value: string; onChange: (value: string
 );
 
 /** An on/off switch with its label beside it. */
-export const Switch: React.FC<{ label: string; checked: boolean; onChange: (checked: boolean) => void; hint?: string; disabled?: boolean }> = ({ label, checked, onChange, hint, disabled }) => (
-  <label className={`flex items-start gap-3 ${disabled ? 'opacity-60' : 'cursor-pointer'}`}>
+export const Switch: React.FC<{ label: string; checked: boolean; onChange: (checked: boolean) => void; hint?: string; disabled?: boolean; tour?: string }> = ({ label, checked, onChange, hint, disabled, tour }) => (
+  <label data-tour={tour} className={`flex items-start gap-3 ${disabled ? 'opacity-60' : 'cursor-pointer'}`}>
     <span className="relative mt-0.5 inline-flex shrink-0">
       <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} className={`peer sr-only`} />
       <span className={`h-6 w-11 rounded-full bg-[#CAD3E1] transition-colors peer-checked:bg-[#094BAF] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#094BAF]`} />
@@ -180,8 +184,8 @@ export const Switch: React.FC<{ label: string; checked: boolean; onChange: (chec
 );
 
 /** A row of checkboxes for picking several of a few options. */
-export const CheckboxGroup: React.FC<Common & { values: string[]; onChange: (values: string[]) => void; options: Option[] }> = ({ label, error, hint, values, onChange, options, className }) => (
-  <fieldset className={className}>
+export const CheckboxGroup: React.FC<Common & { values: string[]; onChange: (values: string[]) => void; options: Option[] }> = ({ label, error, hint, values, onChange, options, className, tour }) => (
+  <fieldset className={className} data-tour={tour}>
     <legend className="mb-1.5 block text-[13px] font-bold text-[#0E1B30]">{label}</legend>
     <div className="flex flex-wrap gap-2">
       {options.map((option) => {

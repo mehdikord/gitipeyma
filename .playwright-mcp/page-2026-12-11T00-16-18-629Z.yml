@@ -1,0 +1,127 @@
+- generic [active] [ref=f24e1]:
+  - generic [ref=f24e3]:
+    - complementary [ref=f24e4]:
+      - link "رویال تراول پنل مدیریت" [ref=f24e5] [cursor=pointer]:
+        - /url: /admins
+        - generic [ref=f24e7]:
+          - generic [ref=f24e8]: رویال تراول
+          - generic [ref=f24e9]: پنل مدیریت
+      - navigation "منوی پنل مدیریت" [ref=f24e10]:
+        - list [ref=f24e12]:
+          - listitem [ref=f24e13]:
+            - link "داشبورد" [ref=f24e14] [cursor=pointer]:
+              - /url: /admins
+        - generic [ref=f24e21]:
+          - paragraph [ref=f24e22]: درخواست‌ها و پیام‌ها
+          - list [ref=f24e23]:
+            - listitem [ref=f24e24]:
+              - link "درخواست خدمات" [ref=f24e25] [cursor=pointer]:
+                - /url: /admins/service-requests
+            - listitem [ref=f24e30]:
+              - link "درخواست مشاوره 7 مورد جدید" [ref=f24e31] [cursor=pointer]:
+                - /url: /admins/consultation-requests
+                - generic [ref=f24e36]: درخواست مشاوره
+                - generic "7 مورد جدید" [ref=f24e37]: ۷
+            - listitem [ref=f24e38]:
+              - link "پیام‌های تماس" [ref=f24e39] [cursor=pointer]:
+                - /url: /admins/contact-messages
+        - generic [ref=f24e44]:
+          - paragraph [ref=f24e45]: خدمات
+          - list [ref=f24e46]:
+            - listitem [ref=f24e47]:
+              - link "خدمات" [ref=f24e48] [cursor=pointer]:
+                - /url: /admins/services
+            - listitem [ref=f24e53]:
+              - link "دسته‌بندی خدمات" [ref=f24e54] [cursor=pointer]:
+                - /url: /admins/service-categories
+            - listitem [ref=f24e61]:
+              - link "گروه‌های صفحه اصلی" [ref=f24e62] [cursor=pointer]:
+                - /url: /admins/service-groups
+        - generic [ref=f24e68]:
+          - paragraph [ref=f24e69]: مقالات و بلاگ
+          - list [ref=f24e70]:
+            - listitem [ref=f24e71]:
+              - link "مقالات" [ref=f24e72] [cursor=pointer]:
+                - /url: /admins/articles
+            - listitem [ref=f24e77]:
+              - link "دسته‌بندی مقالات" [ref=f24e78] [cursor=pointer]:
+                - /url: /admins/article-categories
+            - listitem [ref=f24e82]:
+              - link "برچسب‌ها" [ref=f24e83] [cursor=pointer]:
+                - /url: /admins/tags
+        - generic [ref=f24e89]:
+          - paragraph [ref=f24e90]: محتوای سایت
+          - list [ref=f24e91]:
+            - listitem [ref=f24e92]:
+              - link "نظرات مشتریان" [ref=f24e93] [cursor=pointer]:
+                - /url: /admins/testimonials
+            - listitem [ref=f24e99]:
+              - link "آمار و ارقام" [ref=f24e100] [cursor=pointer]:
+                - /url: /admins/metrics
+            - listitem [ref=f24e104]:
+              - link "جملات کوتاه اعتماد" [ref=f24e105] [cursor=pointer]:
+                - /url: /admins/trust-quotes
+            - listitem [ref=f24e110]:
+              - link "اعضای تیم" [ref=f24e111] [cursor=pointer]:
+                - /url: /admins/team-members
+        - generic [ref=f24e118]:
+          - paragraph [ref=f24e119]: شرکت
+          - list [ref=f24e120]:
+            - listitem [ref=f24e121]:
+              - link "دفاتر" [ref=f24e122] [cursor=pointer]:
+                - /url: /admins/offices
+            - listitem [ref=f24e128]:
+              - link "شبکه‌های اجتماعی" [ref=f24e129] [cursor=pointer]:
+                - /url: /admins/social-links
+            - listitem [ref=f24e137]:
+              - link "نرخ ارز" [ref=f24e138] [cursor=pointer]:
+                - /url: /admins/currencies
+            - listitem [ref=f24e145]:
+              - link "تنظیمات سایت" [ref=f24e146] [cursor=pointer]:
+                - /url: /admins/settings
+        - generic [ref=f24e151]:
+          - paragraph [ref=f24e152]: دسترسی
+          - list [ref=f24e153]:
+            - listitem [ref=f24e154]:
+              - link "مدیران" [ref=f24e155] [cursor=pointer]:
+                - /url: /admins/admins
+    - banner [ref=f24e161]:
+      - link "مشاهده سایت" [ref=f24e162] [cursor=pointer]:
+        - /url: /fa
+      - generic [ref=f24e168]:
+        - link "A Administartor مدیر کل" [ref=f24e169] [cursor=pointer]:
+          - /url: /admins/profile
+          - generic [ref=f24e170]: A
+          - generic [ref=f24e171]:
+            - generic [ref=f24e172]: Administartor
+            - generic [ref=f24e173]: مدیر کل
+        - button "خروج از پنل" [ref=f24e175]
+    - main [ref=f24e179]:
+      - generic [ref=f24e180]:
+        - generic [ref=f24e181]:
+          - heading "مدیران" [level=1] [ref=f24e182]
+          - paragraph [ref=f24e183]: مدیر کل به همه بخش‌ها دسترسی دارد. مدیرانی که اینجا اضافه می‌کنید مدیر داخلی‌اند و فقط درخواست‌های خدماتی را می‌بینند و رسیدگی می‌کنند که برایشان انتخاب کنید.
+        - generic [ref=f24e184]:
+          - button "مشاهده راهنمای این صفحه" [ref=f24e185]: مشاهده راهنما
+          - button "مدیر داخلی جدید" [ref=f24e189]
+      - table [ref=f24e193]:
+        - rowgroup [ref=f24e194]:
+          - row [ref=f24e195]:
+            - columnheader "نام" [ref=f24e196]
+            - columnheader "نقش" [ref=f24e197]
+            - columnheader "شماره موبایل" [ref=f24e198]
+            - columnheader "خدمات قابل دسترسی" [ref=f24e199]
+            - columnheader "آخرین ورود" [ref=f24e200]
+            - columnheader "عملیات" [ref=f24e201]
+        - rowgroup [ref=f24e203]:
+          - row [ref=f24e204] [cursor=pointer]:
+            - cell "Administartor شما" [ref=f24e205]:
+              - generic [ref=f24e206]:
+                - text: Administartor
+                - generic [ref=f24e207]: شما
+            - cell "مدیر کل" [ref=f24e208]
+            - cell "09120000000" [ref=f24e210]
+            - cell "همه بخش‌ها" [ref=f24e211]
+            - cell "۱۴۰۵/۰۹/۲۰, ۰۲:۳۲" [ref=f24e212]
+            - cell [ref=f24e213]
+  - button "Open Next.js Dev Tools" [ref=f24e219] [cursor=pointer]

@@ -17,6 +17,11 @@ export const TrustQuotesManager: React.FC<{ rows: TrustQuoteRow[] }> = ({ rows }
     description="جمله‌هایی که زیر نظرات مشتریان در صفحه اصلی حرکت می‌کنند."
     noun="جمله"
     rows={rows}
+    tour="trustQuotes"
+    createTour="create-quote"
+    rowTour="table-row"
+    cellTour={(_row, columnKey) => (columnKey === 'state' ? 'cell-state' : columnKey === '_translations' ? 'cell-translations' : undefined)}
+    actionsTour="row-actions"
     columns={[
       { key: 'text', header: 'متن', cell: (row) => <span className="font-normal">{fa(row.text)}</span> },
       { key: 'state', header: 'وضعیت', cell: (row) => <ActiveBadge active={row.isActive} /> },
@@ -28,9 +33,9 @@ export const TrustQuotesManager: React.FC<{ rows: TrustQuoteRow[] }> = ({ rows }
     remove={deleteTrustQuote}
     renderForm={({ values, set, errors }) => (
       <div className="space-y-4">
-        <TransTextArea label="متن" required name="text" rows={3} value={values.text} onChange={(v) => set('text', v)} errors={errors} />
-        <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} />
-        <Switch label="نمایش در سایت" checked={values.isActive} onChange={(v) => set('isActive', v)} />
+        <TransTextArea label="متن" required name="text" rows={3} value={values.text} onChange={(v) => set('text', v)} errors={errors} tour="field-text" />
+        <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} tour="field-sortOrder" />
+        <Switch label="نمایش در سایت" checked={values.isActive} onChange={(v) => set('isActive', v)} tour="field-isActive" />
       </div>
     )}
   />

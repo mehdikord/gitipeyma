@@ -1,0 +1,185 @@
+- generic [active] [ref=f20e1]:
+  - generic [ref=f20e3]:
+    - complementary [ref=f20e4]:
+      - link "رویال تراول پنل مدیریت" [ref=f20e5] [cursor=pointer]:
+        - /url: /admins
+        - generic [ref=f20e7]:
+          - generic [ref=f20e8]: رویال تراول
+          - generic [ref=f20e9]: پنل مدیریت
+      - navigation "منوی پنل مدیریت" [ref=f20e10]:
+        - list [ref=f20e12]:
+          - listitem [ref=f20e13]:
+            - link "داشبورد" [ref=f20e14] [cursor=pointer]:
+              - /url: /admins
+        - generic [ref=f20e21]:
+          - paragraph [ref=f20e22]: درخواست‌ها و پیام‌ها
+          - list [ref=f20e23]:
+            - listitem [ref=f20e24]:
+              - link "درخواست خدمات" [ref=f20e25] [cursor=pointer]:
+                - /url: /admins/service-requests
+            - listitem [ref=f20e30]:
+              - link "درخواست مشاوره 7 مورد جدید" [ref=f20e31] [cursor=pointer]:
+                - /url: /admins/consultation-requests
+                - generic [ref=f20e36]: درخواست مشاوره
+                - generic "7 مورد جدید" [ref=f20e37]: ۷
+            - listitem [ref=f20e38]:
+              - link "پیام‌های تماس" [ref=f20e39] [cursor=pointer]:
+                - /url: /admins/contact-messages
+        - generic [ref=f20e44]:
+          - paragraph [ref=f20e45]: خدمات
+          - list [ref=f20e46]:
+            - listitem [ref=f20e47]:
+              - link "خدمات" [ref=f20e48] [cursor=pointer]:
+                - /url: /admins/services
+            - listitem [ref=f20e53]:
+              - link "دسته‌بندی خدمات" [ref=f20e54] [cursor=pointer]:
+                - /url: /admins/service-categories
+            - listitem [ref=f20e61]:
+              - link "گروه‌های صفحه اصلی" [ref=f20e62] [cursor=pointer]:
+                - /url: /admins/service-groups
+        - generic [ref=f20e68]:
+          - paragraph [ref=f20e69]: مقالات و بلاگ
+          - list [ref=f20e70]:
+            - listitem [ref=f20e71]:
+              - link "مقالات" [ref=f20e72] [cursor=pointer]:
+                - /url: /admins/articles
+            - listitem [ref=f20e77]:
+              - link "دسته‌بندی مقالات" [ref=f20e78] [cursor=pointer]:
+                - /url: /admins/article-categories
+            - listitem [ref=f20e82]:
+              - link "برچسب‌ها" [ref=f20e83] [cursor=pointer]:
+                - /url: /admins/tags
+        - generic [ref=f20e89]:
+          - paragraph [ref=f20e90]: محتوای سایت
+          - list [ref=f20e91]:
+            - listitem [ref=f20e92]:
+              - link "نظرات مشتریان" [ref=f20e93] [cursor=pointer]:
+                - /url: /admins/testimonials
+            - listitem [ref=f20e99]:
+              - link "آمار و ارقام" [ref=f20e100] [cursor=pointer]:
+                - /url: /admins/metrics
+            - listitem [ref=f20e104]:
+              - link "جملات کوتاه اعتماد" [ref=f20e105] [cursor=pointer]:
+                - /url: /admins/trust-quotes
+            - listitem [ref=f20e110]:
+              - link "اعضای تیم" [ref=f20e111] [cursor=pointer]:
+                - /url: /admins/team-members
+        - generic [ref=f20e119]:
+          - paragraph [ref=f20e120]: شرکت
+          - list [ref=f20e121]:
+            - listitem [ref=f20e122]:
+              - link "دفاتر" [ref=f20e123] [cursor=pointer]:
+                - /url: /admins/offices
+            - listitem [ref=f20e129]:
+              - link "شبکه‌های اجتماعی" [ref=f20e130] [cursor=pointer]:
+                - /url: /admins/social-links
+            - listitem [ref=f20e138]:
+              - link "نرخ ارز" [ref=f20e139] [cursor=pointer]:
+                - /url: /admins/currencies
+            - listitem [ref=f20e146]:
+              - link "تنظیمات سایت" [ref=f20e147] [cursor=pointer]:
+                - /url: /admins/settings
+        - generic [ref=f20e152]:
+          - paragraph [ref=f20e153]: دسترسی
+          - list [ref=f20e154]:
+            - listitem [ref=f20e155]:
+              - link "مدیران" [ref=f20e156] [cursor=pointer]:
+                - /url: /admins/admins
+    - banner [ref=f20e161]:
+      - link "مشاهده سایت" [ref=f20e162] [cursor=pointer]:
+        - /url: /fa
+      - generic [ref=f20e168]:
+        - link "A Administartor مدیر کل" [ref=f20e169] [cursor=pointer]:
+          - /url: /admins/profile
+          - generic [ref=f20e170]: A
+          - generic [ref=f20e171]:
+            - generic [ref=f20e172]: Administartor
+            - generic [ref=f20e173]: مدیر کل
+        - button "خروج از پنل" [ref=f20e175]
+    - main [ref=f20e179]:
+      - generic [ref=f20e180]:
+        - generic [ref=f20e181]:
+          - heading "اعضای تیم" [level=1] [ref=f20e182]
+          - paragraph [ref=f20e183]: کادر اجرایی و مشاورانی که در صفحه اصلی معرفی می‌شوند.
+        - generic [ref=f20e184]:
+          - button "مشاهده راهنمای این صفحه" [ref=f20e185]: مشاهده راهنما
+          - button "عضو تیم جدید" [ref=f20e189]
+      - table [ref=f20e193]:
+        - rowgroup [ref=f20e194]:
+          - row [ref=f20e195]:
+            - columnheader "نام" [ref=f20e196]
+            - columnheader "دپارتمان" [ref=f20e197]
+            - columnheader "وضعیت" [ref=f20e198]
+            - columnheader "ترتیب" [ref=f20e199]
+            - columnheader "ترجمه" [ref=f20e200]
+            - columnheader "عملیات" [ref=f20e201]
+        - rowgroup [ref=f20e203]:
+          - row [ref=f20e204] [cursor=pointer]:
+            - cell "مهندس آرش جهانبخش مدیر ارشد عملیات و ناوگان بین‌المللی" [ref=f20e205]:
+              - generic [ref=f20e207]:
+                - generic [ref=f20e208]: مهندس آرش جهانبخش
+                - generic [ref=f20e209]: مدیر ارشد عملیات و ناوگان بین‌المللی
+            - cell "لجستیک و حمل‌ونقل" [ref=f20e210]
+            - cell "غیرفعال" [ref=f20e211]
+            - cell "۱" [ref=f20e213]
+            - cell "FA EN TR" [ref=f20e214]:
+              - generic [ref=f20e215]:
+                - 'generic "فارسی: کامل" [ref=f20e216]': FA
+                - 'generic "انگلیسی: کامل" [ref=f20e217]': EN
+                - 'generic "ترکی: کامل" [ref=f20e218]': TR
+            - cell [ref=f20e219]:
+              - generic [ref=f20e220]:
+                - button "ویرایش" [ref=f20e221]
+                - button "حذف" [ref=f20e225]
+          - row [ref=f20e229] [cursor=pointer]:
+            - cell "سحر اردلان سرپرست دپارتمان امور کنسولی و ثبت شرکت" [ref=f20e230]:
+              - generic [ref=f20e232]:
+                - generic [ref=f20e233]: سحر اردلان
+                - generic [ref=f20e234]: سرپرست دپارتمان امور کنسولی و ثبت شرکت
+            - cell "حقوقی و ثبت شرکت" [ref=f20e235]
+            - cell "غیرفعال" [ref=f20e236]
+            - cell "۲" [ref=f20e238]
+            - cell "FA EN TR" [ref=f20e239]:
+              - generic [ref=f20e240]:
+                - 'generic "فارسی: کامل" [ref=f20e241]': FA
+                - 'generic "انگلیسی: کامل" [ref=f20e242]': EN
+                - 'generic "ترکی: کامل" [ref=f20e243]': TR
+            - cell [ref=f20e244]:
+              - generic [ref=f20e245]:
+                - button "ویرایش" [ref=f20e246]
+                - button "حذف" [ref=f20e250]
+          - row [ref=f20e254] [cursor=pointer]:
+            - cell "کامران داوودی کارشناس ارشد ترخیص کالا و کارگو" [ref=f20e255]:
+              - generic [ref=f20e257]:
+                - generic [ref=f20e258]: کامران داوودی
+                - generic [ref=f20e259]: کارشناس ارشد ترخیص کالا و کارگو
+            - cell "کارگو و تجارت" [ref=f20e260]
+            - cell "غیرفعال" [ref=f20e261]
+            - cell "۳" [ref=f20e263]
+            - cell "FA EN TR" [ref=f20e264]:
+              - generic [ref=f20e265]:
+                - 'generic "فارسی: کامل" [ref=f20e266]': FA
+                - 'generic "انگلیسی: کامل" [ref=f20e267]': EN
+                - 'generic "ترکی: کامل" [ref=f20e268]': TR
+            - cell [ref=f20e269]:
+              - generic [ref=f20e270]:
+                - button "ویرایش" [ref=f20e271]
+                - button "حذف" [ref=f20e275]
+          - row [ref=f20e279] [cursor=pointer]:
+            - cell "مریم نیک‌بین مدیر ارتباطات مشتریان و پذیرش اقامتی" [ref=f20e280]:
+              - generic [ref=f20e282]:
+                - generic [ref=f20e283]: مریم نیک‌بین
+                - generic [ref=f20e284]: مدیر ارتباطات مشتریان و پذیرش اقامتی
+            - cell "روابط بین‌الملل و امور متقاضیان" [ref=f20e285]
+            - cell "غیرفعال" [ref=f20e286]
+            - cell "۴" [ref=f20e288]
+            - cell "FA EN TR" [ref=f20e289]:
+              - generic [ref=f20e290]:
+                - 'generic "فارسی: کامل" [ref=f20e291]': FA
+                - 'generic "انگلیسی: کامل" [ref=f20e292]': EN
+                - 'generic "ترکی: کامل" [ref=f20e293]': TR
+            - cell [ref=f20e294]:
+              - generic [ref=f20e295]:
+                - button "ویرایش" [ref=f20e296]
+                - button "حذف" [ref=f20e300]
+  - button "Open Next.js Dev Tools" [ref=f20e309] [cursor=pointer]

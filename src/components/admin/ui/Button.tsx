@@ -37,32 +37,35 @@ export const Button: React.FC<ButtonProps> = ({ variant = 'primary', size = 'md'
   </button>
 );
 
-export const ButtonLink: React.FC<{ href: string; variant?: Variant; size?: Size; icon?: React.ElementType; children: React.ReactNode; className?: string }> = ({
+export const ButtonLink: React.FC<{ href: string; variant?: Variant; size?: Size; icon?: React.ElementType; children: React.ReactNode; className?: string; tour?: string }> = ({
   href,
   variant = 'secondary',
   size = 'md',
   icon: Icon,
   children,
   className = '',
+  tour,
 }) => (
-  <Link href={href} className={`${buttonClass(variant, size)} ${className}`}>
+  <Link href={href} data-tour={tour} className={`${buttonClass(variant, size)} ${className}`}>
     {Icon && <Icon className="w-4 h-4" />}
     {children}
   </Link>
 );
 
 /** A square icon-only button for table rows. The label is read out and shown on hover. */
-export const IconButton: React.FC<{ label: string; icon: React.ElementType; onClick: () => void; tone?: 'default' | 'danger'; disabled?: boolean }> = ({
+export const IconButton: React.FC<{ label: string; icon: React.ElementType; onClick: () => void; tone?: 'default' | 'danger'; disabled?: boolean; tour?: string }> = ({
   label,
   icon: Icon,
   onClick,
   tone = 'default',
   disabled,
+  tour,
 }) => (
   <button
     type="button"
     title={label}
     aria-label={label}
+    data-tour={tour}
     disabled={disabled}
     onClick={onClick}
     className={`inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${

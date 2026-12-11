@@ -22,12 +22,13 @@ export const TransRichText: React.FC<{
   placeholder: string;
   // What the translations are of, for their placeholder: "متن مقاله"
   subject: string;
-}> = ({ label, value, onChange, error, hint, folder, placeholder, subject }) => {
+  tour?: string;
+}> = ({ label, value, onChange, error, hint, folder, placeholder, subject, tour }) => {
   const { locale } = useEditingLocale();
   const source = value[SOURCE_LOCALE];
   const canCopy = locale !== SOURCE_LOCALE && !value[locale].trim() && source.trim();
   return (
-    <div>
+    <div data-tour={tour}>
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-[13px] font-bold text-[#0E1B30]">
           {label}

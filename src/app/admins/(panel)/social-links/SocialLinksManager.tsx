@@ -20,6 +20,11 @@ export const SocialLinksManager: React.FC<{ rows: SocialLinkRow[] }> = ({ rows }
     description="آیکن‌های فوتر سایت. اگر نام شبکه «Telegram» باشد، دکمه کانال تلگرام صفحه تماس هم به آن وصل می‌شود."
     noun="لینک"
     rows={rows}
+    tour="socialLinks"
+    createTour="create-link"
+    rowTour="table-row"
+    cellTour={(_row, columnKey) => (columnKey === 'state' ? 'cell-state' : columnKey === '_translations' ? 'cell-translations' : undefined)}
+    actionsTour="row-actions"
     columns={[
       {
         key: 'platform',
@@ -45,13 +50,13 @@ export const SocialLinksManager: React.FC<{ rows: SocialLinkRow[] }> = ({ rows }
     renderForm={({ values, set, errors }) => (
       <div className="space-y-4">
         <FormGrid>
-          <TextInput label="نام شبکه" required ltr hint="مثل Instagram" value={values.platform} onChange={(v) => set('platform', v)} error={errors.platform} />
-          <Select label="آیکن" value={values.icon} onChange={(v) => set('icon', v)} options={ICON_OPTIONS} error={errors.icon} />
+          <TextInput label="نام شبکه" required ltr hint="مثل Instagram" value={values.platform} onChange={(v) => set('platform', v)} error={errors.platform} tour="field-platform" />
+          <Select label="آیکن" value={values.icon} onChange={(v) => set('icon', v)} options={ICON_OPTIONS} error={errors.icon} tour="field-icon" />
         </FormGrid>
-        <TransTextInput label="توضیح" required name="label" hint="برای صفحه‌خوان‌ها و راهنمای نشانگر." value={values.label} onChange={(v) => set('label', v)} errors={errors} />
-        <TextInput label="آدرس" required ltr value={values.url} onChange={(v) => set('url', v)} error={errors.url} />
-        <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} />
-        <Switch label="نمایش در سایت" checked={values.isActive} onChange={(v) => set('isActive', v)} />
+        <TransTextInput label="توضیح" required name="label" hint="برای صفحه‌خوان‌ها و راهنمای نشانگر." value={values.label} onChange={(v) => set('label', v)} errors={errors} tour="field-label" />
+        <TextInput label="آدرس" required ltr value={values.url} onChange={(v) => set('url', v)} error={errors.url} tour="field-url" />
+        <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} tour="field-sortOrder" />
+        <Switch label="نمایش در سایت" checked={values.isActive} onChange={(v) => set('isActive', v)} tour="field-isActive" />
       </div>
     )}
   />

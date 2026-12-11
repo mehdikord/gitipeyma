@@ -49,6 +49,10 @@ type RequestInboxProps<R extends InboxRow> = {
   initialOpen?: R | null;
   emptyText: string;
   modalSize?: 'lg' | 'xl';
+  rowTour?: string;
+  cellTour?: (row: R, columnKey: string) => string | undefined;
+  actionsTour?: string;
+  paginationTour?: string;
 };
 
 const Detail: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
@@ -58,7 +62,7 @@ const Detail: React.FC<{ label: string; children: React.ReactNode }> = ({ label,
   </div>
 );
 
-export function RequestInbox<R extends InboxRow>({ rows, pagination, columns, details, body, update, remove, notes, initialOpen, emptyText, modalSize = 'lg' }: RequestInboxProps<R>) {
+export function RequestInbox<R extends InboxRow>({ rows, pagination, columns, details, body, update, remove, notes, initialOpen, emptyText, modalSize = 'lg', rowTour, cellTour, actionsTour, paginationTour }: RequestInboxProps<R>) {
   const [picked, setSelected] = useState<R | null>(initialOpen ?? null);
   // The open request as the server last sent it, so a saved note or status shows without closing it
   const selected = picked ? (rows.find((row) => row.id === picked.id) ?? (initialOpen?.id === picked.id ? initialOpen : null) ?? picked) : null;
@@ -131,6 +135,10 @@ export function RequestInbox<R extends InboxRow>({ rows, pagination, columns, de
     <>
       <DataTable
         rows={rows}
+        tour="table"
+        rowTour={rowTour}
+        cellTour={cellTour}
+        actionsTour={actionsTour}
         columns={allColumns}
         rowKey={(row) => row.id}
         onRowClick={setSelected}
@@ -143,7 +151,7 @@ export function RequestInbox<R extends InboxRow>({ rows, pagination, columns, de
           </>
         )}
       />
-      <Pagination {...pagination} />
+      <Pagination {...pagination} tour={paginationTour} />
 
       <Modal
         open={selected !== null}

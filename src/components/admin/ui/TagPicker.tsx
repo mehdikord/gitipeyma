@@ -15,12 +15,13 @@ type Props = {
   onCreate?: (name: string) => Promise<ActionResult<unknown>>;
   error?: string;
   max?: number;
+  tour?: string;
 };
 
 const fa = (n: number) => n.toLocaleString('fa-IR');
 
 /** Picks several of many: the picked ones as chips, a search over the rest, and making a new one in place. */
-export const TagPicker: React.FC<Props> = ({ label, options: initialOptions, values, onChange, onCreate, error, max = 30 }) => {
+export const TagPicker: React.FC<Props> = ({ label, options: initialOptions, values, onChange, onCreate, error, max = 30, tour }) => {
   const [options, setOptions] = useState(initialOptions);
   const [query, setQuery] = useState('');
   const [createError, setCreateError] = useState<string | null>(null);
@@ -54,7 +55,7 @@ export const TagPicker: React.FC<Props> = ({ label, options: initialOptions, val
   };
 
   return (
-    <div>
+    <div data-tour={tour}>
       <span className="mb-1.5 flex items-center justify-between text-[13px] font-bold text-[#0E1B30]">
         {label}
         <span className="text-[11px] font-normal text-[#94A1B5]">

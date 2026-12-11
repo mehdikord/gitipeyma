@@ -1,0 +1,210 @@
+- generic [ref=f19e1]:
+  - generic:
+    - generic:
+      - complementary:
+        - link "رویال تراول پنل مدیریت":
+          - /url: /admins
+          - generic:
+            - generic: رویال تراول
+            - generic: پنل مدیریت
+        - navigation "منوی پنل مدیریت":
+          - generic:
+            - list:
+              - listitem:
+                - link "داشبورد":
+                  - /url: /admins
+          - generic:
+            - paragraph: درخواست‌ها و پیام‌ها
+            - list:
+              - listitem:
+                - link "درخواست خدمات":
+                  - /url: /admins/service-requests
+              - listitem:
+                - link "درخواست مشاوره 7 مورد جدید":
+                  - /url: /admins/consultation-requests
+                  - generic: درخواست مشاوره
+                  - generic "7 مورد جدید": ۷
+              - listitem:
+                - link "پیام‌های تماس":
+                  - /url: /admins/contact-messages
+          - generic:
+            - paragraph: خدمات
+            - list:
+              - listitem:
+                - link "خدمات":
+                  - /url: /admins/services
+              - listitem:
+                - link "دسته‌بندی خدمات":
+                  - /url: /admins/service-categories
+              - listitem:
+                - link "گروه‌های صفحه اصلی":
+                  - /url: /admins/service-groups
+          - generic:
+            - paragraph: مقالات و بلاگ
+            - list:
+              - listitem:
+                - link "مقالات":
+                  - /url: /admins/articles
+              - listitem:
+                - link "دسته‌بندی مقالات":
+                  - /url: /admins/article-categories
+              - listitem:
+                - link "برچسب‌ها":
+                  - /url: /admins/tags
+          - generic:
+            - paragraph: محتوای سایت
+            - list:
+              - listitem:
+                - link "نظرات مشتریان":
+                  - /url: /admins/testimonials
+              - listitem:
+                - link "آمار و ارقام":
+                  - /url: /admins/metrics
+              - listitem:
+                - link "جملات کوتاه اعتماد":
+                  - /url: /admins/trust-quotes
+              - listitem:
+                - link "اعضای تیم":
+                  - /url: /admins/team-members
+          - generic:
+            - paragraph: شرکت
+            - list:
+              - listitem:
+                - link "دفاتر":
+                  - /url: /admins/offices
+              - listitem:
+                - link "شبکه‌های اجتماعی":
+                  - /url: /admins/social-links
+              - listitem:
+                - link "نرخ ارز":
+                  - /url: /admins/currencies
+              - listitem:
+                - link "تنظیمات سایت":
+                  - /url: /admins/settings
+          - generic:
+            - paragraph: دسترسی
+            - list:
+              - listitem:
+                - link "مدیران":
+                  - /url: /admins/admins
+      - banner:
+        - link "مشاهده سایت":
+          - /url: /fa
+        - generic:
+          - link "A Administartor مدیر کل":
+            - /url: /admins/profile
+            - generic: A
+            - generic:
+              - generic: Administartor
+              - generic: مدیر کل
+          - generic:
+            - button "خروج از پنل"
+      - main:
+        - generic:
+          - generic:
+            - heading "اعضای تیم" [level=1]
+            - paragraph: کادر اجرایی و مشاورانی که در صفحه اصلی معرفی می‌شوند.
+          - generic:
+            - button "مشاهده راهنمای این صفحه": مشاهده راهنما
+            - button "عضو تیم جدید"
+        - generic:
+          - generic:
+            - table:
+              - rowgroup:
+                - row "نام دپارتمان وضعیت ترتیب ترجمه عملیات":
+                  - columnheader "نام"
+                  - columnheader "دپارتمان"
+                  - columnheader "وضعیت"
+                  - columnheader "ترتیب"
+                  - columnheader "ترجمه"
+                  - columnheader "عملیات"
+              - rowgroup:
+                - row "مهندس آرش جهانبخش مدیر ارشد عملیات و ناوگان بین‌المللی لجستیک و حمل‌ونقل غیرفعال ۱ FA EN TR ویرایش حذف":
+                  - cell "مهندس آرش جهانبخش مدیر ارشد عملیات و ناوگان بین‌المللی":
+                    - generic:
+                      - generic:
+                        - generic: مهندس آرش جهانبخش
+                        - generic: مدیر ارشد عملیات و ناوگان بین‌المللی
+                  - cell "لجستیک و حمل‌ونقل"
+                  - cell "غیرفعال"
+                  - cell "۱"
+                  - cell "FA EN TR":
+                    - generic:
+                      - 'generic "فارسی: کامل"': FA
+                      - 'generic "انگلیسی: کامل"': EN
+                      - 'generic "ترکی: کامل"': TR
+                  - cell "ویرایش حذف":
+                    - generic:
+                      - button "ویرایش"
+                      - button "حذف"
+                - row "سحر اردلان سرپرست دپارتمان امور کنسولی و ثبت شرکت حقوقی و ثبت شرکت غیرفعال ۲ FA EN TR ویرایش حذف":
+                  - cell "سحر اردلان سرپرست دپارتمان امور کنسولی و ثبت شرکت":
+                    - generic:
+                      - generic:
+                        - generic: سحر اردلان
+                        - generic: سرپرست دپارتمان امور کنسولی و ثبت شرکت
+                  - cell "حقوقی و ثبت شرکت"
+                  - cell "غیرفعال"
+                  - cell "۲"
+                  - cell "FA EN TR":
+                    - generic:
+                      - 'generic "فارسی: کامل"': FA
+                      - 'generic "انگلیسی: کامل"': EN
+                      - 'generic "ترکی: کامل"': TR
+                  - cell "ویرایش حذف":
+                    - generic:
+                      - button "ویرایش"
+                      - button "حذف"
+                - row "کامران داوودی کارشناس ارشد ترخیص کالا و کارگو کارگو و تجارت غیرفعال ۳ FA EN TR ویرایش حذف":
+                  - cell "کامران داوودی کارشناس ارشد ترخیص کالا و کارگو":
+                    - generic:
+                      - generic:
+                        - generic: کامران داوودی
+                        - generic: کارشناس ارشد ترخیص کالا و کارگو
+                  - cell "کارگو و تجارت"
+                  - cell "غیرفعال"
+                  - cell "۳"
+                  - cell "FA EN TR":
+                    - generic:
+                      - 'generic "فارسی: کامل"': FA
+                      - 'generic "انگلیسی: کامل"': EN
+                      - 'generic "ترکی: کامل"': TR
+                  - cell "ویرایش حذف":
+                    - generic:
+                      - button "ویرایش"
+                      - button "حذف"
+                - row "مریم نیک‌بین مدیر ارتباطات مشتریان و پذیرش اقامتی روابط بین‌الملل و امور متقاضیان غیرفعال ۴ FA EN TR ویرایش حذف":
+                  - cell "مریم نیک‌بین مدیر ارتباطات مشتریان و پذیرش اقامتی":
+                    - generic:
+                      - generic:
+                        - generic: مریم نیک‌بین
+                        - generic: مدیر ارتباطات مشتریان و پذیرش اقامتی
+                  - cell "روابط بین‌الملل و امور متقاضیان"
+                  - cell "غیرفعال"
+                  - cell "۴"
+                  - cell "FA EN TR":
+                    - generic:
+                      - 'generic "فارسی: کامل"': FA
+                      - 'generic "انگلیسی: کامل"': EN
+                      - 'generic "ترکی: کامل"': TR
+                  - cell "ویرایش حذف":
+                    - generic:
+                      - button "ویرایش"
+                      - button "حذف"
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - button "Open Next.js Dev Tools"
+  - generic:
+    - alert
+  - dialog "اعضای تیم" [ref=f19e314]:
+    - button "بستن راهنما" [ref=f19e315] [cursor=pointer]
+    - generic [ref=f19e320]:
+      - paragraph [ref=f19e321]: این بخش فهرست اعضای تیم و کادر اجرایی را نگه می‌دارد؛ کسانی که در صفحه اصلی معرفی می‌شوند.
+      - paragraph [ref=f19e322]: با دکمه بعدی جلو می‌روید و با ← و → هم می‌توانید قدم‌ها را جابه‌جا کنید.
+    - generic [ref=f19e323]:
+      - generic [ref=f19e324]: ۸ از ۸۱
+      - button "بعدی" [active] [ref=f19e326] [cursor=pointer]

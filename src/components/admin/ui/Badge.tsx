@@ -11,10 +11,10 @@ const TONES: Record<BadgeTone, string> = {
   teal: 'bg-[#DBE7FB] text-[#073C8C]',
 };
 
-export const Badge: React.FC<{ tone?: BadgeTone; children: React.ReactNode }> = ({ tone = 'gray', children }) => (
-  <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${TONES[tone]}`}>{children}</span>
+export const Badge: React.FC<{ tone?: BadgeTone; children: React.ReactNode; tour?: string }> = ({ tone = 'gray', children, tour }) => (
+  <span data-tour={tour} className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${TONES[tone]}`}>{children}</span>
 );
 
-export const ActiveBadge: React.FC<{ active: boolean; on?: string; off?: string }> = ({ active, on = 'فعال', off = 'غیرفعال' }) => (
-  <Badge tone={active ? 'green' : 'gray'}>{active ? on : off}</Badge>
+export const ActiveBadge: React.FC<{ active: boolean; on?: string; off?: string; tour?: string }> = ({ active, on = 'فعال', off = 'غیرفعال', tour }) => (
+  <Badge tone={active ? 'green' : 'gray'} tour={tour}>{active ? on : off}</Badge>
 );

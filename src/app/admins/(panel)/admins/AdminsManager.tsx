@@ -30,6 +30,11 @@ export const AdminsManager: React.FC<{ rows: AdminRow[]; services: Option[] }> =
     description="مدیر کل به همه بخش‌ها دسترسی دارد. مدیرانی که اینجا اضافه می‌کنید مدیر داخلی‌اند و فقط درخواست‌های خدماتی را می‌بینند و رسیدگی می‌کنند که برایشان انتخاب کنید."
     noun="مدیر داخلی"
     rows={rows}
+    tour="admins"
+    createTour="create-admin"
+    rowTour="table-row"
+    cellTour={(_row, columnKey) => (columnKey === 'role' ? 'cell-role' : columnKey === 'services' ? 'cell-services' : undefined)}
+    actionsTour="row-actions"
     canEdit={(row) => !row.isRoot}
     canDelete={(row) => !row.isRoot && !row.isCurrent}
     columns={[
@@ -55,8 +60,8 @@ export const AdminsManager: React.FC<{ rows: AdminRow[]; services: Option[] }> =
     deleteMessage={(row) => `دسترسی «${row.name}» به پنل حذف شود؟ یادداشت‌هایی که روی درخواست‌ها نوشته باقی می‌مانند.`}
     renderForm={({ values, set, errors }, editing) => (
       <div className="space-y-4">
-        <TextInput label="نام" required value={values.name} onChange={(v) => set('name', v)} error={errors.name} />
-        <TextInput label="شماره موبایل" required ltr type="tel" inputMode="tel" placeholder="09120000000" hint="با همین شماره وارد پنل می‌شود." value={values.phone} onChange={(v) => set('phone', v)} error={errors.phone} />
+        <TextInput label="نام" required value={values.name} onChange={(v) => set('name', v)} error={errors.name} tour="field-name" />
+        <TextInput label="شماره موبایل" required ltr type="tel" inputMode="tel" placeholder="09120000000" hint="با همین شماره وارد پنل می‌شود." value={values.phone} onChange={(v) => set('phone', v)} error={errors.phone} tour="field-phone" />
         <TextInput
           label={editing ? 'رمز عبور جدید' : 'رمز عبور'}
           required={!editing}
@@ -67,6 +72,7 @@ export const AdminsManager: React.FC<{ rows: AdminRow[]; services: Option[] }> =
           value={values.password}
           onChange={(v) => set('password', v)}
           error={errors.password}
+          tour="field-password"
         />
         <div className="rounded-lg border border-[#E2E8F1] p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -89,6 +95,7 @@ export const AdminsManager: React.FC<{ rows: AdminRow[]; services: Option[] }> =
             onChange={(v) => set('serviceIds', v)}
             options={services}
             error={errors.serviceIds}
+            tour="field-serviceIds"
           />
         </div>
       </div>

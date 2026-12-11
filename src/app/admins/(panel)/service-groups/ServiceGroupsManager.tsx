@@ -21,6 +21,11 @@ export const ServiceGroupsManager: React.FC<{ rows: ServiceGroupRow[] }> = ({ ro
     description="خطوط نقشه خدمات در صفحه اصلی و دسته‌های صفحه مشاوره. هر خدمت را از فرم خودش به یک گروه وصل کنید."
     noun="گروه"
     rows={rows}
+    tour="serviceGroups"
+    createTour="create-group"
+    rowTour="table-row"
+    cellTour={(_row, columnKey) => (columnKey === 'title' ? 'cell-title' : columnKey === 'services' ? 'cell-services' : columnKey === 'sortOrder' ? 'cell-sortOrder' : columnKey === '_translations' ? 'cell-translations' : undefined)}
+    actionsTour="row-actions"
     columns={[
       {
         key: 'title',
@@ -42,10 +47,10 @@ export const ServiceGroupsManager: React.FC<{ rows: ServiceGroupRow[] }> = ({ ro
     deleteMessage={(row) => `گروه «${fa(row.title)}» حذف شود؟ خدمات آن حذف نمی‌شوند، فقط بدون گروه می‌مانند و در نقشه صفحه اصلی دیده نمی‌شوند.`}
     renderForm={({ values, set, errors }) => (
       <div className="space-y-4">
-        <TransTextInput label="عنوان" required name="title" hint="مثل «برای سفر و ارسال بار»" value={values.title} onChange={(v) => set('title', v)} errors={errors} />
+        <TransTextInput label="عنوان" required name="title" hint="مثل «برای سفر و ارسال بار»" value={values.title} onChange={(v) => set('title', v)} errors={errors} tour="field-title" />
         <FormGrid>
-          <Select label="رنگ خط" value={values.tone} onChange={(v) => set('tone', v as Values['tone'])} options={TONES} error={errors.tone} />
-          <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} />
+          <Select label="رنگ خط" value={values.tone} onChange={(v) => set('tone', v as Values['tone'])} options={TONES} error={errors.tone} tour="field-tone" />
+          <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} tour="field-sortOrder" />
         </FormGrid>
       </div>
     )}

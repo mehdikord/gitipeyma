@@ -54,13 +54,13 @@ const faNum = (value: number) => value.toLocaleString('fa-IR');
  * The language switcher of a form, with how far each language is and whether it has errors.
  * Given the form's setValues, it also offers the auto translate button for the empty languages.
  */
-export const LanguageTabs: React.FC<{ values: unknown; errors?: Record<string, string>; setValues?: SetValues }> = ({ values, errors = {}, setValues }) => {
+export const LanguageTabs: React.FC<{ values: unknown; errors?: Record<string, string>; setValues?: SetValues; tour?: string }> = ({ values, errors = {}, setValues, tour }) => {
   const { locale: current, setLocale } = useEditingLocale();
   const progress = translationProgress(values);
   const errorKeys = Object.keys(errors);
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-[#E2E8F1] bg-[#F7F9FC] px-5 py-2.5 sm:px-6">
+    <div data-tour={tour} className="flex flex-wrap items-center gap-2 border-b border-[#E2E8F1] bg-[#F7F9FC] px-5 py-2.5 sm:px-6">
       <span className="flex items-center gap-1.5 text-xs font-bold text-[#5D6B82]">
         <Languages className="h-4 w-4" />
         زبان محتوا:
@@ -139,6 +139,7 @@ type TransProps = {
   required?: boolean;
   className?: string;
   placeholder?: string;
+  tour?: string;
 };
 
 function useTransField({ value, onChange, errors = {}, name }: TransProps) {
@@ -158,7 +159,7 @@ function useTransField({ value, onChange, errors = {}, name }: TransProps) {
 }
 
 const TransFrame: React.FC<{ props: TransProps; field: ReturnType<typeof useTransField>; children: React.ReactNode }> = ({ props, field, children }) => (
-  <div className={props.className}>
+  <div className={props.className} data-tour={props.tour}>
     <label htmlFor={field.id} className="mb-1.5 flex items-center gap-1.5 text-[13px] font-bold text-[#0E1B30]">
       {props.label}
       {props.required && <span className="text-[#DC2626]">*</span>}

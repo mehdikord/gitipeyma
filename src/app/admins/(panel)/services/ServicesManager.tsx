@@ -53,9 +53,10 @@ export const ServicesManager: React.FC<{ services: ServiceAdminRow[]; categories
     <>
       <PageHeader
         title="خدمات"
+        tour="services"
         description="هر خدمت یک صفحه در سایت و فرم درخواست مخصوص خودش را دارد. فرم هر خدمت را از دکمه «مدیریت فرم خدمت» طراحی کنید. با فلش‌های ستون «ترتیب نمایش» جای خدمت را در همه فهرست‌های سایت تغییر دهید؛ سه خدمت اول در منوی خدمات سربرگ سایت نمایش داده می‌شوند."
         actions={
-          <ButtonLink href="/admins/services/new" variant="primary" icon={Plus}>
+          <ButtonLink href="/admins/services/new" variant="primary" icon={Plus} tour="create-service">
             خدمت جدید
           </ButtonLink>
         }
@@ -67,12 +68,30 @@ export const ServicesManager: React.FC<{ services: ServiceAdminRow[]; categories
           { name: 'category', label: 'دسته', options: categories },
           { name: 'state', label: 'وضعیت', options: [{ value: 'active', label: 'فعال' }, { value: 'inactive', label: 'غیرفعال' }] },
         ]}
+        tour="filters"
+        searchTour="search"
       />
 
       <DataTable
         rows={services}
         rowKey={(row) => row.id}
         onRowClick={edit}
+        tour="table"
+        rowTour="table-row"
+        cellTour={(_row, columnKey) => {
+          switch (columnKey) {
+            case 'sortOrder': return 'cell-sortOrder';
+            case 'title': return 'cell-title';
+            case 'category': return 'cell-category';
+            case 'group': return 'cell-group';
+            case 'requests': return 'cell-requests';
+            case 'form': return 'cell-form';
+            case 'state': return 'cell-state';
+            case 'translations': return 'cell-translations';
+            default: return undefined;
+          }
+        }}
+        actionsTour="row-actions"
         emptyText="خدمتی پیدا نشد. با «خدمت جدید» اولین خدمت را اضافه کنید."
         columns={[
           {

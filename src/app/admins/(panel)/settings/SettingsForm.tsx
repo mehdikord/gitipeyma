@@ -26,17 +26,18 @@ export const SettingsForm: React.FC<{ settings: SettingValues }> = ({ settings }
     <TranslationProvider>
       <form onSubmit={handleSubmit} noValidate>
         <PageHeader
+          tour="settings"
           title="تنظیمات سایت"
           description="اطلاعاتی که در سربرگ، فوتر، دکمه‌های تماس و بخش‌های صفحه اصلی سایت استفاده می‌شود."
           actions={
-            <Button type="submit" icon={Save} loading={form.pending}>
+            <Button type="submit" icon={Save} loading={form.pending} data-tour="save">
               ذخیره تنظیمات
             </Button>
           }
         />
         <FormAlert message={form.formError} />
         <div className={`${CARD} mb-4 overflow-hidden`}>
-          <LanguageTabs values={form.values} errors={form.errors} setValues={form.setValues} />
+          <LanguageTabs values={form.values} errors={form.errors} setValues={form.setValues} tour="language-tabs" />
         </div>
         <div className="space-y-4">
           {SETTING_GROUPS.map((group) => (
@@ -49,6 +50,7 @@ export const SettingsForm: React.FC<{ settings: SettingValues }> = ({ settings }
                       key={field.key}
                       label={field.label}
                       name={field.key}
+                      tour={`field-${field.key}`}
                       rows={3}
                       hint={'hint' in field ? field.hint : undefined}
                       value={form.values[field.key] as TranslatedInput}
@@ -60,6 +62,7 @@ export const SettingsForm: React.FC<{ settings: SettingValues }> = ({ settings }
                       key={field.key}
                       label={field.label}
                       name={field.key}
+                      tour={`field-${field.key}`}
                       hint={'hint' in field ? field.hint : undefined}
                       value={form.values[field.key] as TranslatedInput}
                       onChange={(value) => form.set(field.key, value)}
@@ -69,6 +72,7 @@ export const SettingsForm: React.FC<{ settings: SettingValues }> = ({ settings }
                     <TextInput
                       key={field.key}
                       label={field.label}
+                      tour={`field-${field.key}`}
                       hint={'hint' in field ? field.hint : undefined}
                       ltr={'ltr' in field ? field.ltr : undefined}
                       inputMode={field.type === 'number' ? 'decimal' : undefined}

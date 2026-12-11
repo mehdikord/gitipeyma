@@ -10,8 +10,8 @@ import { faNumber, formatDateTime } from '../../../lib/format';
 
 export const metadata: Metadata = { title: 'داشبورد' };
 
-const Stat = ({ href, label, value, icon: Icon, accent }: { href: string; label: string; value: number; icon: React.ElementType; accent?: boolean }) => (
-  <Link href={href} className={`${CARD} group flex items-center gap-4 p-4 transition-colors hover:border-[#094BAF]/40`}>
+const Stat = ({ href, label, value, icon: Icon, accent, tour }: { href: string; label: string; value: number; icon: React.ElementType; accent?: boolean; tour?: string }) => (
+  <Link href={href} data-tour={tour} className={`${CARD} group flex items-center gap-4 p-4 transition-colors hover:border-[#094BAF]/40`}>
     <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accent && value > 0 ? 'bg-[#FEF3C7] text-[#92400E]' : 'bg-[#E7EEFA] text-[#073C8C]'}`}>
       <Icon className="h-5 w-5" />
     </span>
@@ -22,8 +22,8 @@ const Stat = ({ href, label, value, icon: Icon, accent }: { href: string; label:
   </Link>
 );
 
-const Panel = ({ title, href, children }: { title: string; href: string; children: React.ReactNode }) => (
-  <section className={`${CARD} overflow-hidden`}>
+const Panel = ({ title, href, tour, children }: { title: string; href: string; tour?: string; children: React.ReactNode }) => (
+  <section data-tour={tour} className={`${CARD} overflow-hidden`}>
     <div className="flex items-center justify-between border-b border-[#E2E8F1] px-4 py-3">
       <h2 className="text-sm font-black">{title}</h2>
       <Link href={href} className="inline-flex items-center gap-1 text-[13px] font-bold text-[#094BAF] hover:underline">
@@ -42,16 +42,16 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeader title="داشبورد" description="خلاصه آنچه منتظر رسیدگی است." />
+      <PageHeader title="داشبورد" description="خلاصه آنچه منتظر رسیدگی است." tour="dashboard" />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat href="/admins/service-requests?status=pending" label="درخواست خدمت جدید" value={badges.serviceRequests} icon={ClipboardList} accent />
+      <div data-tour="dashboard-pending" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <Stat href="/admins/service-requests?status=pending" label="درخواست خدمت جدید" value={badges.serviceRequests} icon={ClipboardList} accent tour="dashboard-stat-requests" />
         <Stat href="/admins/consultation-requests?status=pending" label="درخواست مشاوره جدید" value={badges.consultations} icon={PhoneCall} accent />
         <Stat href="/admins/contact-messages?state=unread" label="پیام خوانده‌نشده" value={badges.messages} icon={Mail} accent />
         <Stat href="/admins/testimonials?state=pending" label="نظر در انتظار تأیید" value={badges.testimonials} icon={MessageSquareQuote} accent />
       </div>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div data-tour="dashboard-summary" className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Stat href="/admins/service-requests" label="درخواست خدمت در ۷ روز اخیر" value={stats.requestsThisWeek} icon={TrendingUp} />
         <Stat href="/admins/service-requests" label="کل درخواست‌های خدمات" value={stats.totalRequests} icon={ClipboardList} />
         <Stat href="/admins/services" label="خدمت فعال در سایت" value={stats.activeServices} icon={Inbox} />
@@ -59,7 +59,7 @@ export default async function DashboardPage() {
 
       <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="xl:col-span-2">
-          <Panel title="آخرین درخواست‌های خدمات" href="/admins/service-requests">
+          <Panel title="آخرین درخواست‌های خدمات" href="/admins/service-requests" tour="dashboard-latest-requests">
             {latestRequests.length === 0 ? (
               <Empty text="هنوز درخواستی ثبت نشده است." />
             ) : (
@@ -87,7 +87,7 @@ export default async function DashboardPage() {
           </Panel>
         </div>
 
-        <Panel title="پرطرفدارترین خدمات" href="/admins/services">
+        <Panel title="پرطرفدارترین خدمات" href="/admins/services" tour="dashboard-top-services">
           {topServices.length === 0 ? (
             <Empty text="هنوز درخواستی ثبت نشده است." />
           ) : (
@@ -109,7 +109,7 @@ export default async function DashboardPage() {
           )}
         </Panel>
 
-        <Panel title="آخرین درخواست‌های مشاوره" href="/admins/consultation-requests">
+        <Panel title="آخرین درخواست‌های مشاوره" href="/admins/consultation-requests" tour="dashboard-latest-consultations">
           {latestConsultations.length === 0 ? (
             <Empty text="هنوز درخواست مشاوره‌ای ثبت نشده است." />
           ) : (
@@ -133,7 +133,7 @@ export default async function DashboardPage() {
         </Panel>
 
         <div className="xl:col-span-2">
-          <Panel title="آخرین پیام‌های تماس" href="/admins/contact-messages">
+          <Panel title="آخرین پیام‌های تماس" href="/admins/contact-messages" tour="dashboard-latest-messages">
             {latestMessages.length === 0 ? (
               <Empty text="هنوز پیامی نرسیده است." />
             ) : (

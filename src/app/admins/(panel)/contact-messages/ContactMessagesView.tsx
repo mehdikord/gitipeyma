@@ -58,8 +58,13 @@ export const ContactMessagesView: React.FC<{ list: Paginated<ContactMessageRow> 
 
   return (
     <>
-      <PageHeader title="پیام‌های تماس" description="پیام‌هایی که از فرم صفحه «ارتباط با ما» رسیده است." />
+      <PageHeader
+        tour="requestsContact"
+        title="پیام‌های تماس"
+        description="پیام‌هایی که از فرم صفحه «ارتباط با ما» رسیده است."
+      />
       <FilterBar
+        searchTour="search"
         searchPlaceholder="جستجوی نام یا شماره تماس"
         filters={[
           { name: 'state', label: 'وضعیت', options: [{ value: 'unread', label: 'خوانده‌نشده' }, { value: 'read', label: 'خوانده‌شده' }] },
@@ -68,6 +73,10 @@ export const ContactMessagesView: React.FC<{ list: Paginated<ContactMessageRow> 
       />
       <DataTable
         rows={list.rows}
+        tour="table"
+        rowTour="table-row"
+        cellTour={(_row, columnKey) => (columnKey === 'state' ? 'cell-state' : undefined)}
+        actionsTour="row-actions"
         rowKey={(row) => row.id}
         onRowClick={setSelected}
         highlight={(row) => !row.readAt}
@@ -98,7 +107,7 @@ export const ContactMessagesView: React.FC<{ list: Paginated<ContactMessageRow> 
           </>
         )}
       />
-      <Pagination {...list} />
+      <Pagination {...list} tour="pagination" />
 
       <Modal
         open={selected !== null}

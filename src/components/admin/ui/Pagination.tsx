@@ -8,7 +8,7 @@ import { FOCUS } from './styles';
 
 const fa = (n: number) => n.toLocaleString('fa-IR');
 
-export const Pagination: React.FC<{ page: number; pages: number; total: number; perPage: number }> = ({ page, pages, total, perPage }) => {
+export const Pagination: React.FC<{ page: number; pages: number; total: number; perPage: number; tour?: string }> = ({ page, pages, total, perPage, tour }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -30,7 +30,7 @@ export const Pagination: React.FC<{ page: number; pages: number; total: number; 
   const cell = `inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-[13px] font-bold ${FOCUS}`;
 
   return (
-    <nav aria-label="صفحه‌بندی" className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
+    <nav aria-label="صفحه‌بندی" data-tour={tour} className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
       <p className="text-[13px] text-[#5D6B82]">
         نمایش {fa(from)} تا {fa(to)} از {fa(total)} مورد
       </p>

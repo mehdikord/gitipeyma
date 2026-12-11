@@ -28,6 +28,11 @@ export const CurrenciesManager: React.FC<{ rows: CurrencyRow[]; feePercent: stri
     }
     noun="ارز"
     rows={rows}
+    tour="currencies"
+    createTour="create-currency"
+    rowTour="table-row"
+    cellTour={(_row, columnKey) => (columnKey === 'state' ? 'cell-state' : columnKey === '_translations' ? 'cell-translations' : undefined)}
+    actionsTour="row-actions"
     columns={[
       {
         key: 'name',
@@ -64,14 +69,14 @@ export const CurrenciesManager: React.FC<{ rows: CurrencyRow[]; feePercent: stri
     renderForm={({ values, set, errors }) => (
       <div className="space-y-4">
         <FormGrid>
-          <TransTextInput label="نام ارز" required name="name" value={values.name} onChange={(v) => set('name', v)} errors={errors} />
-          <TextInput label="کد ارز" required ltr hint="سه حرف، مثل USD" value={values.code} onChange={(v) => set('code', v)} error={errors.code} />
-          <TextInput label="نماد" required ltr value={values.symbol} onChange={(v) => set('symbol', v)} error={errors.symbol} />
-          <TextInput label="پرچم (ایموجی)" value={values.flag} onChange={(v) => set('flag', v)} error={errors.flag} />
-          <TextInput label="نرخ هر واحد به تومان" required ltr inputMode="decimal" value={values.rateToToman} onChange={(v) => set('rateToToman', v)} error={errors.rateToToman} />
-          <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} />
+          <TransTextInput label="نام ارز" required name="name" value={values.name} onChange={(v) => set('name', v)} errors={errors} tour="field-name" />
+          <TextInput label="کد ارز" required ltr hint="سه حرف، مثل USD" value={values.code} onChange={(v) => set('code', v)} error={errors.code} tour="field-code" />
+          <TextInput label="نماد" required ltr value={values.symbol} onChange={(v) => set('symbol', v)} error={errors.symbol} tour="field-symbol" />
+          <TextInput label="پرچم (ایموجی)" value={values.flag} onChange={(v) => set('flag', v)} error={errors.flag} tour="field-flag" />
+          <TextInput label="نرخ هر واحد به تومان" required ltr inputMode="decimal" value={values.rateToToman} onChange={(v) => set('rateToToman', v)} error={errors.rateToToman} tour="field-rateToToman" />
+          <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} tour="field-sortOrder" />
         </FormGrid>
-        <Switch label="نمایش در محاسبه‌گر" checked={values.isActive} onChange={(v) => set('isActive', v)} />
+        <Switch label="نمایش در محاسبه‌گر" checked={values.isActive} onChange={(v) => set('isActive', v)} tour="field-isActive" />
       </div>
     )}
   />

@@ -18,6 +18,11 @@ export const ArticleCategoriesManager: React.FC<{ rows: ArticleCategoryRow[] }> 
     rows={rows}
     modalSize="sm"
     emptyText="هنوز دسته‌ای ساخته نشده است."
+    tour="articleCategories"
+    createTour="create-category"
+    rowTour="table-row"
+    cellTour={(row, columnKey) => (columnKey === 'articles' ? 'cell-articles' : undefined)}
+    actionsTour="row-actions"
     columns={[
       { key: 'name', header: 'نام دسته', cell: (row) => <span className="font-bold">{fa(row.name)}</span> },
       {
@@ -42,6 +47,6 @@ export const ArticleCategoriesManager: React.FC<{ rows: ArticleCategoryRow[] }> 
         ? `«${fa(row.name)}» ${row.articleCount.toLocaleString('fa-IR')} مقاله دارد؛ ابتدا آن‌ها را به دسته دیگری منتقل کنید.`
         : `دسته «${fa(row.name)}» حذف شود؟`
     }
-    renderForm={({ values, set, errors }) => <TransTextInput label="نام دسته" required name="name" value={values.name} onChange={(v) => set('name', v)} errors={errors} />}
+    renderForm={({ values, set, errors }) => <TransTextInput label="نام دسته" required name="name" value={values.name} onChange={(v) => set('name', v)} errors={errors} tour="field-name" />}
   />
 );

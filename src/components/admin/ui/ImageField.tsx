@@ -14,10 +14,11 @@ type ImageFieldProps = {
   folder: string;
   error?: string;
   hint?: string;
+  tour?: string;
 };
 
 /** Upload a picture (stored on this server) or paste the address of one already on the site. */
-export const ImageField: React.FC<ImageFieldProps> = ({ label, value, onChange, folder, error, hint }) => {
+export const ImageField: React.FC<ImageFieldProps> = ({ label, value, onChange, folder, error, hint, tour }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -38,7 +39,7 @@ export const ImageField: React.FC<ImageFieldProps> = ({ label, value, onChange, 
   const message = uploadError ?? error;
 
   return (
-    <div>
+    <div data-tour={tour}>
       <span className="mb-1.5 block text-[13px] font-bold text-[#0E1B30]">{label}</span>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div className="flex h-24 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E2E8F1] bg-[#F4F6FA] sm:w-36">

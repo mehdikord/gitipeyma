@@ -40,6 +40,11 @@ export const OfficesManager: React.FC<{ rows: OfficeRow[] }> = ({ rows }) => (
     noun="دفتر"
     rows={rows}
     modalSize="lg"
+    tour="offices"
+    createTour="create-office"
+    rowTour="table-row"
+    cellTour={(_row, columnKey) => (columnKey === 'state' ? 'cell-state' : columnKey === '_translations' ? 'cell-translations' : undefined)}
+    actionsTour="row-actions"
     columns={[
       {
         key: 'name',
@@ -96,12 +101,12 @@ export const OfficesManager: React.FC<{ rows: OfficeRow[] }> = ({ rows }) => (
     renderForm={({ values, set, errors }) => (
       <div className="space-y-5">
         <FormGrid>
-          <TransTextInput label="نام کوتاه" required name="name" hint="مثل «استانبول»" value={values.name} onChange={(v) => set('name', v)} errors={errors} />
-          <TransTextInput label="نقش دفتر" required name="role" hint="مثل «دفتر مرکزی ترکیه»" value={values.role} onChange={(v) => set('role', v)} errors={errors} />
-          <TransTextInput label="کشور" required name="country" value={values.country} onChange={(v) => set('country', v)} errors={errors} />
-          <TextInput label="ایمیل" ltr type="email" value={values.email} onChange={(v) => set('email', v)} error={errors.email} />
+          <TransTextInput label="نام کوتاه" required name="name" hint="مثل «استانبول»" value={values.name} onChange={(v) => set('name', v)} errors={errors} tour="field-name" />
+          <TransTextInput label="نقش دفتر" required name="role" hint="مثل «دفتر مرکزی ترکیه»" value={values.role} onChange={(v) => set('role', v)} errors={errors} tour="field-role" />
+          <TransTextInput label="کشور" required name="country" value={values.country} onChange={(v) => set('country', v)} errors={errors} tour="field-country" />
+          <TextInput label="ایمیل" ltr type="email" value={values.email} onChange={(v) => set('email', v)} error={errors.email} tour="field-email" />
         </FormGrid>
-        <TransTextArea label="نشانی" required name="address" rows={2} value={values.address} onChange={(v) => set('address', v)} errors={errors} />
+        <TransTextArea label="نشانی" required name="address" rows={2} value={values.address} onChange={(v) => set('address', v)} errors={errors} tour="field-address" />
 
         <ListField
           label="شماره‌های تلفن"
@@ -111,6 +116,7 @@ export const OfficesManager: React.FC<{ rows: OfficeRow[] }> = ({ rows }) => (
           onChange={(items) => set('phones', items)}
           newItem={() => ({ value: '' })}
           error={errors.phones}
+          tour="field-phones"
           renderItem={(item, update, index) => (
             <TextInput label={index === 0 ? 'شماره اصلی' : 'شماره'} ltr value={item.value} onChange={(value) => update({ value })} error={errors[`phones.${index}`]} />
           )}
@@ -119,13 +125,13 @@ export const OfficesManager: React.FC<{ rows: OfficeRow[] }> = ({ rows }) => (
         <div>
           <SectionTitle>ساعت کاری</SectionTitle>
           <div className="space-y-4">
-            <TransTextInput label="متن ساعت کاری" required name="workingHours" hint="همان‌طور که در سایت نوشته می‌شود." value={values.workingHours} onChange={(v) => set('workingHours', v)} errors={errors} />
+            <TransTextInput label="متن ساعت کاری" required name="workingHours" hint="همان‌طور که در سایت نوشته می‌شود." value={values.workingHours} onChange={(v) => set('workingHours', v)} errors={errors} tour="field-workingHours" />
             <FormGrid cols={3}>
-              <Select label="منطقه زمانی" value={values.timeZone} onChange={(v) => set('timeZone', v)} options={TIME_ZONES} error={errors.timeZone} />
-              <NumberInput label="ساعت شروع" min={0} max={24} value={values.openHour} onChange={(v) => set('openHour', v)} error={errors.openHour} />
-              <NumberInput label="ساعت پایان" min={0} max={24} value={values.closeHour} onChange={(v) => set('closeHour', v)} error={errors.closeHour} />
+              <Select label="منطقه زمانی" value={values.timeZone} onChange={(v) => set('timeZone', v)} options={TIME_ZONES} error={errors.timeZone} tour="field-timeZone" />
+              <NumberInput label="ساعت شروع" min={0} max={24} value={values.openHour} onChange={(v) => set('openHour', v)} error={errors.openHour} tour="field-openHour" />
+              <NumberInput label="ساعت پایان" min={0} max={24} value={values.closeHour} onChange={(v) => set('closeHour', v)} error={errors.closeHour} tour="field-closeHour" />
             </FormGrid>
-            <CheckboxGroup label="روزهای تعطیل" values={values.closedWeekdays} onChange={(v) => set('closedWeekdays', v)} options={WEEKDAY_OPTIONS} hint="وضعیت «الان باز است / بسته است» در سایت از این ساعت‌ها حساب می‌شود." />
+            <CheckboxGroup label="روزهای تعطیل" values={values.closedWeekdays} onChange={(v) => set('closedWeekdays', v)} options={WEEKDAY_OPTIONS} hint="وضعیت «الان باز است / بسته است» در سایت از این ساعت‌ها حساب می‌شود." tour="field-closedWeekdays" />
           </div>
         </div>
 
@@ -143,16 +149,17 @@ export const OfficesManager: React.FC<{ rows: OfficeRow[] }> = ({ rows }) => (
               }}
               error={errors.latitude ?? errors.longitude}
               hint="روی نقشه کلیک کنید یا پین را بکشید. نقشه و دکمه مسیریابی همین دفتر در صفحه «ارتباط با ما» دقیقاً همین نقطه را نشان می‌دهند."
+              tour="field-location"
             />
             <FormGrid cols={3}>
-              <NumberInput label="عرض جغرافیایی (Latitude)" step="any" value={values.latitude} onChange={(v) => set('latitude', v)} error={errors.latitude} />
-              <NumberInput label="طول جغرافیایی (Longitude)" step="any" value={values.longitude} onChange={(v) => set('longitude', v)} error={errors.longitude} />
-              <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} />
+              <NumberInput label="عرض جغرافیایی (Latitude)" step="any" value={values.latitude} onChange={(v) => set('latitude', v)} error={errors.latitude} tour="field-latitude" />
+              <NumberInput label="طول جغرافیایی (Longitude)" step="any" value={values.longitude} onChange={(v) => set('longitude', v)} error={errors.longitude} tour="field-longitude" />
+              <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} tour="field-sortOrder" />
             </FormGrid>
           </div>
         </div>
 
-        <Switch label="نمایش در سایت" checked={values.isActive} onChange={(v) => set('isActive', v)} />
+        <Switch label="نمایش در سایت" checked={values.isActive} onChange={(v) => set('isActive', v)} tour="field-isActive" />
       </div>
     )}
   />

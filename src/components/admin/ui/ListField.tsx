@@ -15,10 +15,12 @@ type ListFieldProps<T> = {
   emptyText?: string;
   max?: number;
   error?: string;
+  tour?: string;
+  itemTour?: string;
 };
 
 /** An ordered list the admin can add to, remove from and reorder: features, steps, FAQs, phones. */
-export function ListField<T>({ label, items, onChange, newItem, addLabel, renderItem, emptyText = 'هنوز موردی اضافه نشده است.', max, error }: ListFieldProps<T>) {
+export function ListField<T>({ label, items, onChange, newItem, addLabel, renderItem, emptyText = 'هنوز موردی اضافه نشده است.', max, error, tour, itemTour }: ListFieldProps<T>) {
   const update = (index: number, patch: Partial<T>) => onChange(items.map((item, i) => (i === index ? ({ ...item, ...patch } as T) : item)));
   const move = (index: number, by: number) => {
     const next = [...items];
@@ -27,7 +29,7 @@ export function ListField<T>({ label, items, onChange, newItem, addLabel, render
   };
 
   return (
-    <fieldset>
+    <fieldset data-tour={tour}>
       <legend className="mb-2 flex w-full items-center justify-between gap-3">
         <span className="text-[13px] font-bold text-[#0E1B30]">
           {label} <span className="font-normal text-[#5D6B82]">({items.length.toLocaleString('fa-IR')})</span>
@@ -39,7 +41,7 @@ export function ListField<T>({ label, items, onChange, newItem, addLabel, render
       ) : (
         <ol className="space-y-2.5">
           {items.map((item, index) => (
-            <li key={index} className="flex items-start gap-2 rounded-lg border border-[#E2E8F1] bg-[#FAFBFD] p-3">
+            <li key={index} data-tour={index === 0 ? itemTour : undefined} className="flex items-start gap-2 rounded-lg border border-[#E2E8F1] bg-[#FAFBFD] p-3">
               <span className="mt-2 w-6 shrink-0 text-center text-xs font-black text-[#5D6B82]">{(index + 1).toLocaleString('fa-IR')}</span>
               <div className="min-w-0 flex-1">{renderItem(item, (patch) => update(index, patch), index)}</div>
               <div className="flex shrink-0 flex-col gap-0.5 sm:flex-row">

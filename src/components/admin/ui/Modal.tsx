@@ -18,13 +18,14 @@ type ModalProps = {
   toolbar?: React.ReactNode;
   // Wrap the body and footer in a form, so Enter submits it.
   onSubmit?: (event: React.FormEvent) => void;
+  tour?: string;
 };
 
 /**
  * A native <dialog>: the browser keeps focus inside it, closes it on Escape and puts it above
  * everything else. The body scrolls; the header and footer stay put.
  */
-export const Modal: React.FC<ModalProps> = ({ open, onClose, title, description, size = 'md', children, footer, toolbar, onSubmit }) => {
+export const Modal: React.FC<ModalProps> = ({ open, onClose, title, description, size = 'md', children, footer, toolbar, onSubmit, tour }) => {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -37,13 +38,15 @@ export const Modal: React.FC<ModalProps> = ({ open, onClose, title, description,
   const content = (
     <>
       <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5">{children}</div>
-      {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#E2E8F1] bg-[#FAFBFD] px-5 sm:px-6 py-3.5">{footer}</div>}
+      {footer && <div data-tour="modal-footer" className="flex flex-wrap items-center justify-end gap-2 border-t border-[#E2E8F1] bg-[#FAFBFD] px-5 sm:px-6 py-3.5">{footer}</div>}
     </>
   );
 
   return (
     <dialog
       ref={ref}
+      data-admin-modal=""
+      data-tour={tour}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

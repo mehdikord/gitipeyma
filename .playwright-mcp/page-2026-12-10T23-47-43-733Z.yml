@@ -1,0 +1,202 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e3]:
+    - complementary [ref=f18e4]:
+      - link "رویال تراول پنل مدیریت" [ref=f18e5] [cursor=pointer]:
+        - /url: /admins
+        - generic [ref=f18e7]:
+          - generic [ref=f18e8]: رویال تراول
+          - generic [ref=f18e9]: پنل مدیریت
+      - navigation "منوی پنل مدیریت" [ref=f18e10]:
+        - list [ref=f18e12]:
+          - listitem [ref=f18e13]:
+            - link "داشبورد" [ref=f18e14] [cursor=pointer]:
+              - /url: /admins
+        - generic [ref=f18e22]:
+          - paragraph [ref=f18e23]: درخواست‌ها و پیام‌ها
+          - list [ref=f18e24]:
+            - listitem [ref=f18e25]:
+              - link "درخواست خدمات" [ref=f18e26] [cursor=pointer]:
+                - /url: /admins/service-requests
+            - listitem [ref=f18e31]:
+              - link "درخواست مشاوره 7 مورد جدید" [ref=f18e32] [cursor=pointer]:
+                - /url: /admins/consultation-requests
+                - generic [ref=f18e37]: درخواست مشاوره
+                - generic "7 مورد جدید" [ref=f18e38]: ۷
+            - listitem [ref=f18e39]:
+              - link "پیام‌های تماس" [ref=f18e40] [cursor=pointer]:
+                - /url: /admins/contact-messages
+        - generic [ref=f18e45]:
+          - paragraph [ref=f18e46]: خدمات
+          - list [ref=f18e47]:
+            - listitem [ref=f18e48]:
+              - link "خدمات" [ref=f18e49] [cursor=pointer]:
+                - /url: /admins/services
+            - listitem [ref=f18e54]:
+              - link "دسته‌بندی خدمات" [ref=f18e55] [cursor=pointer]:
+                - /url: /admins/service-categories
+            - listitem [ref=f18e62]:
+              - link "گروه‌های صفحه اصلی" [ref=f18e63] [cursor=pointer]:
+                - /url: /admins/service-groups
+        - generic [ref=f18e69]:
+          - paragraph [ref=f18e70]: مقالات و بلاگ
+          - list [ref=f18e71]:
+            - listitem [ref=f18e72]:
+              - link "مقالات" [ref=f18e73] [cursor=pointer]:
+                - /url: /admins/articles
+            - listitem [ref=f18e78]:
+              - link "دسته‌بندی مقالات" [ref=f18e79] [cursor=pointer]:
+                - /url: /admins/article-categories
+            - listitem [ref=f18e83]:
+              - link "برچسب‌ها" [ref=f18e84] [cursor=pointer]:
+                - /url: /admins/tags
+        - generic [ref=f18e90]:
+          - paragraph [ref=f18e91]: محتوای سایت
+          - list [ref=f18e92]:
+            - listitem [ref=f18e93]:
+              - link "نظرات مشتریان" [ref=f18e94] [cursor=pointer]:
+                - /url: /admins/testimonials
+            - listitem [ref=f18e100]:
+              - link "آمار و ارقام" [ref=f18e101] [cursor=pointer]:
+                - /url: /admins/metrics
+            - listitem [ref=f18e105]:
+              - link "جملات کوتاه اعتماد" [ref=f18e106] [cursor=pointer]:
+                - /url: /admins/trust-quotes
+            - listitem [ref=f18e111]:
+              - link "اعضای تیم" [ref=f18e112] [cursor=pointer]:
+                - /url: /admins/team-members
+        - generic [ref=f18e119]:
+          - paragraph [ref=f18e120]: شرکت
+          - list [ref=f18e121]:
+            - listitem [ref=f18e122]:
+              - link "دفاتر" [ref=f18e123] [cursor=pointer]:
+                - /url: /admins/offices
+            - listitem [ref=f18e129]:
+              - link "شبکه‌های اجتماعی" [ref=f18e130] [cursor=pointer]:
+                - /url: /admins/social-links
+            - listitem [ref=f18e138]:
+              - link "نرخ ارز" [ref=f18e139] [cursor=pointer]:
+                - /url: /admins/currencies
+            - listitem [ref=f18e146]:
+              - link "تنظیمات سایت" [ref=f18e147] [cursor=pointer]:
+                - /url: /admins/settings
+        - generic [ref=f18e152]:
+          - paragraph [ref=f18e153]: دسترسی
+          - list [ref=f18e154]:
+            - listitem [ref=f18e155]:
+              - link "مدیران" [ref=f18e156] [cursor=pointer]:
+                - /url: /admins/admins
+    - banner [ref=f18e161]:
+      - link "مشاهده سایت" [ref=f18e162] [cursor=pointer]:
+        - /url: /fa
+      - generic [ref=f18e168]:
+        - link "A Administartor مدیر کل" [ref=f18e169] [cursor=pointer]:
+          - /url: /admins/profile
+          - generic [ref=f18e170]: A
+          - generic [ref=f18e171]:
+            - generic [ref=f18e172]: Administartor
+            - generic [ref=f18e173]: مدیر کل
+        - button "خروج از پنل" [ref=f18e175]
+    - main [ref=f18e179]:
+      - generic [ref=f18e180]:
+        - generic [ref=f18e181]:
+          - heading "داشبورد" [level=1] [ref=f18e182]
+          - paragraph [ref=f18e183]: خلاصه آنچه منتظر رسیدگی است.
+        - button "مشاهده راهنمای این صفحه" [ref=f18e185]: مشاهده راهنما
+      - generic [ref=f18e189]:
+        - link "۰ درخواست خدمت جدید" [ref=f18e190] [cursor=pointer]:
+          - /url: /admins/service-requests?status=pending
+          - generic [ref=f18e195]:
+            - generic [ref=f18e196]: ۰
+            - generic [ref=f18e197]: درخواست خدمت جدید
+        - link "۷ درخواست مشاوره جدید" [ref=f18e198] [cursor=pointer]:
+          - /url: /admins/consultation-requests?status=pending
+          - generic [ref=f18e204]:
+            - generic [ref=f18e205]: ۷
+            - generic [ref=f18e206]: درخواست مشاوره جدید
+        - link "۰ پیام خوانده‌نشده" [ref=f18e207] [cursor=pointer]:
+          - /url: /admins/contact-messages?state=unread
+          - generic [ref=f18e212]:
+            - generic [ref=f18e213]: ۰
+            - generic [ref=f18e214]: پیام خوانده‌نشده
+        - link "۰ نظر در انتظار تأیید" [ref=f18e215] [cursor=pointer]:
+          - /url: /admins/testimonials?state=pending
+          - generic [ref=f18e221]:
+            - generic [ref=f18e222]: ۰
+            - generic [ref=f18e223]: نظر در انتظار تأیید
+      - generic [ref=f18e224]:
+        - link "۰ درخواست خدمت در ۷ روز اخیر" [ref=f18e225] [cursor=pointer]:
+          - /url: /admins/service-requests
+          - generic [ref=f18e230]:
+            - generic [ref=f18e231]: ۰
+            - generic [ref=f18e232]: درخواست خدمت در ۷ روز اخیر
+        - link "۰ کل درخواست‌های خدمات" [ref=f18e233] [cursor=pointer]:
+          - /url: /admins/service-requests
+          - generic [ref=f18e238]:
+            - generic [ref=f18e239]: ۰
+            - generic [ref=f18e240]: کل درخواست‌های خدمات
+        - link "۵ خدمت فعال در سایت" [ref=f18e241] [cursor=pointer]:
+          - /url: /admins/services
+          - generic [ref=f18e246]:
+            - generic [ref=f18e247]: ۵
+            - generic [ref=f18e248]: خدمت فعال در سایت
+      - generic [ref=f18e249]:
+        - generic [ref=f18e251]:
+          - generic [ref=f18e252]:
+            - heading "آخرین درخواست‌های خدمات" [level=2] [ref=f18e253]
+            - link "همه" [ref=f18e254] [cursor=pointer]:
+              - /url: /admins/service-requests
+          - paragraph [ref=f18e257]: هنوز درخواستی ثبت نشده است.
+        - generic [ref=f18e258]:
+          - generic [ref=f18e259]:
+            - heading "پرطرفدارترین خدمات" [level=2] [ref=f18e260]
+            - link "همه" [ref=f18e261] [cursor=pointer]:
+              - /url: /admins/services
+          - paragraph [ref=f18e264]: هنوز درخواستی ثبت نشده است.
+        - generic [ref=f18e265]:
+          - generic [ref=f18e266]:
+            - heading "آخرین درخواست‌های مشاوره" [level=2] [ref=f18e267]
+            - link "همه" [ref=f18e268] [cursor=pointer]:
+              - /url: /admins/consultation-requests
+          - list [ref=f18e271]:
+            - listitem [ref=f18e272]:
+              - link "Mehdi Kord مشاوره عمومی جدید" [ref=f18e273] [cursor=pointer]:
+                - /url: /admins/consultation-requests?open=8
+                - generic [ref=f18e274]:
+                  - generic [ref=f18e275]: Mehdi Kord
+                  - generic [ref=f18e276]: مشاوره عمومی
+                - generic [ref=f18e277]: جدید
+            - listitem [ref=f18e278]:
+              - link "صبقلثقلث مشاوره عمومی جدید" [ref=f18e279] [cursor=pointer]:
+                - /url: /admins/consultation-requests?open=6
+                - generic [ref=f18e280]:
+                  - generic [ref=f18e281]: صبقلثقلث
+                  - generic [ref=f18e282]: مشاوره عمومی
+                - generic [ref=f18e283]: جدید
+            - listitem [ref=f18e284]:
+              - link "ییبیسب مشاوره عمومی جدید" [ref=f18e285] [cursor=pointer]:
+                - /url: /admins/consultation-requests?open=5
+                - generic [ref=f18e286]:
+                  - generic [ref=f18e287]: ییبیسب
+                  - generic [ref=f18e288]: مشاوره عمومی
+                - generic [ref=f18e289]: جدید
+            - listitem [ref=f18e290]:
+              - link "امیر مشاوره عمومی جدید" [ref=f18e291] [cursor=pointer]:
+                - /url: /admins/consultation-requests?open=4
+                - generic [ref=f18e292]:
+                  - generic [ref=f18e293]: امیر
+                  - generic [ref=f18e294]: مشاوره عمومی
+                - generic [ref=f18e295]: جدید
+            - listitem [ref=f18e296]:
+              - link "armın مشاوره عمومی جدید" [ref=f18e297] [cursor=pointer]:
+                - /url: /admins/consultation-requests?open=3
+                - generic [ref=f18e298]:
+                  - generic [ref=f18e299]: armın
+                  - generic [ref=f18e300]: مشاوره عمومی
+                - generic [ref=f18e301]: جدید
+        - generic [ref=f18e303]:
+          - generic [ref=f18e304]:
+            - heading "آخرین پیام‌های تماس" [level=2] [ref=f18e305]
+            - link "همه" [ref=f18e306] [cursor=pointer]:
+              - /url: /admins/contact-messages
+          - paragraph [ref=f18e309]: هنوز پیامی نرسیده است.
+  - button "Open Next.js Dev Tools" [ref=f18e315] [cursor=pointer]

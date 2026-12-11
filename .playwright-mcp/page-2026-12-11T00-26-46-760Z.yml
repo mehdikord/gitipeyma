@@ -1,0 +1,149 @@
+- generic [ref=f48e1]:
+  - generic:
+    - generic:
+      - complementary:
+        - link "رویال تراول پنل مدیریت":
+          - /url: /admins
+          - generic:
+            - generic: رویال تراول
+            - generic: پنل مدیریت
+        - navigation "منوی پنل مدیریت":
+          - generic:
+            - list:
+              - listitem:
+                - link "داشبورد":
+                  - /url: /admins
+          - generic:
+            - paragraph: درخواست‌ها و پیام‌ها
+            - list:
+              - listitem:
+                - link "درخواست خدمات":
+                  - /url: /admins/service-requests
+              - listitem:
+                - link "درخواست مشاوره 7 مورد جدید":
+                  - /url: /admins/consultation-requests
+                  - generic: درخواست مشاوره
+                  - generic "7 مورد جدید": ۷
+              - listitem:
+                - link "پیام‌های تماس":
+                  - /url: /admins/contact-messages
+          - generic:
+            - paragraph: خدمات
+            - list:
+              - listitem:
+                - link "خدمات":
+                  - /url: /admins/services
+              - listitem:
+                - link "دسته‌بندی خدمات":
+                  - /url: /admins/service-categories
+              - listitem:
+                - link "گروه‌های صفحه اصلی":
+                  - /url: /admins/service-groups
+          - generic:
+            - paragraph: مقالات و بلاگ
+            - list:
+              - listitem:
+                - link "مقالات":
+                  - /url: /admins/articles
+              - listitem:
+                - link "دسته‌بندی مقالات":
+                  - /url: /admins/article-categories
+              - listitem:
+                - link "برچسب‌ها":
+                  - /url: /admins/tags
+          - generic:
+            - paragraph: محتوای سایت
+            - list:
+              - listitem:
+                - link "نظرات مشتریان":
+                  - /url: /admins/testimonials
+              - listitem:
+                - link "آمار و ارقام":
+                  - /url: /admins/metrics
+              - listitem:
+                - link "جملات کوتاه اعتماد":
+                  - /url: /admins/trust-quotes
+              - listitem:
+                - link "اعضای تیم":
+                  - /url: /admins/team-members
+          - generic:
+            - paragraph: شرکت
+            - list:
+              - listitem:
+                - link "دفاتر":
+                  - /url: /admins/offices
+              - listitem:
+                - link "شبکه‌های اجتماعی":
+                  - /url: /admins/social-links
+              - listitem:
+                - link "نرخ ارز":
+                  - /url: /admins/currencies
+              - listitem:
+                - link "تنظیمات سایت":
+                  - /url: /admins/settings
+          - generic:
+            - paragraph: دسترسی
+            - list:
+              - listitem:
+                - link "مدیران":
+                  - /url: /admins/admins
+      - banner:
+        - link "مشاهده سایت":
+          - /url: /fa
+        - generic:
+          - link "A Administartor مدیر کل":
+            - /url: /admins/profile
+            - generic: A
+            - generic:
+              - generic: Administartor
+              - generic: مدیر کل
+          - generic:
+            - button "خروج از پنل"
+      - main:
+        - generic:
+          - generic:
+            - heading "مدیران" [level=1]
+            - paragraph: مدیر کل به همه بخش‌ها دسترسی دارد. مدیرانی که اینجا اضافه می‌کنید مدیر داخلی‌اند و فقط درخواست‌های خدماتی را می‌بینند و رسیدگی می‌کنند که برایشان انتخاب کنید.
+          - generic:
+            - button "مشاهده راهنمای این صفحه": مشاهده راهنما
+            - button "مدیر داخلی جدید"
+        - generic:
+          - generic:
+            - table:
+              - rowgroup:
+                - row "نام نقش شماره موبایل خدمات قابل دسترسی آخرین ورود عملیات":
+                  - columnheader "نام"
+                  - columnheader "نقش"
+                  - columnheader "شماره موبایل"
+                  - columnheader "خدمات قابل دسترسی"
+                  - columnheader "آخرین ورود"
+                  - columnheader "عملیات"
+              - rowgroup:
+                - row "Administartor شما مدیر کل 09120000000 همه بخش‌ها ۱۴۰۵/۰۹/۲۰, ۰۲:۳۲":
+                  - cell "Administartor شما":
+                    - generic:
+                      - text: Administartor
+                      - generic: شما
+                  - cell "مدیر کل"
+                  - cell "09120000000"
+                  - cell "همه بخش‌ها"
+                  - cell "۱۴۰۵/۰۹/۲۰, ۰۲:۳۲"
+                  - cell
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - button "Open Next.js Dev Tools"
+  - generic:
+    - alert
+  - dialog "مدیران" [ref=f48e224]:
+    - button "بستن راهنما" [ref=f48e225] [cursor=pointer]
+    - generic [ref=f48e230]:
+      - paragraph [ref=f48e231]: "این بخش حساب‌هایی را نگه می‌دارد که با شماره موبایل و رمز عبور وارد پنل می‌شوند: مدیر کل و مدیرهای داخلی."
+      - paragraph [ref=f48e232]: دسترسی فقط برای مدیر کل است؛ مدیر داخلی در منو این بخش را نمی‌بیند و اگر نشانی‌اش را مستقیم باز کند، به «درخواست خدمات» برمی‌گردد.
+      - paragraph [ref=f48e233]: با دکمه بعدی جلو می‌روید و با ← و → هم می‌توانید قدم‌ها را جابه‌جا کنید.
+    - generic [ref=f48e234]:
+      - generic [ref=f48e235]: ۱ از ۱۴
+      - button "بعدی" [active] [ref=f48e237] [cursor=pointer]

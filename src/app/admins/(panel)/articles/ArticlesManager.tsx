@@ -58,8 +58,9 @@ export const ArticlesManager: React.FC<{ articles: Paginated<ArticleAdminRow>; c
       <PageHeader
         title="مقالات"
         description="نوشتن، ویرایش و انتشار مقالات وبلاگ سایت."
+        tour="articles"
         actions={
-          <ButtonLink href="/admins/articles/new" variant="primary" icon={Plus}>
+          <ButtonLink href="/admins/articles/new" variant="primary" icon={Plus} tour="create-article">
             مقاله جدید
           </ButtonLink>
         }
@@ -71,6 +72,8 @@ export const ArticlesManager: React.FC<{ articles: Paginated<ArticleAdminRow>; c
           { name: 'state', label: 'وضعیت', options: STATE_OPTIONS },
           { name: 'category', label: 'دسته', options: categories },
         ]}
+        tour="filters"
+        searchTour="search"
       />
 
       <DataTable
@@ -78,6 +81,21 @@ export const ArticlesManager: React.FC<{ articles: Paginated<ArticleAdminRow>; c
         rowKey={(row) => row.id}
         onRowClick={edit}
         emptyText="مقاله‌ای پیدا نشد. با «مقاله جدید» اولین مقاله را بنویسید."
+        tour="table"
+        rowTour="table-row"
+        cellTour={(row, columnKey) => {
+          switch (columnKey) {
+            case 'title': return 'cell-title';
+            case 'category': return 'cell-category';
+            case 'state': return 'cell-state';
+            case 'date': return 'cell-date';
+            case 'views': return 'cell-views';
+            case 'tags': return 'cell-tags';
+            case 'translations': return 'cell-translations';
+            default: return undefined;
+          }
+        }}
+        actionsTour="row-actions"
         columns={[
           {
             key: 'title',
@@ -154,7 +172,7 @@ export const ArticlesManager: React.FC<{ articles: Paginated<ArticleAdminRow>; c
         )}
       />
 
-      <Pagination page={articles.page} pages={articles.pages} total={articles.total} perPage={articles.perPage} />
+      <Pagination page={articles.page} pages={articles.pages} total={articles.total} perPage={articles.perPage} tour="pagination" />
     </>
   );
 };

@@ -18,6 +18,7 @@ import { LanguageTabs, TranslatedInput, TranslationProvider, TransTextArea, Tran
 import { CARD } from '../../../../components/admin/ui/styles';
 import { LOCALES, LOCALE_INFO, SOURCE_LOCALE, type Locale } from '../../../../i18n/config';
 import { emptyTranslated, toInputs } from '../../../../i18n/translated';
+import { TourButton } from '../../../../components/admin/tour/tour-button';
 
 type Values = {
   title: TranslatedInput;
@@ -198,19 +199,20 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                 همه خدمات
               </Link>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="truncate text-xl font-black text-[#0E1B30]">{service ? 'ویرایش خدمت' : 'افزودن خدمت'}</h1>
+                <h1 data-tour="page-title" className="truncate text-xl font-black text-[#0E1B30]">{service ? 'ویرایش خدمت' : 'افزودن خدمت'}</h1>
                 {service && <Badge tone={service.isActive ? 'green' : 'gray'}>{service.isActive ? 'فعال در سایت' : 'غیرفعال'}</Badge>}
                 {dirty && <Badge tone="amber">تغییرات ذخیره‌نشده</Badge>}
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              {!service && <TourButton tour="servicesNew" />}
               {service?.isActive && (
                 <a href={`/fa/services/${service.slug}`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#D4DCE8] bg-white px-4 text-sm font-bold text-[#0E1B30] hover:bg-[#F4F6FA]">
                   <Eye className="h-4 w-4" />
                   <span className="sr-only sm:not-sr-only">مشاهده در سایت</span>
                 </a>
               )}
-              <Button type="submit" icon={Save} loading={form.pending}>
+              <Button type="submit" icon={Save} loading={form.pending} data-tour="editor-save">
                 {service ? 'ذخیره تغییرات' : 'افزودن خدمت'}
               </Button>
             </div>
@@ -219,7 +221,7 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
 
         <FormAlert message={form.formError} />
 
-        <div className={`${CARD} mb-5 overflow-hidden`}>
+        <div className={`${CARD} mb-5 overflow-hidden`} data-tour="language-tabs">
           <LanguageTabs values={values} errors={errors} setValues={form.setValues} />
         </div>
 
@@ -229,8 +231,8 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
             <Card title="اطلاعات اصلی" icon={FileText}>
               <div className="space-y-4">
                 <FormGrid>
-                  <TransTextInput label="عنوان کامل" required name="title" hint="عنوان بالای صفحه خدمت." value={values.title} onChange={(v) => set('title', v)} errors={errors} />
-                  <TransTextInput label="عنوان کوتاه" required name="shortTitle" hint="در منوها، فوتر و فرم‌ها." value={values.shortTitle} onChange={(v) => set('shortTitle', v)} errors={errors} />
+                  <TransTextInput label="عنوان کامل" required name="title" hint="عنوان بالای صفحه خدمت." value={values.title} onChange={(v) => set('title', v)} errors={errors} tour="field-title" />
+                  <TransTextInput label="عنوان کوتاه" required name="shortTitle" hint="در منوها، فوتر و فرم‌ها." value={values.shortTitle} onChange={(v) => set('shortTitle', v)} errors={errors} tour="field-shortTitle" />
                 </FormGrid>
                 <TextInput
                   label="نامک (آدرس صفحه)"
@@ -248,28 +250,31 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   value={values.slug}
                   onChange={(v) => set('slug', v)}
                   error={errors.slug}
+                  tour="field-slug"
                 />
                 <FormGrid>
-                  <TransTextInput label="نشان (اختیاری)" name="badge" hint="بالای عنوان، مثل «سرویس ویژه روزانه»." value={values.badge} onChange={(v) => set('badge', v)} errors={errors} />
-                  <TransTextInput label="متن بالای عنوان (اختیاری)" name="eyebrow" value={values.eyebrow} onChange={(v) => set('eyebrow', v)} errors={errors} />
+                  <TransTextInput label="نشان (اختیاری)" name="badge" hint="بالای عنوان، مثل «سرویس ویژه روزانه»." value={values.badge} onChange={(v) => set('badge', v)} errors={errors} tour="field-badge" />
+                  <TransTextInput label="متن بالای عنوان (اختیاری)" name="eyebrow" value={values.eyebrow} onChange={(v) => set('eyebrow', v)} errors={errors} tour="field-eyebrow" />
                 </FormGrid>
               </div>
             </Card>
 
             <Card title="محتوای صفحه" icon={LayoutList} description="متن کامل صفحه خدمت: تیتر، پاراگراف، فهرست، نقل‌قول، لینک، تصویر و جدول. تصویر را می‌توانید مستقیم در متن بکشید و رها کنید یا جای‌گذاری کنید.">
-              <TransRichText
-                label="متن صفحه خدمت"
-                subject="متن صفحه خدمت"
-                folder="services"
-                placeholder="متن صفحه خدمت را اینجا بنویسید..."
-                value={values.content}
-                onChange={(v) => set('content', v)}
-                error={errors.content}
-              />
+              <div data-tour="field-content">
+                <TransRichText
+                  label="متن صفحه خدمت"
+                  subject="متن صفحه خدمت"
+                  folder="services"
+                  placeholder="متن صفحه خدمت را اینجا بنویسید..."
+                  value={values.content}
+                  onChange={(v) => set('content', v)}
+                  error={errors.content}
+                />
+              </div>
             </Card>
 
             <Card title="جزئیات صفحه" icon={ListChecks} description="مزایا، مراحل و پرسش‌ها هر کدام بخش جداگانه‌ای در صفحه خدمت دارند؛ بخشی که خالی بماند در سایت نمایش داده نمی‌شود.">
-              <div role="tablist" aria-label="جزئیات صفحه" className="-mx-1 mb-4 flex gap-1 overflow-x-auto border-b border-[#E2E8F1]">
+              <div role="tablist" aria-label="جزئیات صفحه" data-tour="detail-tabs" className="-mx-1 mb-4 flex gap-1 overflow-x-auto border-b border-[#E2E8F1]">
                 {DETAIL_TABS.map((item) => (
                   <button
                     key={item.id}
@@ -294,6 +299,8 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   onChange={(items) => set('features', items)}
                   newItem={() => ({ title: emptyTranslated() })}
                   error={errors.features}
+                  tour="field-features"
+                  itemTour="field-features-item"
                   renderItem={(item, update, index) => (
                     <TransTextInput label="متن مزیت" name="title" value={item.title} onChange={(title) => update({ title })} errors={errorsAt('features', index)} />
                   )}
@@ -308,6 +315,8 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   onChange={(items) => set('steps', items)}
                   newItem={() => ({ title: emptyTranslated(), description: emptyTranslated() })}
                   error={errors.steps}
+                  tour="field-steps"
+                  itemTour="field-steps-item"
                   renderItem={(item, update, index) => (
                     <div className="space-y-3">
                       <TransTextInput label="عنوان مرحله" name="title" value={item.title} onChange={(title) => update({ title })} errors={errorsAt('steps', index)} />
@@ -325,6 +334,8 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   onChange={(items) => set('faqs', items)}
                   newItem={() => ({ question: emptyTranslated(), answer: emptyTranslated() })}
                   error={errors.faqs}
+                  tour="field-faqs"
+                  itemTour="field-faqs-item"
                   renderItem={(item, update, index) => (
                     <div className="space-y-3">
                       <TransTextInput label="پرسش" name="question" value={item.question} onChange={(question) => update({ question })} errors={errorsAt('faqs', index)} />
@@ -345,8 +356,11 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   value={values.summary}
                   onChange={(v) => set('summary', v)}
                   errors={errors}
+                  tour="field-summary"
                 />
-                <SnippetPreview values={values} />
+                <div data-tour="snippet-preview">
+                  <SnippetPreview values={values} />
+                </div>
               </div>
             </Card>
           </div>
@@ -355,7 +369,7 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
           <aside className="space-y-5 lg:col-span-4">
             <Card title="نمایش" icon={Settings2}>
               <div className="space-y-4">
-                <Switch label="فعال" hint="غیرفعال‌ها در سایت دیده نمی‌شوند." checked={values.isActive} onChange={(v) => set('isActive', v)} />
+                <Switch label="فعال" hint="غیرفعال‌ها در سایت دیده نمی‌شوند." checked={values.isActive} onChange={(v) => set('isActive', v)} tour="field-isActive" />
                 <CheckboxGroup
                   label="زبان‌های فعال"
                   hint="خدمت فقط در نسخه‌های زبانی انتخاب‌شده سایت نمایش داده می‌شود و فرم آن فعال است؛ در زبان‌های دیگر دیده نمی‌شود."
@@ -364,13 +378,15 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   options={LANGUAGE_OPTIONS}
                   onChange={(v) => set('activeLanguages', v as Locale[])}
                   error={errors.activeLanguages}
+                  tour="field-activeLanguages"
                 />
-                <Switch label="خدمت ویژه" checked={values.isHighlighted} onChange={(v) => set('isHighlighted', v)} />
+                <Switch label="خدمت ویژه" checked={values.isHighlighted} onChange={(v) => set('isHighlighted', v)} tour="field-isHighlighted" />
                 <Switch
                   label="نمایش اطلاعات بیمه"
                   hint="بخش «ارسال با بیمه بی‌قیدوشرط» صفحه اصلی، زیر محتوای همین خدمت نمایش داده می‌شود. متن هزینه آن از تنظیمات سایت خوانده می‌شود."
                   checked={values.showInsurance}
                   onChange={(v) => set('showInsurance', v)}
+                  tour="field-showInsurance"
                 />
                 <NumberInput
                   label="ترتیب نمایش"
@@ -379,6 +395,7 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   value={values.sortOrder}
                   onChange={(v) => set('sortOrder', v)}
                   error={errors.sortOrder}
+                  tour="field-sortOrder"
                 />
                 {service && (
                   <dl className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-lg bg-[#F4F6FA] p-3 text-xs">
@@ -394,7 +411,7 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
 
             <Card title="دسته‌بندی" icon={FolderOpen}>
               <div className="space-y-4">
-                <Select label="دسته‌بندی" required placeholder="انتخاب کنید" value={values.serviceCategoryId} onChange={(v) => set('serviceCategoryId', v)} options={categories} error={errors.serviceCategoryId} />
+                <Select label="دسته‌بندی" required placeholder="انتخاب کنید" value={values.serviceCategoryId} onChange={(v) => set('serviceCategoryId', v)} options={categories} error={errors.serviceCategoryId} tour="field-serviceCategoryId" />
                 <Select
                   label="گروه در صفحه اصلی"
                   placeholder="بدون گروه (در نقشه خدمات صفحه اصلی نیست)"
@@ -402,8 +419,9 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   onChange={(v) => set('serviceGroupId', v)}
                   options={groups}
                   error={errors.serviceGroupId}
+                  tour="field-serviceGroupId"
                 />
-                <TransTextInput label="برچسب دسته (اختیاری)" name="categoryLabel" hint="خالی بماند، عنوان دسته نمایش داده می‌شود." value={values.categoryLabel} onChange={(v) => set('categoryLabel', v)} errors={errors} />
+                <TransTextInput label="برچسب دسته (اختیاری)" name="categoryLabel" hint="خالی بماند، عنوان دسته نمایش داده می‌شود." value={values.categoryLabel} onChange={(v) => set('categoryLabel', v)} errors={errors} tour="field-categoryLabel" />
               </div>
             </Card>
 
@@ -413,9 +431,9 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   <span aria-hidden="true" className="mb-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E7EEFA] text-[#073C8C]">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <Select label="آیکن" placeholder="پیش‌فرض" className="flex-1" value={values.icon} onChange={(v) => set('icon', v)} options={ICON_OPTIONS} error={errors.icon} />
+                  <Select label="آیکن" placeholder="پیش‌فرض" className="flex-1" value={values.icon} onChange={(v) => set('icon', v)} options={ICON_OPTIONS} error={errors.icon} tour="field-icon" />
                 </div>
-                <ImageField label="تصویر خدمت" folder="services" value={values.image} onChange={(v) => set('image', v)} error={errors.image} hint="بالای صفحه خدمت و روی کارت‌ها." />
+                <ImageField label="تصویر خدمت" folder="services" value={values.image} onChange={(v) => set('image', v)} error={errors.image} hint="بالای صفحه خدمت و روی کارت‌ها." tour="field-image" />
               </div>
             </Card>
 

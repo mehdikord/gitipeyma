@@ -20,6 +20,11 @@ export const TeamMembersManager: React.FC<{ rows: TeamMemberRow[] }> = ({ rows }
     noun="عضو تیم"
     rows={rows}
     modalSize="lg"
+    tour="teamMembers"
+    createTour="create-member"
+    rowTour="table-row"
+    cellTour={(_row, columnKey) => (columnKey === 'state' ? 'cell-state' : columnKey === '_translations' ? 'cell-translations' : undefined)}
+    actionsTour="row-actions"
     columns={[
       {
         key: 'name',
@@ -59,14 +64,14 @@ export const TeamMembersManager: React.FC<{ rows: TeamMemberRow[] }> = ({ rows }
     renderForm={({ values, set, errors }) => (
       <div className="space-y-4">
         <FormGrid>
-          <TransTextInput label="نام" required name="name" value={values.name} onChange={(v) => set('name', v)} errors={errors} />
-          <TransTextInput label="سمت" required name="role" value={values.role} onChange={(v) => set('role', v)} errors={errors} />
-          <TransTextInput label="دپارتمان" name="department" value={values.department} onChange={(v) => set('department', v)} errors={errors} />
-          <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} />
+          <TransTextInput label="نام" required name="name" value={values.name} onChange={(v) => set('name', v)} errors={errors} tour="field-name" />
+          <TransTextInput label="سمت" required name="role" value={values.role} onChange={(v) => set('role', v)} errors={errors} tour="field-role" />
+          <TransTextInput label="دپارتمان" name="department" value={values.department} onChange={(v) => set('department', v)} errors={errors} tour="field-department" />
+          <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} tour="field-sortOrder" />
         </FormGrid>
-        <TransTextInput label="تخصص" name="specialty" value={values.specialty} onChange={(v) => set('specialty', v)} errors={errors} />
-        <ImageField label="عکس" folder="team" value={values.image} onChange={(v) => set('image', v)} error={errors.image} />
-        <Switch label="نمایش در سایت" checked={values.isActive} onChange={(v) => set('isActive', v)} />
+        <TransTextInput label="تخصص" name="specialty" value={values.specialty} onChange={(v) => set('specialty', v)} errors={errors} tour="field-specialty" />
+        <ImageField label="عکس" folder="team" value={values.image} onChange={(v) => set('image', v)} error={errors.image} tour="field-image" />
+        <Switch label="نمایش در سایت" checked={values.isActive} onChange={(v) => set('isActive', v)} tour="field-isActive" />
       </div>
     )}
   />

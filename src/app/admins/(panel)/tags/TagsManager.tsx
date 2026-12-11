@@ -18,8 +18,13 @@ export const TagsManager: React.FC<{ rows: TagRow[] }> = ({ rows }) => (
     noun="برچسب"
     rows={rows}
     modalSize="sm"
-    toolbar={<FilterBar searchPlaceholder="جستجوی برچسب..." />}
+    toolbar={<FilterBar searchPlaceholder="جستجوی برچسب..." tour="tags-filters" />}
     emptyText="برچسبی پیدا نشد."
+    tour="tags"
+    createTour="create-tag"
+    rowTour="table-row"
+    cellTour={(row, columnKey) => (columnKey === 'articles' ? 'cell-articles' : undefined)}
+    actionsTour="row-actions"
     columns={[
       { key: 'name', header: 'برچسب', cell: (row) => <span className="font-bold">#{fa(row.name)}</span> },
       {
@@ -44,7 +49,7 @@ export const TagsManager: React.FC<{ rows: TagRow[] }> = ({ rows }) => (
     }
     renderForm={({ values, set, errors }) => (
       <div className="space-y-3">
-        <TransTextInput label="نام برچسب" required name="name" value={values.name} onChange={(v) => set('name', v)} errors={errors} />
+        <TransTextInput label="نام برچسب" required name="name" value={values.name} onChange={(v) => set('name', v)} errors={errors} tour="field-name" />
         <p className="text-xs leading-relaxed text-[#5D6B82]">
           برچسب‌ها را می‌توانید هنگام نوشتن مقاله هم <Link href="/admins/articles/new" className="font-bold text-[#094BAF] hover:underline">در خود فرم مقاله</Link> بسازید.
         </p>

@@ -12,7 +12,7 @@ type Filter = { name: string; label: string; options: Option[]; allLabel?: strin
  * Search and filters that live in the address bar (?q=...&status=...), so the list is filtered on
  * the server, survives a reload and can be shared as a link. Changing anything returns to page 1.
  */
-export const FilterBar: React.FC<{ searchPlaceholder?: string; filters?: Filter[]; children?: React.ReactNode }> = ({ searchPlaceholder, filters = [], children }) => {
+export const FilterBar: React.FC<{ searchPlaceholder?: string; filters?: Filter[]; children?: React.ReactNode; tour?: string; searchTour?: string }> = ({ searchPlaceholder, filters = [], children, tour, searchTour }) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -39,9 +39,9 @@ export const FilterBar: React.FC<{ searchPlaceholder?: string; filters?: Filter[
   }, [query]);
 
   return (
-    <div className="mb-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+    <div data-tour={tour} className="mb-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
       {searchPlaceholder !== undefined && (
-        <div className="relative sm:w-72">
+        <div data-tour={searchTour} className="relative sm:w-72">
           <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A1B5]" />
           <input
             type="search"
@@ -61,6 +61,7 @@ export const FilterBar: React.FC<{ searchPlaceholder?: string; filters?: Filter[
       {filters.map((filter) => (
         <select
           key={filter.name}
+          data-tour={`filter-${filter.name}`}
           aria-label={filter.label}
           value={searchParams.get(filter.name) ?? ''}
           onChange={(event) => apply({ [filter.name]: event.target.value })}

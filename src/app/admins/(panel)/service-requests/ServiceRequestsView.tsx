@@ -41,6 +41,7 @@ export const ServiceRequestsView: React.FC<{ list: Paginated<ServiceRequestRow> 
 }) => (
   <>
     <PageHeader
+      tour="requestsService"
       title="درخواست خدمات"
       description={
         isRoot
@@ -52,6 +53,7 @@ export const ServiceRequestsView: React.FC<{ list: Paginated<ServiceRequestRow> 
       <p className="mb-4 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-sm text-[#92400E]">هنوز هیچ خدمتی به شما سپرده نشده است؛ برای دیدن درخواست‌ها با مدیر کل هماهنگ کنید.</p>
     )}
     <FilterBar
+      searchTour="search"
       searchPlaceholder="جستجوی نام یا شماره تماس"
       filters={[
         { name: 'status', label: 'وضعیت', options: REQUEST_STATUSES.map((status) => ({ value: status.key, label: status.label })) },
@@ -66,6 +68,10 @@ export const ServiceRequestsView: React.FC<{ list: Paginated<ServiceRequestRow> 
       update={updateServiceRequest}
       remove={isRoot ? deleteServiceRequest : undefined}
       modalSize="xl"
+      rowTour="table-row"
+      cellTour={(_row, columnKey) => (columnKey === 'service' ? 'cell-service' : columnKey === 'status' ? 'cell-status' : undefined)}
+      actionsTour="row-actions"
+      paginationTour="pagination"
       notes={(row) => <RequestNotes requestId={row.id} notes={row.notes} />}
       columns={[{ key: 'service', header: 'خدمت', cell: (row) => <span className="font-normal">{row.service.title}</span> }]}
       details={(row) => [

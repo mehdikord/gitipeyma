@@ -68,6 +68,11 @@ export const TestimonialsManager: React.FC<{ list: Paginated<TestimonialRow>; ca
       rows={list.rows}
       pagination={list}
       modalSize="lg"
+      tour="testimonials"
+      createTour="create-testimonial"
+      rowTour="table-row"
+      cellTour={(_row, columnKey) => (columnKey === 'state' ? 'cell-state' : columnKey === '_translations' ? 'cell-translations' : undefined)}
+      actionsTour="row-actions"
       highlight={(row) => !row.isPublished && row.source === 'visitor'}
       toolbar={
         <FilterBar
@@ -150,23 +155,23 @@ export const TestimonialsManager: React.FC<{ list: Paginated<TestimonialRow>; ca
             </p>
           )}
           <FormGrid>
-            <TransTextInput label="نام مشتری" required name="clientName" value={values.clientName} onChange={(v) => set('clientName', v)} errors={errors} />
-            <TransTextInput label="خدمت دریافت‌شده" required name="serviceTitle" value={values.serviceTitle} onChange={(v) => set('serviceTitle', v)} errors={errors} />
-            <Select label="دسته (برای تب‌های صفحه اصلی)" placeholder="بدون دسته" value={values.serviceCategoryId} onChange={(v) => set('serviceCategoryId', v)} options={categories} error={errors.serviceCategoryId} />
-            <Select label="امتیاز" value={values.rating} onChange={(v) => set('rating', v)} options={RATINGS} error={errors.rating} />
+            <TransTextInput label="نام مشتری" required name="clientName" value={values.clientName} onChange={(v) => set('clientName', v)} errors={errors} tour="field-clientName" />
+            <TransTextInput label="خدمت دریافت‌شده" required name="serviceTitle" value={values.serviceTitle} onChange={(v) => set('serviceTitle', v)} errors={errors} tour="field-serviceTitle" />
+            <Select label="دسته (برای تب‌های صفحه اصلی)" placeholder="بدون دسته" value={values.serviceCategoryId} onChange={(v) => set('serviceCategoryId', v)} options={categories} error={errors.serviceCategoryId} tour="field-serviceCategoryId" />
+            <Select label="امتیاز" value={values.rating} onChange={(v) => set('rating', v)} options={RATINGS} error={errors.rating} tour="field-rating" />
           </FormGrid>
-          <TransTextArea label="متن نظر" required name="comment" rows={4} value={values.comment} onChange={(v) => set('comment', v)} errors={errors} />
+          <TransTextArea label="متن نظر" required name="comment" rows={4} value={values.comment} onChange={(v) => set('comment', v)} errors={errors} tour="field-comment" />
 
           <div>
             <SectionTitle>جزئیات نمایش</SectionTitle>
             <FormGrid>
-              <TransTextInput label="تیتر نتیجه" name="outcomeHeadline" value={values.outcomeHeadline} onChange={(v) => set('outcomeHeadline', v)} errors={errors} />
-              <TransTextInput label="برچسب دسته" name="categoryLabel" value={values.categoryLabel} onChange={(v) => set('categoryLabel', v)} errors={errors} />
-              <TransTextInput label="مبدأ و مقصد" name="originDestination" value={values.originDestination} onChange={(v) => set('originDestination', v)} errors={errors} />
-              <TransTextInput label="کد تأیید" hint="مثل «بارنامه CMR: TR-IR-8841»" name="verifiedCode" value={values.verifiedCode} onChange={(v) => set('verifiedCode', v)} errors={errors} />
-              <TransTextInput label="شرح پرونده" name="context" value={values.context} onChange={(v) => set('context', v)} errors={errors} />
-              <TransTextInput label="سال" name="year" hint="روی سایت فارسی سال شمسی، روی بقیه میلادی." value={values.year} onChange={(v) => set('year', v)} errors={errors} />
-              <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} />
+              <TransTextInput label="تیتر نتیجه" name="outcomeHeadline" value={values.outcomeHeadline} onChange={(v) => set('outcomeHeadline', v)} errors={errors} tour="field-outcomeHeadline" />
+              <TransTextInput label="برچسب دسته" name="categoryLabel" value={values.categoryLabel} onChange={(v) => set('categoryLabel', v)} errors={errors} tour="field-categoryLabel" />
+              <TransTextInput label="مبدأ و مقصد" name="originDestination" value={values.originDestination} onChange={(v) => set('originDestination', v)} errors={errors} tour="field-originDestination" />
+              <TransTextInput label="کد تأیید" hint="مثل «بارنامه CMR: TR-IR-8841»" name="verifiedCode" value={values.verifiedCode} onChange={(v) => set('verifiedCode', v)} errors={errors} tour="field-verifiedCode" />
+              <TransTextInput label="شرح پرونده" name="context" value={values.context} onChange={(v) => set('context', v)} errors={errors} tour="field-context" />
+              <TransTextInput label="سال" name="year" hint="روی سایت فارسی سال شمسی، روی بقیه میلادی." value={values.year} onChange={(v) => set('year', v)} errors={errors} tour="field-year" />
+              <NumberInput label="ترتیب نمایش" min={0} value={values.sortOrder} onChange={(v) => set('sortOrder', v)} error={errors.sortOrder} tour="field-sortOrder" />
             </FormGrid>
           </div>
 
@@ -178,6 +183,7 @@ export const TestimonialsManager: React.FC<{ list: Paginated<TestimonialRow>; ca
             onChange={(items) => set('milestones', items)}
             newItem={() => ({ title: emptyTranslated(), description: emptyTranslated() })}
             error={errors.milestones}
+            tour="field-milestones"
             renderItem={(item, update, index) => (
               <FormGrid>
                 <TransTextInput label="عنوان" name="title" value={item.title} onChange={(title) => update({ title })} errors={errorsAt('milestones', index)} />
@@ -186,7 +192,7 @@ export const TestimonialsManager: React.FC<{ list: Paginated<TestimonialRow>; ca
             )}
           />
 
-          <Switch label="نمایش در سایت" checked={values.isPublished} onChange={(v) => set('isPublished', v)} />
+          <Switch label="نمایش در سایت" checked={values.isPublished} onChange={(v) => set('isPublished', v)} tour="field-isPublished" />
         </div>
       )}
     />
