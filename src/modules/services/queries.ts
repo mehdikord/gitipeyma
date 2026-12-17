@@ -22,6 +22,7 @@ export type ServiceAdminRow = {
   isActive: boolean;
   activeLanguages: Locale[];
   showInsurance: boolean;
+  whatsappNumber: string | null;
   sortOrder: number;
   requestCount: number;
   pendingCount: number;
@@ -56,6 +57,7 @@ export async function listServicesForAdmin(params: Record<string, string | strin
         isActive: true,
         activeLanguages: true,
         showInsurance: true,
+        whatsappNumber: true,
         sortOrder: true,
         category: { select: { title: true } },
         group: { select: { title: true } },
@@ -76,6 +78,7 @@ export async function listServicesForAdmin(params: Record<string, string | strin
     isActive: service.isActive,
     activeLanguages: serviceLanguages(service.activeLanguages),
     showInsurance: service.showInsurance,
+    whatsappNumber: service.whatsappNumber,
     sortOrder: service.sortOrder,
     requestCount: service._count.requests,
     pendingCount: pendingBy.get(Number(service.id)) ?? 0,
@@ -104,6 +107,7 @@ export type ServiceForEdit = {
   activeLanguages: Locale[];
   isHighlighted: boolean;
   showInsurance: boolean;
+  whatsappNumber: string | null;
   sortOrder: number;
   features: { title: Translated }[];
   steps: { title: Translated; description: Translated }[];
@@ -145,6 +149,7 @@ export async function getServiceForAdmin(id: number): Promise<ServiceForEdit | n
     activeLanguages: serviceLanguages(service.activeLanguages),
     isHighlighted: service.isHighlighted,
     showInsurance: service.showInsurance,
+    whatsappNumber: service.whatsappNumber,
     sortOrder: service.sortOrder,
     features: service.features.map((feature) => ({ title: asTranslated(feature.title) })),
     steps: service.steps.map((step) => ({ title: asTranslated(step.title), description: asTranslated(step.description) })),

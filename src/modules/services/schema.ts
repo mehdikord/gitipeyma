@@ -20,6 +20,11 @@ export const serviceSchema = z.object({
   isActive: flag,
   // At least one language must stay picked, or the service would exist nowhere on the site
   activeLanguages: z.array(z.enum(LOCALES)).min(1, { error: 'حداقل یک زبان فعال انتخاب کنید.' }),
+  // Optional; when set, the service page shows a WhatsApp button. Same format as the site's
+  // WhatsApp setting: digits with the country code, no "+" or spaces.
+  whatsappNumber: optionalText('شماره واتس‌اپ', 30).refine((value) => !value || /^\d{8,15}$/.test(value), {
+    error: 'شماره واتس‌اپ فقط ارقام با کد کشور باشد، مثل 905367008090.',
+  }),
   isHighlighted: flag,
   // The home page's cargo insurance section, under the service page's text
   showInsurance: flag,

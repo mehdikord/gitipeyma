@@ -26,6 +26,8 @@ export interface ServiceItem {
   highlight: boolean;
   // The cargo insurance section (as on the home page) shows under the service page's text.
   showInsurance: boolean;
+  // The service's own WhatsApp number; when set, the service page shows a WhatsApp button.
+  whatsappNumber: string | null;
 }
 
 /** A service with its page's body: HTML from the panel's editor, cleaned and ready to show. */

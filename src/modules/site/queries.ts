@@ -140,6 +140,7 @@ const toService = (service: ServiceRow, locale: Locale): ServiceItem => ({
   badge: pickOrNull(service.badge, locale),
   highlight: service.isHighlighted,
   showInsurance: service.showInsurance,
+  whatsappNumber: service.whatsappNumber,
 });
 
 export const getServices = cache(async (): Promise<ServiceItem[]> => {

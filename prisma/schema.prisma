@@ -127,6 +127,8 @@ model Service {
   // Languages this service is published in, e.g. ["fa", "en"]; a service only shows on those
   // language versions of the site. Every existing service starts with all three.
   activeLanguages      Json                  @default("[\"fa\", \"en\", \"tr\"]") @map("active_languages")
+  // WhatsApp number for this service (optional)
+  whatsappNumber       String?               @map("whatsapp_number") @db.VarChar(30)
   sortOrder            Int                   @default(0) @map("sort_order") @db.UnsignedInt
   createdAt            DateTime              @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt            DateTime              @updatedAt @map("updated_at") @db.Timestamp(0)

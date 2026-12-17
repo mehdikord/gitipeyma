@@ -84,6 +84,7 @@ export const ServicesManager: React.FC<{ services: ServiceAdminRow[]; categories
             case 'title': return 'cell-title';
             case 'category': return 'cell-category';
             case 'group': return 'cell-group';
+            case 'whatsapp': return 'cell-whatsapp';
             case 'requests': return 'cell-requests';
             case 'form': return 'cell-form';
             case 'state': return 'cell-state';
@@ -138,6 +139,15 @@ export const ServicesManager: React.FC<{ services: ServiceAdminRow[]; categories
           },
           { key: 'category', header: 'دسته', hideOnMobile: true, cell: (row) => row.categoryTitle },
           { key: 'group', header: 'گروه صفحه اصلی', hideOnMobile: true, cell: (row) => row.groupTitle ?? <span className="text-[#94A1B5]">—</span> },
+          {
+            key: 'whatsapp',
+            header: 'اتصال به واتس اپ',
+            cell: (row) => (
+              <span title={row.whatsappNumber ? `شماره واتس‌اپ: ${row.whatsappNumber}` : 'شماره واتس‌اپ ثبت نشده است'}>
+                <ActiveBadge active={Boolean(row.whatsappNumber)} />
+              </span>
+            ),
+          },
           {
             key: 'requests',
             header: 'درخواست‌ها',

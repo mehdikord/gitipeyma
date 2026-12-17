@@ -102,6 +102,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({ serviceI
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [reference, setReference] = useState<number | null>(null);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
   const [isSubmitting, startSubmit] = useTransition();
   const { t: { services: { form: t } }, locale } = useI18n();
 
@@ -152,8 +153,10 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({ serviceI
       const result = await submitServiceRequest({ serviceId, name: fullName, phone, answers }, locale);
       if (result.ok) {
         setReference(result.data!.reference);
+        setWhatsappUrl(result.data?.whatsappUrl ?? null);
         setServerErrors({});
         setFormError(null);
+        if (result.data?.whatsappUrl) window.open(result.data.whatsappUrl, '_blank', 'noopener,noreferrer');
       } else {
         setServerErrors(result.errors ?? {});
         setFormError(result.message ?? null);
@@ -163,6 +166,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({ serviceI
 
   const reset = () => {
     setReference(null);
+    setWhatsappUrl(null);
     setFullName('');
     setPhone('');
     setAnswers(emptyAnswers(fields));
@@ -173,7 +177,7 @@ export const ServiceRequestForm: React.FC<ServiceRequestFormProps> = ({ serviceI
     <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start text-start">
       <div className="lg:col-span-7">
         {reference ? (
-          <RequestReceived reference={reference} onReset={reset} />
+          <RequestReceived reference={reference} whatsappUrl={whatsappUrl} onReset={reset} />
         ) : (
           <div className="space-y-7">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

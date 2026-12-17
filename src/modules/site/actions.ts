@@ -10,7 +10,7 @@ import { db } from '../../lib/db';
 import { ActionResult, FormError, publicAction } from '../../lib/actions';
 import { clientIp, tooManyAttempts } from '../../lib/rateLimit';
 import { isLocale, Locale, LOCALES } from '../../i18n/config';
-import { asTranslated, Translated } from '../../i18n/translated';
+import { asTranslated, pick, Translated } from '../../i18n/translated';
 import { serviceRequestSubmitSchema, ServiceRequestSubmitInput } from '../serviceRequests/schema';
 import { consultationSubmitSchema, ConsultationSubmitInput } from '../consultations/schema';
 import { contactMessageSubmitSchema, ContactMessageSubmitInput } from '../contactMessages/schema';
@@ -19,6 +19,7 @@ import { SITE_MESSAGES } from './messages';
 import { asOptions, checkAnswer, RequestAnswer } from '../serviceForms/fields';
 import { publicFormField } from '../serviceForms/public';
 import { serviceInLocale } from '../services/languages';
+import { serviceRequestWhatsappLink, serviceRequestWhatsappText } from '../serviceRequests/whatsapp';
 
 const LIMIT = 5;
 const WINDOW = 10 * 60 * 1000;
@@ -32,13 +33,13 @@ async function throttle(form: string, locale: Locale) {
 }
 
 async function activeService(serviceId: number, locale: Locale) {
-  const service = await db.service.findFirst({ where: { id: serviceId, isActive: true }, select: { id: true, shortTitle: true, serviceCategoryId: true, activeLanguages: true } });
+  const service = await db.service.findFirst({ where: { id: serviceId, isActive: true }, select: { id: true, title: true, shortTitle: true, serviceCategoryId: true, activeLanguages: true, whatsappNumber: true } });
   if (!service || !serviceInLocale(service.activeLanguages, locale)) throw new FormError(SITE_MESSAGES[locale].inactiveService);
   return service;
 }
 
-/** Returns the request number, which the visitor can quote when they call. */
-export async function submitServiceRequest(input: ServiceRequestSubmitInput, language?: Locale): Promise<ActionResult<{ reference: number }>> {
+/** Returns the request number, which the visitor can quote when they call, and the service's WhatsApp link when it has one. */
+export async function submitServiceRequest(input: ServiceRequestSubmitInput, language?: Locale): Promise<ActionResult<{ reference: number; whatsappUrl: string | null }>> {
   const locale = languageOf(language);
   return publicAction(
     serviceRequestSubmitSchema(locale),
@@ -68,7 +69,13 @@ export async function submitServiceRequest(input: ServiceRequestSubmitInput, lan
       const request = await db.serviceRequest.create({
         data: { serviceId: service.id, name: data.name, phone: data.phone, answers },
       });
-      return { ok: true, data: { reference: Number(request.id) } };
+      const whatsappUrl = service.whatsappNumber
+        ? serviceRequestWhatsappLink(
+            service.whatsappNumber,
+            serviceRequestWhatsappText({ serviceTitle: pick(service.title, 'fa'), name: data.name, phone: data.phone, answers }),
+          )
+        : null;
+      return { ok: true, data: { reference: Number(request.id), whatsappUrl } };
     },
     SITE_MESSAGES[locale] as { invalid: string; failed: string },
   );

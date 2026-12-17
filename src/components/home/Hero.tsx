@@ -6,6 +6,8 @@ import { ArrowLeft, Boxes, Building2, CircleDollarSign, Pause, Play, Truck } fro
 import { HeroLayer, RouteCanvas } from './hero/RouteCanvas';
 import { CITIES, LonLat, STAGE, project } from './hero/geo';
 import { useI18n } from '../../i18n/I18nProvider';
+import { useSite } from '../site/SiteProvider';
+import { WhatsAppButton } from '../ui/WhatsAppButton';
 
 // Points forward in the reading direction: left on the Persian site, right on the others.
 const FORWARD = 'ltr:-scale-x-100';
@@ -64,6 +66,7 @@ const stagePosition = (at: LonLat) => {
 
 export const Hero: React.FC = () => {
   const { t: { home: { hero: t } }, path } = useI18n();
+  const whatsappNumber = useSite().settings.whatsapp_number;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
@@ -141,12 +144,9 @@ export const Hero: React.FC = () => {
               <span>{t.allServices}</span>
               <ArrowLeft className={`w-4 h-4 transition-transform rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 ${FORWARD}`} />
             </Link>
-            <Link
-              href={path('/consultation')}
-              className="w-full sm:w-auto inline-flex items-center justify-center px-5 sm:px-6 py-3.5 rounded-lg text-gold border border-gold-deep-line/50 hover:border-gold-line hover:bg-gold-deep/10 font-bold text-sm sm:text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-line"
-            >
-              {t.consultation}
-            </Link>
+            <WhatsAppButton href={`https://wa.me/${whatsappNumber}`} className="w-full sm:w-auto px-6 sm:px-7 py-3.5 text-sm sm:text-[15px]">
+              {t.whatsappConsult}
+            </WhatsAppButton>
           </div>
         </div>
       </div>

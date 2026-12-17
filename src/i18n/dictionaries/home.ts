@@ -8,7 +8,7 @@ export const home = defineMessages({
       titleSecond: 'آغاز فرصت‌های تازه‌اند.',
       lead: 'رویال تراول، همراه مطمئن شما در مسیر خدمات بین‌المللی، تجارت، حمل‌ونقل و راهکارهای فرامرزی میان ایران و ترکیه.',
       allServices: 'مشاهده خدمات رویال تراول',
-      consultation: 'درخواست مشاوره ۲۴ ساعته',
+      whatsappConsult: 'مشاوره در واتساپ',
       playMap: 'پخش انیمیشن نقشه',
       pauseMap: 'توقف انیمیشن نقشه',
       services: {
@@ -118,7 +118,7 @@ export const home = defineMessages({
       titleSecond: 'they open new horizons.',
       lead: 'Royal Travel is your trusted partner for international services, trade, transport and cross-border solutions between Iran and Turkey.',
       allServices: 'Explore Royal Travel services',
-      consultation: 'Request a consultation, 24/7',
+      whatsappConsult: 'Consult on WhatsApp',
       playMap: 'Play the map animation',
       pauseMap: 'Pause the map animation',
       services: {
@@ -228,7 +228,7 @@ export const home = defineMessages({
       titleSecond: 'yeni ufukların başlangıcı.',
       lead: 'Royal Travel; uluslararası hizmetler, ticaret, taşımacılık ve sınır ötesi çözümlerde İran ile Türkiye arasında güvenilir yol arkadaşınız.',
       allServices: 'Royal Travel hizmetlerini inceleyin',
-      consultation: '7/24 danışmanlık talebi',
+      whatsappConsult: 'WhatsApp’tan danışın',
       playMap: 'Harita animasyonunu oynat',
       pauseMap: 'Harita animasyonunu durdur',
       services: {

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { normalizeDigits, validateFullName, validatePhoneNumber, validateMessage } from './validation';
 import { calculateCurrencyConversion, rateTable } from './currency';
 import { serviceRequestSubmitSchema } from '../modules/serviceRequests/schema';
-import { answerText, checkAnswer, PublicFormField } from '../modules/serviceForms/fields';
+import { answerText, checkAnswer, PublicFormField, RequestAnswer } from '../modules/serviceForms/fields';
+import { serviceRequestWhatsappLink, serviceRequestWhatsappText } from '../modules/serviceRequests/whatsapp';
 import { consultationSubmitSchema } from '../modules/consultations/schema';
 import { adminPhone, fieldErrors } from '../lib/validation';
 import { Office, officeStatus, telHref } from './contact';
@@ -115,6 +116,32 @@ test('the panel reads each answer as one line in Persian', () => {
   assert.equal(answerText({ fieldId: 1, type: 'text', label: {}, value: null }), '—');
   const options = [{ value: 'air', label: { fa: 'هوایی', en: 'Air' } }, { value: 'sea', label: { en: 'Sea' } }];
   assert.equal(answerText({ fieldId: 1, type: 'select', label: {}, value: ['air', 'sea', 'gone'], options }), 'هوایی، Sea، gone');
+});
+
+test('a service request WhatsApp message is Persian, names the service, and lists only the filled answers', () => {
+  const answers: RequestAnswer[] = [
+    { fieldId: 1, type: 'text', label: { fa: 'مقصد', en: 'Destination' }, value: 'استانبول' },
+    { fieldId: 2, type: 'text', label: { fa: 'توضیحات', en: 'Notes' }, value: null },
+    { fieldId: 3, type: 'select', label: { fa: 'نوع بار', en: 'Cargo type' }, value: ['air', 'sea'], options: [{ value: 'air', label: { fa: 'هوایی', en: 'Air' } }, { value: 'sea', label: { fa: 'دریایی', en: 'Sea' } }] },
+    { fieldId: 4, type: 'checkbox', label: { fa: 'بیمه', en: 'Insurance' }, value: false },
+    { fieldId: 5, type: 'number', label: { fa: 'وزن', en: 'Weight' }, value: 1500 },
+    { fieldId: 6, type: 'select', label: { fa: 'روش ارسال', en: 'Shipping' }, value: null },
+  ];
+  const text = serviceRequestWhatsappText({ serviceTitle: 'ارسال بار و خدمات پستی اکسپرس', name: 'علی احمدی', phone: '09123456789', answers });
+  assert.equal(
+    text,
+    [
+      'باسلام',
+      'درخواست خدمات : ارسال بار و خدمات پستی اکسپرس',
+      'نام : علی احمدی',
+      'شماره : 09123456789',
+      'مقصد : استانبول',
+      'نوع بار : هوایی، دریایی',
+      'بیمه : خیر',
+      'وزن : ۱٬۵۰۰',
+    ].join('\n'),
+  );
+  assert.equal(serviceRequestWhatsappLink('905367008090', text), `https://wa.me/905367008090?text=${encodeURIComponent(text)}`);
 });
 
 test('a consultation without a service is general guidance, and needs a message', () => {

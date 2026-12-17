@@ -37,6 +37,7 @@ type Values = {
   activeLanguages: Locale[];
   isHighlighted: boolean;
   showInsurance: boolean;
+  whatsappNumber: string;
   sortOrder: string;
   features: { title: TranslatedInput }[];
   steps: { title: TranslatedInput; description: TranslatedInput }[];
@@ -68,6 +69,7 @@ const valuesOf = (service: ServiceForEdit | null, defaults: { categoryId: string
   activeLanguages: service?.activeLanguages ?? [...LOCALES],
   isHighlighted: service?.isHighlighted ?? false,
   showInsurance: service?.showInsurance ?? false,
+  whatsappNumber: service?.whatsappNumber ?? '',
   sortOrder: String(service?.sortOrder ?? defaults.sortOrder),
   features: service?.features.map((feature) => ({ title: toInputs(feature.title) })) ?? [],
   steps: service?.steps.map((step) => ({ title: toInputs(step.title), description: toInputs(step.description) })) ?? [],
@@ -251,6 +253,16 @@ export const ServiceEditor: React.FC<{ service: ServiceForEdit | null; categorie
                   onChange={(v) => set('slug', v)}
                   error={errors.slug}
                   tour="field-slug"
+                />
+                <TextInput
+                  label="شماره واتس‌اپ (اختیاری)"
+                  ltr
+                  placeholder="905367008090"
+                  hint="فقط ارقام با کد کشور، بدون + و صفر. اگر پر شود، دکمه واتس‌اپ در صفحه این خدمت نمایش داده می‌شود."
+                  value={values.whatsappNumber}
+                  onChange={(v) => set('whatsappNumber', v)}
+                  error={errors.whatsappNumber}
+                  tour="field-whatsappNumber"
                 />
                 <FormGrid>
                   <TransTextInput label="نشان (اختیاری)" name="badge" hint="بالای عنوان، مثل «سرویس ویژه روزانه»." value={values.badge} onChange={(v) => set('badge', v)} errors={errors} tour="field-badge" />

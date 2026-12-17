@@ -10,6 +10,7 @@ export const forms = defineMessages({
       reset: 'ثبت درخواست دیگر',
       reference: 'شماره پیگیری',
       urgent: 'کارتان فوری است؟',
+      whatsapp: 'ارسال همین درخواست در واتساپ',
     },
     serviceImage: {
       bus: 'سرویس VIP اتوبوس تهران ⇄ استانبول',
@@ -29,6 +30,7 @@ export const forms = defineMessages({
       reset: 'Send another request',
       reference: 'Reference number',
       urgent: 'Is it urgent?',
+      whatsapp: 'Send this request on WhatsApp',
     },
     serviceImage: {
       bus: 'VIP coach Tehran ⇄ Istanbul',
@@ -48,6 +50,7 @@ export const forms = defineMessages({
       reset: 'Yeni bir talep gönder',
       reference: 'Takip numarası',
       urgent: 'Acil mi?',
+      whatsapp: 'Bu talebi WhatsApp ile gönder',
     },
     serviceImage: {
       bus: 'VIP otobüs Tahran ⇄ İstanbul',

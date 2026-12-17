@@ -2,9 +2,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Calendar, CheckCircle2, ChevronDown, ChevronLeft, Coffee, PhoneCall, Tv, Wifi } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle2, ChevronDown, ChevronLeft, Coffee, MessageCircle, PhoneCall, Tv, Wifi } from 'lucide-react';
 import type { CurrencyRate, ServiceDetail, ServiceItem } from '../../types';
 import { useRevealOnce } from '../../hooks/useRevealOnce';
+import { fill } from '../../i18n/format';
 import { telHref } from '../../utils/contact';
 import { useSite } from '../site/SiteProvider';
 import { ServiceImage } from '../ui/ServiceImage';
@@ -116,6 +117,17 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({ service, r
                 <PhoneCall className="w-[18px] h-[18px]" />
                 <span>{t.callSupport}</span>
               </a>
+              {service.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${service.whatsappNumber}?text=${encodeURIComponent(fill(t.whatsappText, { service: service.title }))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-lg text-gold border border-gold-deep-line/50 hover:border-gold-line hover:bg-gold-deep/10 font-bold text-[15px] transition-colors ${FOCUS}`}
+                >
+                  <MessageCircle className="w-[18px] h-[18px]" />
+                  <span>{t.whatsapp}</span>
+                </a>
+              )}
             </div>
           </div>
         </div>

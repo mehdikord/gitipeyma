@@ -8,6 +8,7 @@ import { validateFullName, validateMessage, validatePhoneNumber } from '../../ut
 import { submitConsultationRequest } from '../../modules/site/actions';
 import { RequestReceived } from '../ui/RequestReceived';
 import { TextField } from '../ui/TextField';
+import { WhatsAppButton } from '../ui/WhatsAppButton';
 import { useSite } from '../site/SiteProvider';
 import { useI18n } from '../../i18n/I18nProvider';
 
@@ -292,6 +293,10 @@ export const ConsultationPage: React.FC<{ services: TopicService[] }> = ({ servi
                       <span>{isSubmitting ? t.submitting : t.submit}</span>
                       <Send aria-hidden="true" className="w-5 h-5 transition-transform ltr:group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
                     </button>
+
+                    <WhatsAppButton href={`https://wa.me/${WHATSAPP_NUMBER}`} className="mt-3 w-full min-h-14 px-8 text-base sm:text-[17px]">
+                      {t.whatsappConsult}
+                    </WhatsAppButton>
 
                     <p className="mt-4 flex items-start justify-center gap-2 text-[13px] leading-relaxed text-ink-muted">
                       <ShieldCheck aria-hidden="true" className="w-4 h-4 mt-0.5 shrink-0 text-brand" />
